@@ -74,6 +74,10 @@ Policy erweitert sich nicht selbst auf eine neue Revision oder andere Claims.
 Ungültige Registrierungen erzeugen keinen Receipt. Ungültige Reloads liefern
 `humanBetaAccepted:false` mit Diagnose. Alle JSON-/UTF-8-Eingänge verwenden den
 vorhandenen strikten Parser, einschließlich eingefrorener Antwort-/Receiptbytes.
+Scheitert bereits die Runtime-/Storeprüfung des Befehls, wird eine vorhandene eigene
+positive Beta-Auswertung archiviert und durch einen aktuellen blockierten Bericht
+ersetzt. Ein alter grüner Einstieg bleibt dann nicht als aktuelle Freigabe stehen;
+ungeprüfte Modellzahlen werden als unbekannt ausgewiesen, nicht neu klassifiziert.
 
 ## Isolierte Bedienung
 

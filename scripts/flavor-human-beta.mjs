@@ -1,10 +1,11 @@
 // Explicit isolated beta decision/report; the pinned model continuation is unchanged.
 import fs from 'node:fs';import path from 'node:path';import assert from 'node:assert/strict';import {pathToFileURL} from 'node:url';
 import {parseQualityResponse} from './lib/flavor-quality-json.mjs';
+import {sha256} from './lib/content-hash.mjs';
 import {verifyRuntime} from './flavor-handoff.mjs';
 import {openHumanBetaStore,evaluateHumanBetaBatch,HUMAN_BETA_METHOD,HUMAN_BETA_HASH} from './lib/flavor-human-beta.mjs';
 const json=v=>JSON.stringify(v,null,2)+'\n',esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-export async function runHumanBeta(configFile,command){
+async function evaluateHumanBeta(configFile,command){
  const started=Date.now(),root=fs.realpathSync(path.dirname(path.resolve(configFile))),cfg=parseQualityResponse(fs.readFileSync(configFile)),resolve=p=>path.resolve(root,p);
  assert.equal(cfg.version,1);assert.equal(cfg.mode,'isolated-human-beta');assert.ok(['register','status','import'].includes(command));
  const inside=p=>{assert.ok(fs.realpathSync(p).startsWith(root+path.sep),'isolated path required');};
@@ -25,5 +26,17 @@ export async function runHumanBeta(configFile,command){
  const copy=`Steuerchat-Stand: ${summary.modelQualified} modellqualifiziert + ${summary.humanBetaAccepted} ausdrücklich menschlich angenommen = ${summary.betaEligible}/${summary.total} beta-verwendbar. Verfahren ${HUMAN_BETA_METHOD}. Die Modellqualifikation und ursprüngliche Unsicherheit der C-02-Uberfahrt bleiben unverändert sichtbar. Noch keine Auswahl, Veröffentlichung oder Merge. Als Nächstes unabhängige Review; danach separater Integrations-/Darstellungscheck. Keine erneuten vollen Modellprüfungen unveränderter Texte.`;
  fs.writeFileSync(path.join(root,'START.html'),'<!doctype html><html lang="de"><meta charset="utf-8"><title>Getrennte menschliche Betafreigabe</title><style>body{font:18px system-ui;max-width:1200px;margin:auto;padding:24px}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f3f3f3;padding:16px}td,th{padding:8px;border:1px solid #aaa}</style><h1>'+esc(summary.modelQualified)+' modellqualifiziert + '+esc(summary.humanBetaAccepted)+' menschlich angenommen</h1><p>'+esc(summary.betaEligible)+'/'+summary.total+' beta-verwendbar · '+esc(report.status)+'. Modellnachweise und menschliche Annahme werden getrennt gezählt.</p><p>Benanntes Verfahren: '+esc(report.method)+' · '+esc(report.methodHash)+'</p><h2>Kopierbarer UTF-8-Stand für den Steuerchat</h2><pre>'+esc(copy)+'</pre><h2>Operative Trennung</h2><table><tr><th>Bereich</th><th>Modellqualifiziert</th><th>Menschlich angenommen</th><th>Beta-verwendbar</th><th>Unveränderter Modell-Batchstatus</th></tr>'+datasets.map(x=>'<tr><td>'+esc(x.id)+'</td><td>'+x.modelQualified+'</td><td>'+x.humanBetaAccepted+'</td><td>'+x.betaEligible+'</td><td>'+esc(x.modelBatch.summary.status)+'</td></tr>').join('')+'</table><p>Der gebundene ursprüngliche C-02-Modellbefund bleibt qualified:false; das akzeptierte ursprüngliche Supplement bleibt otherConcerns:uncertain. Die separate Annahme ist '+(acceptance?.humanBetaAccepted?'gültig':'nicht gültig')+'. <a href="BETA.json">Aktuelle Auswertung mit Gründen und voller Nachweiskette</a>.</p><p>Einziger Eingang: '+esc(path.join(s.root,'EINGANG'))+'. Keine normalen Rollen offen, sofern die obige operative Auswertung beta-ready meldet. IMPORT.command verwendet ausschließlich den bestehenden gepinnten Importweg und prüft danach die Annahme neu; PRUEFEN.command berechnet ohne Import neu. Geänderte Bindungen werden nicht migriert.</p><p><a href="FORTSETZUNG.txt">Fortsetzung und Grenzen</a> · <a href="NACHPRUEFUNG.txt">Gezielter unabhängiger Reviewauftrag</a></p><p>Keine Auswahl, Veröffentlichung, Geschichteproduktion, Modell-/Provideraufrufe oder Merge. Die mehrminütige Gesamt-Neuberechnung ist dokumentiert; keine allgemeine Optimierung.</p></html>\n');
  return report;
+}
+export async function runHumanBeta(configFile,command){
+ try{return await evaluateHumanBeta(configFile,command);}catch(error){
+  // A failed recheck must not leave our earlier green report looking current.
+  // Only replace an existing report of this method, never create outputs in an unrelated source directory.
+  const root=fs.realpathSync(path.dirname(path.resolve(configFile))),file=path.join(root,'BETA.json');
+  if(fs.existsSync(file)){
+   const raw=fs.readFileSync(file),previous=parseQualityResponse(raw);
+   if(previous.method===HUMAN_BETA_METHOD){const archive=path.join(root,'audit','human-beta');fs.mkdirSync(archive,{recursive:true});const saved=path.join(archive,'invalidated-'+sha256(raw)+'.json');if(!fs.existsSync(saved))fs.writeFileSync(saved,raw);const blocked={version:1,method:HUMAN_BETA_METHOD,methodHash:HUMAN_BETA_HASH,status:'beta-blocked',summary:{modelQualified:null,humanBetaAccepted:0,betaEligible:0,total:15},reasons:['current-beta-check-failed'],diagnostic:error.message,observedAt:new Date().toISOString(),previousReport:path.relative(root,saved)};fs.writeFileSync(file,json(blocked));fs.writeFileSync(path.join(root,'START.html'),'<!doctype html><meta charset="utf-8"><title>Betaprüfung blockiert</title><h1>Keine aktuelle Betafreigabe nachweisbar</h1><p>Die erneute Prüfung ist fehlgeschlagen. Ein früherer positiver Stand ist nicht mehr die aktuelle Auswertung. Modellantworten und Entscheidungsreceipts bleiben unverändert erhalten.</p><pre>'+esc(error.message)+'</pre><p><a href="BETA.json">Blockierungsnachweis</a></p>');}
+  }
+  throw error;
+ }
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(path.resolve(process.argv[1])).href){try{const [command,file]=process.argv.slice(2),r=await runHumanBeta(file,command);console.log(json({status:r.status,...r.summary,elapsedMs:r.elapsedMs,registration:r.registration}));}catch(error){console.error('Human beta operation blocked; private binding diagnostics: '+error.message);process.exitCode=1;}}
