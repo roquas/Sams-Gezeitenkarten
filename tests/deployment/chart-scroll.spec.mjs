@@ -1,2 +1,3 @@
+import './demo-fixtures.mjs';
 import {registerChartScrollTests} from '../integration/chart-scroll.mjs';
-registerChartScrollTests('./?puzzle=model-demo');
+registerChartScrollTests('./?catalog=regular&puzzle=model-demo');

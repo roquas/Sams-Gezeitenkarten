@@ -2,11 +2,12 @@
   "identity": {
     "instanceId": "inst-ffa99f1936cd93835bda552bc37ac95b651379831d7cc1b3d8f00626aed9bb39",
     "mapStructureId": "map-de81b1b901905361b352c2fadce4778a2e490b626eec1370966d37af47d6019f",
+    "sourcePublicationId": "pub-9d596d422dfe800fdca2d5801b2090e7b5a893d2ceb470a88d54f499d734e2e5",
     "variantId": "var-59d896ba35679c86cf33767ee829a094e53045c9a844d44a7a9b1e9b3fc581e6"
   },
   "projectionSchemaVersion": 2,
   "puzzle": {
-    "dataVersion": 1,
+    "dataVersion": 3,
     "id": "C-02",
     "logic": {
       "clues": [
@@ -113,43 +114,45 @@
         {
           "anchor": "B1",
           "assetId": "sea-life.accent.h1.buoy.v1",
-          "id": "art-01",
+          "id": "art-001",
           "objectId": "geo-01"
         },
         {
           "anchor": "B4",
           "assetId": "sea-life.accent.h1.driftwood.v1",
-          "id": "art-02",
+          "id": "art-002",
           "objectId": "geo-02"
         },
         {
           "anchor": "D1",
           "assetId": "land-coast.settlement.h4.tesoro.v4",
-          "id": "art-03",
+          "id": "art-003",
           "objectId": "geo-03"
         }
       ],
       "background": "sea-blue-01",
       "clueTexts": {
-        "H1": "Von Stunde 3 bis Stunde 6 war das Schiff nie auf dem Ort geo-02 (B4).",
-        "H2": "In Stunde 6 war das Schiff nicht genau 5 Hexfelder von dem Ort geo-03 (D1, D2, E1, E2) entfernt.",
-        "H3": "Von Stunde 1 bis Stunde 5 war das Schiff genau einmal neben dem Ort geo-01 (B1).",
-        "H4": "In Stunde 2 war das Schiff genau 3 Hexfelder von dem Ort geo-03 (D1, D2, E1, E2) entfernt.",
-        "H5": "Von Stunde 1 bis Stunde 3 war das Schiff genau zweimal genau 2 Hexfelder von dem Ort geo-02 (B4) entfernt.",
-        "H6": "Hexabstand in Stunde 5 zu Ort geo-02 (B4): genau 1.",
-        "H7": "Hexabstand zwischen den Positionen in Stunde 1 und Stunde 3: genau 2."
+        "H1": "Für die Stunden 3 bis einschließlich 6 ist ein Aufenthalt auf dem Feld von Tangruh ausgeschlossen.",
+        "H2": "Der kürzeste Hexabstand zu Tesoro betrug in Stunde 6 nicht genau fünf Hexfelder.",
+        "H3": "Von Stunde 1 bis einschließlich Stunde 5 befand sich unser Schiff genau einmal auf einem Nachbarfeld von Gelbpunkt.",
+        "H4": "Für Stunde 2 liegt eine vollständige Entfernungsangabe vor: genau drei Hexfelder bis zum nächstgelegenen Feld von Tesoro.",
+        "H5": "In den Stunden 1 bis einschließlich 3 wurde genau zweimal ein Abstand von exakt zwei Hexfeldern zu Tangruh verzeichnet.",
+        "H6": "In Stunde 5 betrug der Abstand zu Tangruh genau ein Hexfeld.",
+        "H7": "Die Positionen unseres Schiffs in Stunde 1 und Stunde 3 hatten einen Hexabstand von genau zwei. Eine Entfernungsangabe, keine Abrechnung von Fahretappen."
       },
       "hints": [],
       "intro": [
-        "Redaktionelle Vorschau – Podcasttexte und Bedeutungsprüfung stehen noch aus.",
-        "Hexabstand zu einem Ort: kleinster geometrischer Abstand zu einer seiner Zellen; Land verlängert ihn nicht."
+        "Sehr geehrte Mitreisende,",
+        "Sie haben bei der Buchung Ihrer Uberfahrt den Tarif mit Bierraten gewählt. Herzlichen Glückwunsch zur korrekten Identifizierung unseres Calicos Kübelbiers!",
+        "Der Bierpreis entfällt selbstverständlich. Bedauerlicherweise hat sich unser Buchungssystem daraufhin auch von der Fahrtaufzeichnung getrennt. Um Ihnen eine ordentliche Rechnung für die Fahrt mit Ausgangspunkt Gelbpunkt ausstellen zu können, benötigen wir Ihre Mithilfe.",
+        "Die nachstehenden Angaben sind noch vorhanden. Wir bitten Sie, die Unannehmlichkeiten zu entschuldigen. Die Entschuldigung ist ebenfalls kostenlos."
       ],
       "objectNames": {
-        "geo-01": "Ort geo-01",
-        "geo-02": "Ort geo-02",
-        "geo-03": "Ort geo-03"
+        "geo-01": "Gelbpunkt",
+        "geo-02": "Tangruh",
+        "geo-03": "Tesoro"
       },
-      "title": "C-02"
+      "title": "Ein Freibier auf eigene Kosten"
     },
     "rulesVersion": "gezeitenkarten-2",
     "schemaVersion": 2

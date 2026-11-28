@@ -14,7 +14,7 @@ async function open(page,{places=false,long=false,paired=false}={}){
  if(long)p.clueTexts.I='In der ersten Stunde hielten wir Kurs nach Osten. Sam hatte den Kompass sicher verstaut, während Robin die Beobachtung sorgfältig ins Logbuch schrieb. Auch die Kiste mit den Seekarten blieb an Bord; wir fuhren genau eine Etappe weiter.';
  if(paired){p.clueTexts.II=p.clueTexts.I;p.cluePlaceRefs.II=[];}
  await page.route('**/puzzles/model-demo.json',r=>r.fulfill({json:dto}));
- await page.goto('/?puzzle=model-demo');await expect(page.locator('#map .cell')).toHaveCount(25,{timeout:15000});
+ await page.goto('/?catalog=regular&puzzle=model-demo');await expect(page.locator('#map .cell')).toHaveCount(25,{timeout:15000});
  await page.emulateMedia({reducedMotion:'reduce'});
 }
 async function writing(page){

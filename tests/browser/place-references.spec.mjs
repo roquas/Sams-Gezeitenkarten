@@ -20,7 +20,7 @@ function fixture(){
 }
 async function open(page,dto=fixture()){
  await page.route('**/puzzles/model-demo.json',r=>r.fulfill({json:dto}));
- await page.goto('/?puzzle=model-demo');await expect(page.locator('#map .cell')).toHaveCount(25,{timeout:15000});
+ await page.goto('/?catalog=regular&puzzle=model-demo');await expect(page.locator('#map .cell')).toHaveCount(25,{timeout:15000});
  await expect(page.locator('#puzzleLoadError')).toBeHidden();
 }
 test('initial clue shows exactly its explicit places on first start and saved-game reload',async({page})=>{
@@ -249,12 +249,12 @@ test('land receives the same mouse hover contour but remains blocked except for 
  await page.locator('#toggleDistances').click();await cell(page,'B2').click();await expect(page.locator('.distance-overlay')).toHaveAttribute('data-distance-origin','B2');
 });
 test('puzzle selection cancels old labels and starts the new initial clue, including saved state',async({page})=>{
- const first=fixture(),other=structuredClone(first),manifest=read('puzzles/manifest.json');
+ const first=fixture(),other=structuredClone(first),manifest=read('puzzles/demo-manifest.json');
  other.puzzle.id='other-demo';other.puzzle.presentation.title='Andere Karte';
  other.identity.instanceId='inst-other-demo';other.identity.variantId='var-other-demo';
  other.puzzle.presentation.cluePlaceRefs.I=['o4'];
  manifest.puzzles.push({id:'other-demo',title:'Andere Karte',path:'other-demo.json',kind:'test'});
- await page.route('**/puzzles/manifest.json',r=>r.fulfill({json:manifest}));
+ await page.route('**/puzzles/demo-manifest.json',r=>r.fulfill({json:manifest}));
  await page.route('**/puzzles/other-demo.json',r=>r.fulfill({json:other}));
  await open(page,first);await page.locator('#showPlaces').click();
  if(await page.locator('#logbookTab').isVisible())await page.locator('#logbookTab').click();

@@ -29,8 +29,9 @@ try{
 
 createMobileViews();
 
-const {params,development:b2Development,stock:b2Stock,scope,loader}=puzzleContext();
-const selectionKey=b2Development?(b2Stock==='S01'?'gezeitenkarten-selected-b2':'gezeitenkarten-selected-b2-'+b2Stock):'gezeitenkarten-selected-puzzle';
+const {params,development:b2Development,stock:b2Stock,scope,community,loader}=puzzleContext();
+let exportReleaseId=null;
+const selectionKey=community?'gezeitenkarten-selected-community-S04-C-v1':b2Development?(b2Stock==='S01'?'gezeitenkarten-selected-b2':'gezeitenkarten-selected-b2-'+b2Stock):'gezeitenkarten-selected-puzzle';
 const catalog=await loader.manifest().catch(error=>{
  if(b2Development)throw Error(error.message+' B2-Testbestand zuerst mit npm run export:b2'+(b2Stock==='S01'?'':' -- --stock '+b2Stock)+' exportieren; oder URL ohne ?dev=b2 öffnen.');
  throw error;
@@ -38,7 +39,7 @@ const catalog=await loader.manifest().catch(error=>{
 if(!catalog.puzzles.length)throw Error('Zurzeit sind keine Rätsel verfügbar.');
 const storage=localStorageAccess();
 const betaStore=createBetaStore({storage,report:storageNotice});
-setEmergencyExport(()=>downloadFeedback(betaStore,{scope,catalogSchemaVersion:catalog.schemaVersion}));
+setEmergencyExport(()=>downloadFeedback(betaStore,{scope,catalogSchemaVersion:catalog.schemaVersion,releaseId:exportReleaseId}));
 let selected;try{selected=storage?.getItem(selectionKey);}catch{}
 if(params.has('puzzle')){
  selected=params.get('puzzle');
@@ -52,6 +53,7 @@ catch(error){
  const notice=document.getElementById('puzzleLoadError');notice.hidden=false;notice.textContent=error.message+' Das Standardrätsel bleibt verfügbar.';
 }
 // Art decoding must not block the playable paper map or discard saved notes.
+exportReleaseId=puzzle.identity?.sourcePublicationId??null;
 function checkImages(current){
  verifyPuzzleImages(current).catch(error=>{
   if(puzzle!==current)return;

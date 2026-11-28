@@ -1,2 +1,2 @@
 import {registerInkStatusTests} from '../integration/ui-ink-status.mjs';
-registerInkStatusTests('/?puzzle=model-demo');
+registerInkStatusTests('/?catalog=regular&puzzle=model-demo');

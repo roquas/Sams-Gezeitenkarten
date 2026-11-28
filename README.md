@@ -1,17 +1,18 @@
 # Sams Gezeitenkarten
 
 Die Startseite bietet Rätselauswahl, freiwilliges Betatest-Feedback und lokalen JSON-Export.
-Standardrätsel ist „Die drei Peilungen“ mit sechs Etappen; `model-demo` bleibt die unveränderte technische Dreistundenreferenz.
+Der normale Einstieg bietet die 15 final gebundenen Beta-Rätsel ohne Demoeinträge.
+[Releasebindung, reproduzierbares ZIP und unabhängige Paketprüfung](docs/release/beta15.md).
 [Regelabbildungen, Herkunft und visuelle Abnahme](docs/verification/B1-rules/README.md).
-Direkteinstieg: `?puzzle=model-demo`; vorhandene Spielansicht: `?play=1`.
+Technische Demoreferenz im Checkout: `?catalog=regular&puzzle=model-demo`; sie gehört nicht zum Beta-ZIP.
 Datenformat, Zeitmessung und Versionsbindung: [Betatest-Dokumentation](docs/BETA-FEEDBACK.md).
 Die gezielte Chromium-/WebKit-Matrix für Desktop und Mobil läuft mit `npm run test:beta`.
 
-**S04-C-Community-Pool vorbereiten:** [Plan, Auswahl und Flavor-Übergabe](docs/S04-C-COMMUNITY-BETA.md).
+**S04-C-Community-Pool:** [Plan, Auswahl und Flavor-Übergabe](docs/S04-C-COMMUNITY-BETA.md).
 15 vorhandene Fälle sind in Git versioniert; kein privates S04-C-Archiv nötig.
 `npm run check:community`, dann `npm run dev:community` und
-`http://localhost:8000/?catalog=s04-c-community-v1` für die redaktionelle Vorschau.
-Podcasttexte und Bedeutungsprüfung stehen noch aus; noch kein externer Teststart.
+`http://localhost:8000/` für den vollständigen Beta-RC.
+14 Modellqualifikationen und eine ausdrücklich getrennte menschliche Beta-Annahme; keine automatische Veröffentlichung.
 
 **B2 V2 mit echtem Zählschluss spielen:** `npm run dev:b2:positive-v2`.
 [Lösungsfreie Anleitung und Beobachtungsprotokoll](docs/B2-POSITIVE-V2-PLAYTEST.md).
@@ -23,8 +24,8 @@ Ein menschlicher Spieltest war erfolgreich; „mittelschwer“ ist damit nicht b
 
 Ein schlankes Hexrouten-Logikspiel mit einem einheitlichen Kartenmodell,
 öffentlichen Rätseldateien und austauschbaren Inhaltspaketen. Der reguläre
-Einstieg enthält die kontrollierte **Probefahrt**; die vier früheren Rätsel
-waren Entwicklungsprototypen und sind aus dem Katalog entfernt.
+Einstieg enthält genau die 15 freigegebenen Beta-Fassungen; die technischen Demos
+bleiben getrennte Testfixtures und sind aus dem Laufzeitpaket entfernt.
 
 Starten:
 

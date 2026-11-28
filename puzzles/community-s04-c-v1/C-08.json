@@ -2,11 +2,12 @@
   "identity": {
     "instanceId": "inst-c4fa54b33dd1c5bd71c3b885a256ffaa757fab943718d88593680e90515ee20f",
     "mapStructureId": "map-1ced80abbe8fa3bed383a030eb0c30e90255114d5984bce6ca350016c92d0a0c",
+    "sourcePublicationId": "pub-9d596d422dfe800fdca2d5801b2090e7b5a893d2ceb470a88d54f499d734e2e5",
     "variantId": "var-ce143fac9432b6500970e71d9b64f38c3b495f5094be054fe67cc547297351ed"
   },
   "projectionSchemaVersion": 2,
   "puzzle": {
-    "dataVersion": 1,
+    "dataVersion": 3,
     "id": "C-08",
     "logic": {
       "clues": [
@@ -113,64 +114,65 @@
     "presentation": {
       "assetPlacements": [
         {
-          "anchor": "D1",
-          "assetId": "sea-life.accent.h1.barrels.v1",
-          "id": "art-01",
-          "objectId": "geo-01"
-        },
-        {
-          "anchor": "C4",
-          "assetId": "sea-life.accent.h1.rowboat.v1",
-          "id": "art-02",
-          "objectId": "geo-02"
-        },
-        {
-          "anchor": "B5",
-          "assetId": "navigation.wreck.h1.offcenter-sloop.v1",
-          "id": "art-03",
-          "objectId": "geo-03"
+          "anchor": "A3",
+          "assetId": "sea-life.accent.h1.bottle.v1",
+          "id": "art-001",
+          "objectId": "geo-05"
         },
         {
           "anchor": "B2",
           "assetId": "sea-life.accent.h1.driftwood.v1",
-          "id": "art-04",
+          "id": "art-002",
           "objectId": "geo-04"
         },
         {
-          "anchor": "A3",
-          "assetId": "sea-life.accent.h1.bottle.v1",
-          "id": "art-05",
-          "objectId": "geo-05"
+          "anchor": "B5",
+          "assetId": "navigation.wreck.h1.offcenter-sloop.v1",
+          "id": "art-003",
+          "objectId": "geo-03"
+        },
+        {
+          "anchor": "C4",
+          "assetId": "sea-life.accent.h1.rowboat.v1",
+          "id": "art-004",
+          "objectId": "geo-02"
+        },
+        {
+          "anchor": "D1",
+          "assetId": "sea-life.accent.h1.barrels.v1",
+          "id": "art-005",
+          "objectId": "geo-01"
         },
         {
           "anchor": "E3",
           "assetId": "sea-life.accent.h1.buoy.v1",
-          "id": "art-06",
+          "id": "art-006",
           "objectId": "geo-06"
         }
       ],
       "background": "sea-blue-01",
       "clueTexts": {
-        "H1": "Von Stunde 3 bis Stunde 6 war das Schiff genau einmal neben dem Ort geo-03 (B5).",
-        "H2": "In Stunde 6 war das Schiff genau 2 Hexfelder von dem Ort geo-06 (E3) entfernt.",
-        "H3": "Von Stunde 1 bis Stunde 5 war das Schiff genau einmal genau 3 Hexfelder von dem Ort geo-02 (C4) entfernt.",
-        "H4": "Von Stunde 1 bis Stunde 6 war das Schiff genau zweimal genau 2 Hexfelder von dem Ort geo-04 (B2) entfernt.",
-        "H5": "Von Stunde 4 bis Stunde 5 war das Schiff in jeder Stunde genau 2 Hexfelder von dem Ort geo-01 (D1) entfernt."
+        "H1": "In genau einer der Stunden 3 bis einschließlich 6 befand sich das Schiff unmittelbar neben Kahnknacks, also im Abstand von 1 Hexfeld.",
+        "H2": "Für Stunde 6 ist der Abstand des Schiffs zu Schaukelort mit genau 2 Hexfeldern vermerkt.",
+        "H3": "Zu Holzschaukel lautet die Notiz: In den Stunden 1 bis einschließlich 5 betrug der Abstand des Schiffs in genau einer Stunde genau 3 Hexfelder.",
+        "H4": "Von Stunde 1 bis einschließlich Stunde 6 war das Schiff in genau zwei Stunden genau 2 Hexfelder von Astpause entfernt.",
+        "H5": "Sowohl in Stunde 4 als auch in Stunde 5 lag der Abstand des Schiffs zu Salzfässer bei genau 2 Hexfeldern. Die beiden Werte sind kein Abschreibfehler."
       },
       "hints": [],
       "intro": [
-        "Redaktionelle Vorschau – Podcasttexte und Bedeutungsprüfung stehen noch aus.",
-        "Hexabstand zu einem Ort: kleinster geometrischer Abstand zu einer seiner Zellen; Land verlängert ihn nicht."
+        "In der Flasche am Zettelort steckt kein Geist, sondern ein Auftrag. „Ich bin Mette, Geräuschemacherin. Ich möchte ein Stück über eine Seefahrt aufführen, für Menschen, die nicht selbst zur See fahren können oder wollen. Hättest du eine echte Fahrt für mich? Meine Bühne ist ein Küchentisch.“",
+        "Sam notiert am Rand: „Brauchen wir einen Sturm? Einen sehr kleinen Sturm? Wie viel Tisch steht zur Verfügung? Das Meer würde ich lieber ausleihen als bauen.“",
+        "Mette hat ausdrücklich um eine wirkliche Fahrt gebeten, nicht um eine Geschichte mit möglichst vielen Ausrufezeichen. Sam legt die Aufzeichnungen der Fahrt vom Zettelort für sie bei. Über die Größe der Wellen im Theater lässt sich später streiten."
       ],
       "objectNames": {
-        "geo-01": "Ort geo-01",
-        "geo-02": "Ort geo-02",
-        "geo-03": "Ort geo-03",
-        "geo-04": "Ort geo-04",
-        "geo-05": "Ort geo-05",
-        "geo-06": "Ort geo-06"
+        "geo-01": "Salzfässer",
+        "geo-02": "Holzschaukel",
+        "geo-03": "Kahnknacks",
+        "geo-04": "Astpause",
+        "geo-05": "Zettelort",
+        "geo-06": "Schaukelort"
       },
-      "title": "C-08"
+      "title": "Sam und das Meer auf dem Küchentisch – Teil 1: Ein Meer gesucht"
     },
     "rulesVersion": "gezeitenkarten-2",
     "schemaVersion": 2

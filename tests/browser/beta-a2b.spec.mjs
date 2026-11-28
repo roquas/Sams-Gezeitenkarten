@@ -7,9 +7,9 @@ const demo=JSON.parse(readFileSync(new URL('../../puzzles/model-demo.json',impor
 const cell=(page,id)=>page.locator(`#map .cell[data-id="${id}"]`);
 const names=page=>page.locator('#map .place-label text');
 async function fixture(page){
- const manifest=JSON.parse(readFileSync(new URL('../../puzzles/manifest.json',import.meta.url)));
+ const manifest=JSON.parse(readFileSync(new URL('../../puzzles/demo-manifest.json',import.meta.url)));
  manifest.defaultId='model-demo';manifest.puzzles=manifest.puzzles.filter(p=>p.id==='model-demo');
- await page.route('**/puzzles/manifest.json',r=>r.fulfill({json:manifest}));
+ await page.route('**/puzzles/demo-manifest.json',r=>r.fulfill({json:manifest}));
  const dto=structuredClone(demo);
  dto.puzzle.presentation.objectNames={o1:'Roberts Boot',o2:'Zwilling'};
  dto.puzzle.presentation.clueTexts.I='Von Roberts Boot aus lag Zwilling in Sicht.';
@@ -27,7 +27,7 @@ async function picture(page,info,name){
 }
 
 test('landing navigation and reload retain A2b places, route ink, touch and hover with B1 feedback export',async({page,isMobile},info)=>{
- await fixture(page);await page.goto('/');await expect(page.locator('#landing')).toBeVisible();
+ await fixture(page);await page.goto('/?catalog=regular');await expect(page.locator('#landing')).toBeVisible();
  await picture(page,info,'landing');
  await page.getByRole('link',{name:'Beginnen',exact:true}).click();
  await expect(names(page)).toHaveText(['Roberts Boot','Zwilling','Start']);
@@ -59,7 +59,7 @@ test('landing navigation and reload retain A2b places, route ink, touch and hove
 });
 
 test('A2b overlays coexist with the B1 result dialog and frozen solved phase export',async({page},info)=>{
- await fixture(page);await page.goto('/');await page.getByRole('link',{name:'Beginnen',exact:true}).click();await expect(names(page)).toHaveText(['Roberts Boot','Zwilling','Start']);
+ await fixture(page);await page.goto('/?catalog=regular');await page.getByRole('link',{name:'Beginnen',exact:true}).click();await expect(names(page)).toHaveText(['Roberts Boot','Zwilling','Start']);
  await page.locator('#routeTool').click();for(const id of ['B5','C5','D5']){await cell(page,id).focus();await page.keyboard.press('Enter');}
  await page.locator('#showPlaces').click();await expect(names(page)).toHaveText(['Roberts Boot','Zwilling','Start']);
  await page.locator('#verify').click();await expect(page.getByRole('dialog')).toContainText('Richtig gelöst!');await expect(page.locator('#resultTitle')).toBeFocused();

@@ -4,108 +4,842 @@
   "cases": [
     {
       "id": "C-01",
-      "dataVersion": 1,
-      "status": "pending",
-      "presentation": null,
-      "semanticReview": null
+      "dataVersion": 3,
+      "status": "approved",
+      "presentation": {
+        "title": "Eine Prise Piraterie",
+        "intro": [
+          "Etikettenentwurf für eine Gewürzprobe. Inhalt: Pfeffer und Safran. Verwendungszweck: Essen, das nicht nur nach Proviant schmecken soll.",
+          "Am Kistenknick hat Sam eine Probe aus dem großen Gewürzhandelsimperium vor sich. Ein Name für beide Gewürze wird gesucht, möglichst mit einer echten Piratengeschichte auf dem Etikett. „Saframpf“ klingt nach einer Krankheit, „Pfeffergold“ nach etwas, das man besser nicht in die Suppe tut. „Eine Prise Piraterie“ bleibt erst mal stehen.",
+          "Die Geschichte soll von Sams Fahrt ab Kistenknick handeln. Sie soll ausdrücklich keine Angabe darüber sein, wo der Pfeffer oder der Safran herkommt. Die Fahrtaufzeichnungen sind für den Entwurf beigefügt. Für die Zutatenliste reichen zwei Wörter."
+        ],
+        "objectNames": {
+          "geo-01": "Kücheninsel",
+          "geo-02": "Kistenknick",
+          "geo-03": "Salzpforte"
+        },
+        "clueTexts": {
+          "H1": "In Stunde 5 betrug der Abstand des Schiffs zu Salzpforte genau 5 Hexfelder. Salzpforte ist ein Ortsname und gehört nicht auf die Zutatenliste.",
+          "H2": "In den Stunden 3 bis einschließlich 6 war das Schiff in genau drei Stunden genau 2 Hexfelder von der Kücheninsel entfernt.",
+          "H3": "Für Stunde 6 ist eine Kursänderung um 120° nach links gegenüber der Fahrtrichtung der unmittelbar vorherigen Etappe notiert.",
+          "H4": "In Stunde 4 änderte das Schiff seinen Kurs gegenüber der Fahrtrichtung der unmittelbar vorherigen Etappe um 60° nach rechts."
+        },
+        "hints": [],
+        "background": "sea-blue-01",
+        "assetPlacements": [
+          {
+            "id": "art-001",
+            "assetId": "sea-life.accent.h1.crate.v1",
+            "anchor": "B3",
+            "objectId": "geo-02"
+          },
+          {
+            "id": "art-002",
+            "assetId": "land-coast.atoll.h1.broken-passages.v1",
+            "anchor": "B5",
+            "objectId": "geo-03"
+          },
+          {
+            "id": "art-003",
+            "assetId": "land-coast.settlement.h1.restaurant-island.v1",
+            "anchor": "D3",
+            "objectId": "geo-01"
+          }
+        ]
+      },
+      "semanticReview": {
+        "kind": "f02b-bound-beta-release-1",
+        "releaseId": "pub-9d596d422dfe800fdca2d5801b2090e7b5a893d2ceb470a88d54f499d734e2e5",
+        "entrySha256": "19936b03bc76fb3613a582f717e9bf575a99f2e245027db4800b4799fd1160c0"
+      }
     },
     {
       "id": "C-02",
-      "dataVersion": 1,
-      "status": "pending",
-      "presentation": null,
-      "semanticReview": null
+      "dataVersion": 3,
+      "status": "approved",
+      "presentation": {
+        "title": "Ein Freibier auf eigene Kosten",
+        "intro": [
+          "Sehr geehrte Mitreisende,",
+          "Sie haben bei der Buchung Ihrer Uberfahrt den Tarif mit Bierraten gewählt. Herzlichen Glückwunsch zur korrekten Identifizierung unseres Calicos Kübelbiers!",
+          "Der Bierpreis entfällt selbstverständlich. Bedauerlicherweise hat sich unser Buchungssystem daraufhin auch von der Fahrtaufzeichnung getrennt. Um Ihnen eine ordentliche Rechnung für die Fahrt mit Ausgangspunkt Gelbpunkt ausstellen zu können, benötigen wir Ihre Mithilfe.",
+          "Die nachstehenden Angaben sind noch vorhanden. Wir bitten Sie, die Unannehmlichkeiten zu entschuldigen. Die Entschuldigung ist ebenfalls kostenlos."
+        ],
+        "objectNames": {
+          "geo-01": "Gelbpunkt",
+          "geo-02": "Tangruh",
+          "geo-03": "Tesoro"
+        },
+        "clueTexts": {
+          "H1": "Für die Stunden 3 bis einschließlich 6 ist ein Aufenthalt auf dem Feld von Tangruh ausgeschlossen.",
+          "H2": "Der kürzeste Hexabstand zu Tesoro betrug in Stunde 6 nicht genau fünf Hexfelder.",
+          "H3": "Von Stunde 1 bis einschließlich Stunde 5 befand sich unser Schiff genau einmal auf einem Nachbarfeld von Gelbpunkt.",
+          "H4": "Für Stunde 2 liegt eine vollständige Entfernungsangabe vor: genau drei Hexfelder bis zum nächstgelegenen Feld von Tesoro.",
+          "H5": "In den Stunden 1 bis einschließlich 3 wurde genau zweimal ein Abstand von exakt zwei Hexfeldern zu Tangruh verzeichnet.",
+          "H6": "In Stunde 5 betrug der Abstand zu Tangruh genau ein Hexfeld.",
+          "H7": "Die Positionen unseres Schiffs in Stunde 1 und Stunde 3 hatten einen Hexabstand von genau zwei. Eine Entfernungsangabe, keine Abrechnung von Fahretappen."
+        },
+        "hints": [],
+        "background": "sea-blue-01",
+        "assetPlacements": [
+          {
+            "id": "art-001",
+            "assetId": "sea-life.accent.h1.buoy.v1",
+            "anchor": "B1",
+            "objectId": "geo-01"
+          },
+          {
+            "id": "art-002",
+            "assetId": "sea-life.accent.h1.driftwood.v1",
+            "anchor": "B4",
+            "objectId": "geo-02"
+          },
+          {
+            "id": "art-003",
+            "assetId": "land-coast.settlement.h4.tesoro.v4",
+            "anchor": "D1",
+            "objectId": "geo-03"
+          }
+        ]
+      },
+      "semanticReview": {
+        "kind": "f02b-bound-beta-release-1",
+        "releaseId": "pub-9d596d422dfe800fdca2d5801b2090e7b5a893d2ceb470a88d54f499d734e2e5",
+        "entrySha256": "09d4187479b8a0821911d331ade515c7ef1d1103a7715d57a5b16344076ea642"
+      }
     },
     {
       "id": "C-03",
-      "dataVersion": 1,
-      "status": "pending",
-      "presentation": null,
-      "semanticReview": null
+      "dataVersion": 3,
+      "status": "approved",
+      "presentation": {
+        "title": "Karten klamüsern",
+        "intro": [
+          "Aus den Ausbildungsunterlagen von Robert Rotbart: Karten klamüsern – eine Navigationsübung nach dem Vorbild des beliebten Klüsen klamüsern.",
+          "Die Idee zu dieser Übung entstand bei dem Versuch, die Anschaffung neuer Würfel aus dem Ausbildungsbudget zu vermeiden. Die Anschaffung neuer Seekarten war erheblich teurer, aber da war die Übung schon angekündigt.",
+          "Gegenstand der heutigen Prüfung ist eine Fahrt mit Ausgangspunkt Treibkahn. Die Auskünfte des Prüfers stehen bereits fest. Weitere Fragen beantwortet er aus Gründen der Vergleichbarkeit nicht."
+        ],
+        "objectNames": {
+          "geo-01": "Treibkahn",
+          "geo-02": "Blickwinkel"
+        },
+        "clueTexts": {
+          "H1": "Frage: Betrug der kürzeste Hexabstand zu Blickwinkel in Stunde 3 genau zwei Hexfelder? Antwort: Nein.",
+          "H2": "Frage: Betrug der kürzeste Hexabstand zu Blickwinkel in Stunde 3 genau drei Hexfelder? Antwort: Ebenfalls nein.",
+          "H3": "Frage: In wie vielen der Stunden 2 bis einschließlich 4 betrug der Abstand zu Treibkahn exakt zwei Hexfelder? Antwort: In genau zwei Stunden.",
+          "H4": "Frage: In welche Richtung führte die Etappe von Stunde 0 zu Stunde 1? Antwort: Nordwesten.",
+          "H5": "Frage: Wie groß war in Stunde 6 der kürzeste Hexabstand zu Blickwinkel? Antwort: Genau ein Hexfeld.",
+          "H6": "Frage: Welchen Hexabstand hatten die Positionen in Stunde 0 und Stunde 2 voneinander? Antwort: Genau ein Hexfeld."
+        },
+        "hints": [],
+        "background": "sea-blue-01",
+        "assetPlacements": [
+          {
+            "id": "art-001",
+            "assetId": "sea-life.accent.h1.rowboat.v1",
+            "anchor": "B4",
+            "objectId": "geo-01"
+          },
+          {
+            "id": "art-002",
+            "assetId": "land-coast.island.h2.lookout-bay-01.v1",
+            "anchor": "D4",
+            "objectId": "geo-02"
+          }
+        ]
+      },
+      "semanticReview": {
+        "kind": "f02b-bound-beta-release-1",
+        "releaseId": "pub-9d596d422dfe800fdca2d5801b2090e7b5a893d2ceb470a88d54f499d734e2e5",
+        "entrySha256": "c4ceac7d8bad296fd5046c891a96f53137d55516276be6c52070470018520d9b"
+      }
     },
     {
       "id": "C-04",
-      "dataVersion": 1,
-      "status": "pending",
-      "presentation": null,
-      "semanticReview": null
+      "dataVersion": 3,
+      "status": "approved",
+      "presentation": {
+        "title": "Sam und das Meer auf dem Küchentisch – Teil 3: Wie klingt ein Leuchtfeuer?",
+        "intro": [
+          "Probennotiz für Mettes Seefahrtsstück auf dem Küchentisch. Es soll auch für Menschen funktionieren, die nicht auf die Bühne schauen. Die Fahrtvorlage beginnt an Blinkwacht.",
+          "Sam: „Ein Leuchtfeuer! Das muss unbedingt ins Stück.“ Mette: „Gut. Wie erzählst du jemandem davon, der es nicht sehen kann?“ Sam: „Blink. Blink.“ Mette: „Das klingt in erster Linie nach Sam, der Blink sagt.“",
+          "Sam schlägt vor, das Licht besonders hell zu machen. Mette schreibt das Wort „erzählen“ sehr groß auf ihren Probenzettel. Aus diesen Fahrtaufzeichnungen soll eine verständliche Beschreibung entstehen; für die Bühnenwirkung ist später noch genügend Gelegenheit."
+        ],
+        "objectNames": {
+          "geo-01": "Blinkwacht",
+          "geo-02": "Tangwache",
+          "geo-03": "Strandrast"
+        },
+        "clueTexts": {
+          "H1": "In keiner der Stunden 4 bis einschließlich 6 befand sich das Schiff unmittelbar neben Tangwache, also im Abstand von genau 1 Hexfeld.",
+          "H2": "Weder in Stunde 1 noch in Stunde 2 war das Schiff genau 3 Hexfelder von Tangwache entfernt.",
+          "H3": "Für Strandrast gilt: In keiner der Stunden 2 bis einschließlich 6 betrug der Abstand vom Schiff zum nächstgelegenen Feld von Strandrast genau 3 Hexfelder.",
+          "H4": "Genau in einer der Stunden 3 bis einschließlich 5 war das Schiff genau 2 Hexfelder von Tangwache entfernt.",
+          "H5": "Die Position des Schiffs in Stunde 3 und seine Position in Stunde 5 hatten im Hexraster einen Abstand von genau 2 Hexfeldern zueinander."
+        },
+        "hints": [],
+        "background": "sea-blue-01",
+        "assetPlacements": [
+          {
+            "id": "art-001",
+            "assetId": "land-coast.island.h4.long-sand.v1",
+            "anchor": "A2",
+            "objectId": "geo-03"
+          },
+          {
+            "id": "art-002",
+            "assetId": "navigation.lighthouse.h1.offcenter-beacon.v1",
+            "anchor": "A4",
+            "objectId": "geo-01"
+          },
+          {
+            "id": "art-003",
+            "assetId": "sea-life.accent.h1.driftwood.v1",
+            "anchor": "E4",
+            "objectId": "geo-02"
+          }
+        ]
+      },
+      "semanticReview": {
+        "kind": "f02b-bound-beta-release-1",
+        "releaseId": "pub-9d596d422dfe800fdca2d5801b2090e7b5a893d2ceb470a88d54f499d734e2e5",
+        "entrySha256": "7725a80c635cbdfc5236bf723ea751ce67e78159f74c02a4684df988156d0c8a"
+      }
     },
     {
       "id": "C-05",
-      "dataVersion": 1,
-      "status": "pending",
-      "presentation": null,
-      "semanticReview": null
+      "dataVersion": 3,
+      "status": "approved",
+      "presentation": {
+        "title": "Ein Schiff zum Behalten",
+        "intro": [
+          "Liebes morgiges Ich, Severin soll ein kleines Geschenk bekommen. Beim Aufbruch an Fassflotte kam mir die Idee mit dem Schiff aus Papier. Man kann ja Papierschiffe mieten, aber dieses hier soll niemand zu Wasser lassen. Es wäre ausgesprochen schade um die Mühe mit den Knicken.",
+          "Ich will ein winziges Schiff falten und ihm die Karte einer meiner Fahrten dazu schenken. Damit er sich vorstellen kann, was ich so mache, auch wenn wir gerade nicht zusammen unterwegs sind. Die Fahrt begann an Fassflotte. Die Notizen dazu kommen hier hin, damit ich den Weg für die Karte rekonstruieren kann.",
+          "Außerdem brauche ich noch eine Schere. Oder ein Papier, bei dem die Schere nicht nötig ist. Das wäre mir fast lieber."
+        ],
+        "objectNames": {
+          "geo-01": "Farnhain",
+          "geo-02": "Fassflotte"
+        },
+        "clueTexts": {
+          "H1": "In Stunde 6 betrug der Abstand vom Schiff zum nächstgelegenen Feld von Farnhain nicht genau 2 Hexfelder.",
+          "H2": "Für Stunde 6 ist dagegen der Abstand des Schiffs zu Fassflotte mit genau 2 Hexfeldern notiert.",
+          "H3": "In genau einer der beiden Stunden 5 und 6 lag das Schiff genau 3 Hexfelder von Fassflotte entfernt.",
+          "H4": "Von Stunde 1 bis einschließlich Stunde 4 hatte das Schiff in genau zwei Stunden einen Abstand von genau 3 Hexfeldern zu Fassflotte.",
+          "H5": "Der Kurs von Stunde 1 nach Stunde 2 führte genau nach Osten."
+        },
+        "hints": [],
+        "background": "sea-blue-01",
+        "assetPlacements": [
+          {
+            "id": "art-001",
+            "assetId": "sea-life.accent.h1.barrels.v1",
+            "anchor": "A5",
+            "objectId": "geo-02"
+          },
+          {
+            "id": "art-002",
+            "assetId": "land-coast.island.h2.mist-forest-01.v1",
+            "anchor": "D3",
+            "objectId": "geo-01"
+          }
+        ]
+      },
+      "semanticReview": {
+        "kind": "f02b-bound-beta-release-1",
+        "releaseId": "pub-9d596d422dfe800fdca2d5801b2090e7b5a893d2ceb470a88d54f499d734e2e5",
+        "entrySha256": "6732727442e316d5f1f32032c13669fcca632da7dcdfe8a0a2ea535354533937"
+      }
     },
     {
       "id": "C-06",
-      "dataVersion": 1,
-      "status": "pending",
-      "presentation": null,
-      "semanticReview": null
+      "dataVersion": 3,
+      "status": "approved",
+      "presentation": {
+        "title": "Sam und die geistige Unterstützung",
+        "intro": [
+          "Liebes morgiges Ich, ich hatte heute einen Flaschengeist als Fahrgast. Der wollte sich nützlich machen, weil er für einen Plüschwal spart. Noch vor Fahrtbeginn am Startort Tangruh habe ich ihm das Logbuch anvertraut.",
+          "Er hat sich als ausgesprochen gewissenhafter Buchhalter erwiesen. Allerdings hält er es für Platzverschwendung, Dinge aufzuschreiben, die man seiner Meinung nach aus anderen Dingen herleiten kann. Ich hätte ihm lieber das Geld gegeben.",
+          "Hier sind seine Aufzeichnungen. Die Bemerkungen über meine Handschrift habe ich weggelassen."
+        ],
+        "objectNames": {
+          "geo-01": "Tangruh",
+          "geo-02": "Flaschenruh",
+          "geo-03": "Zaunkante"
+        },
+        "clueTexts": {
+          "H1": "In keiner der Stunden 1 bis einschließlich 5 betrug unser Abstand zu Tangruh genau drei Hexfelder.",
+          "H2": "In Stunde 4 und Stunde 5 habe ich den Abstand zu Zaunkante notiert. Genau einmal waren es exakt zwei Hexfelder bis zum nächstgelegenen Feld von Zaunkante.",
+          "H3": "Von Stunde 1 bis einschließlich Stunde 4 befanden wir uns genau zweimal auf einem Nachbarfeld von Flaschenruh. Ein sehr hübscher Name, nebenbei bemerkt.",
+          "H4": "Sowohl in Stunde 1 als auch in Stunde 2 betrug der Abstand zu Flaschenruh genau zwei Hexfelder.",
+          "H5": "Die Etappe von Stunde 2 zu Stunde 3 führte uns nach Südwesten.",
+          "H6": "Zwischen unseren Positionen in Stunde 3 und Stunde 6 liegen genau zwei Hexfelder geometrischer Abstand. Die gefahrenen Etappen abzuzählen wäre hier übrigens die falsche Buchhaltung."
+        },
+        "hints": [],
+        "background": "sea-blue-01",
+        "assetPlacements": [
+          {
+            "id": "art-001",
+            "assetId": "land-coast.settlement.h2.prison-island-03.v1",
+            "anchor": "B1",
+            "objectId": "geo-03"
+          },
+          {
+            "id": "art-002",
+            "assetId": "sea-life.accent.h1.driftwood.v1",
+            "anchor": "D1",
+            "objectId": "geo-01"
+          },
+          {
+            "id": "art-003",
+            "assetId": "sea-life.accent.h1.bottle.v1",
+            "anchor": "D3",
+            "objectId": "geo-02"
+          }
+        ]
+      },
+      "semanticReview": {
+        "kind": "f02b-bound-beta-release-1",
+        "releaseId": "pub-9d596d422dfe800fdca2d5801b2090e7b5a893d2ceb470a88d54f499d734e2e5",
+        "entrySha256": "f2b8f3b7fea95879b876afc1589d9b1d4d220d6c9980a7efb2d4029749d6b89d"
+      }
     },
     {
       "id": "C-07",
-      "dataVersion": 1,
-      "status": "pending",
-      "presentation": null,
-      "semanticReview": null
+      "dataVersion": 3,
+      "status": "approved",
+      "presentation": {
+        "title": "Piraterie im Sitzen",
+        "intro": [
+          "Aus einem Interview von Jette, Erfinderin eines Sitzkissens für Rudernde, mit Sam. Jette hat das Schiefboot als Anlass genommen, Sam um einen ehrlichen Erfahrungsbericht zu bitten. Das Schiefboot war der Ausgangspunkt der Fahrt.",
+          "Jette: „Was wünschen sich Pirat:innen von einem Sitzkissen?“ Sam: „Dass es weich ist.“ Jette: „Und was unterscheidet ein Piratensitzkissen dann von einem gewöhnlichen Sitzkissen?“ Sam: „Das müsste ich auf der Verpackung nachlesen.“",
+          "Jette möchte den Bericht gern mit einer wirklichen Seefahrt illustrieren. Sam steuert die Fahrtaufzeichnungen bei. Die Frage nach dem Kissen beantwortet Sam für den Bericht auf einem anderen Blatt: „Angenehm weich. Keine weiteren Versprechungen.“"
+        ],
+        "objectNames": {
+          "geo-01": "Schiefboot",
+          "geo-02": "Kistenpost"
+        },
+        "clueTexts": {
+          "H1": "In den Stunden 1 bis einschließlich 6 war das Schiff in genau einer Stunde genau 5 Hexfelder von Schiefboot entfernt.",
+          "H2": "In genau zwei der Stunden 2 bis einschließlich 4 war unser Schiff genau 2 Hexfelder von Kistenpost entfernt.",
+          "H3": "In Stunde 4 änderten wir den Kurs gegenüber der Fahrtrichtung der unmittelbar vorherigen Etappe um 120° nach rechts.",
+          "H4": "Von Stunde 5 nach Stunde 6 fuhren wir genau nach Nordosten."
+        },
+        "hints": [],
+        "background": "sea-blue-01",
+        "assetPlacements": [
+          {
+            "id": "art-001",
+            "assetId": "sea-life.accent.h1.rowboat.v1",
+            "anchor": "A5",
+            "objectId": "geo-01"
+          },
+          {
+            "id": "art-002",
+            "assetId": "sea-life.accent.h1.crate.v1",
+            "anchor": "B4",
+            "objectId": "geo-02"
+          }
+        ]
+      },
+      "semanticReview": {
+        "kind": "f02b-bound-beta-release-1",
+        "releaseId": "pub-9d596d422dfe800fdca2d5801b2090e7b5a893d2ceb470a88d54f499d734e2e5",
+        "entrySha256": "0558a1cce98b482aae4f556b66f60520a954e30467fcf098f1d290748b5fef30"
+      }
     },
     {
       "id": "C-08",
-      "dataVersion": 1,
-      "status": "pending",
-      "presentation": null,
-      "semanticReview": null
+      "dataVersion": 3,
+      "status": "approved",
+      "presentation": {
+        "title": "Sam und das Meer auf dem Küchentisch – Teil 1: Ein Meer gesucht",
+        "intro": [
+          "In der Flasche am Zettelort steckt kein Geist, sondern ein Auftrag. „Ich bin Mette, Geräuschemacherin. Ich möchte ein Stück über eine Seefahrt aufführen, für Menschen, die nicht selbst zur See fahren können oder wollen. Hättest du eine echte Fahrt für mich? Meine Bühne ist ein Küchentisch.“",
+          "Sam notiert am Rand: „Brauchen wir einen Sturm? Einen sehr kleinen Sturm? Wie viel Tisch steht zur Verfügung? Das Meer würde ich lieber ausleihen als bauen.“",
+          "Mette hat ausdrücklich um eine wirkliche Fahrt gebeten, nicht um eine Geschichte mit möglichst vielen Ausrufezeichen. Sam legt die Aufzeichnungen der Fahrt vom Zettelort für sie bei. Über die Größe der Wellen im Theater lässt sich später streiten."
+        ],
+        "objectNames": {
+          "geo-01": "Salzfässer",
+          "geo-02": "Holzschaukel",
+          "geo-03": "Kahnknacks",
+          "geo-04": "Astpause",
+          "geo-05": "Zettelort",
+          "geo-06": "Schaukelort"
+        },
+        "clueTexts": {
+          "H1": "In genau einer der Stunden 3 bis einschließlich 6 befand sich das Schiff unmittelbar neben Kahnknacks, also im Abstand von 1 Hexfeld.",
+          "H2": "Für Stunde 6 ist der Abstand des Schiffs zu Schaukelort mit genau 2 Hexfeldern vermerkt.",
+          "H3": "Zu Holzschaukel lautet die Notiz: In den Stunden 1 bis einschließlich 5 betrug der Abstand des Schiffs in genau einer Stunde genau 3 Hexfelder.",
+          "H4": "Von Stunde 1 bis einschließlich Stunde 6 war das Schiff in genau zwei Stunden genau 2 Hexfelder von Astpause entfernt.",
+          "H5": "Sowohl in Stunde 4 als auch in Stunde 5 lag der Abstand des Schiffs zu Salzfässer bei genau 2 Hexfeldern. Die beiden Werte sind kein Abschreibfehler."
+        },
+        "hints": [],
+        "background": "sea-blue-01",
+        "assetPlacements": [
+          {
+            "id": "art-001",
+            "assetId": "sea-life.accent.h1.bottle.v1",
+            "anchor": "A3",
+            "objectId": "geo-05"
+          },
+          {
+            "id": "art-002",
+            "assetId": "sea-life.accent.h1.driftwood.v1",
+            "anchor": "B2",
+            "objectId": "geo-04"
+          },
+          {
+            "id": "art-003",
+            "assetId": "navigation.wreck.h1.offcenter-sloop.v1",
+            "anchor": "B5",
+            "objectId": "geo-03"
+          },
+          {
+            "id": "art-004",
+            "assetId": "sea-life.accent.h1.rowboat.v1",
+            "anchor": "C4",
+            "objectId": "geo-02"
+          },
+          {
+            "id": "art-005",
+            "assetId": "sea-life.accent.h1.barrels.v1",
+            "anchor": "D1",
+            "objectId": "geo-01"
+          },
+          {
+            "id": "art-006",
+            "assetId": "sea-life.accent.h1.buoy.v1",
+            "anchor": "E3",
+            "objectId": "geo-06"
+          }
+        ]
+      },
+      "semanticReview": {
+        "kind": "f02b-bound-beta-release-1",
+        "releaseId": "pub-9d596d422dfe800fdca2d5801b2090e7b5a893d2ceb470a88d54f499d734e2e5",
+        "entrySha256": "aea28adc8dee0140262a342544ed1501fceaedc78cd0158ee1919547e4fd2b3e"
+      }
     },
     {
       "id": "C-09",
-      "dataVersion": 1,
-      "status": "pending",
-      "presentation": null,
-      "semanticReview": null
+      "dataVersion": 3,
+      "status": "approved",
+      "presentation": {
+        "title": "Sam und das Meer auf dem Küchentisch – Teil 5: Carribera in einer Schüssel",
+        "intro": [
+          "Liebes morgiges Ich, das Theater mit Mette ist inzwischen eine sehr überschaubare Sache geworden. Sie möchte eine Seefahrt für Menschen erzählen, die nicht selber mitfahren. Das heißt nicht, dass wir dafür ein Schiff in ein Wohnzimmer tragen müssen.",
+          "Sören hatte eine Idee: „Nimm eine Schüssel für das Wasser, ein Sieb mit ein bisschen trockenem Reis für das Rauschen. Und einen Kochlöffel, falls du umrühren möchtest.“ Mette meint, das reiche ihr als Anfang für die Geräusche. Der Kochlöffel ist noch nicht fest besetzt. Sören möchte ihn auch zum Kochen benutzen können.",
+          "Die Fahrt vom Blaupass ist meine Vorlage für das Stück. Mette hat die Regie, ich habe die Fahrtaufzeichnungen, und das Publikum darf sich sein eigenes Meer vorstellen. Ein Küchentisch ist dafür eigentlich viel besser als eine riesige Kulisse. Man kann sich sogar mit an den Tisch setzen."
+        ],
+        "objectNames": {
+          "geo-01": "Blaupass",
+          "geo-02": "Bojenwacht",
+          "geo-03": "Topfinsel",
+          "geo-04": "Moosdickicht"
+        },
+        "clueTexts": {
+          "H1": "Für Stunde 6: Das Schiff befand sich genau 1 Hexfeld von Blaupass entfernt, also direkt daneben.",
+          "H2": "In Stunde 2 lag der Abstand des Schiffs zu Bojenwacht bei genau 2 Hexfeldern.",
+          "H3": "In genau einer der beiden Stunden 5 und 6 betrug der Abstand des Schiffs zum nächstgelegenen Feld von Moosdickicht genau 2 Hexfelder.",
+          "H4": "In Stunde 6 war das nächstgelegene Feld von Moosdickicht genau 3 Hexfelder vom Schiff entfernt.",
+          "H5": "In den Stunden 1 bis einschließlich 6 befand sich das Schiff in genau drei Stunden unmittelbar neben Blaupass (Abstand 1 Hexfeld).",
+          "H6": "In Stunde 4 war das Schiff genau 1 Hexfeld von Topfinsel entfernt. Für das Theater genügen Sörens eigene Küchengeräte."
+        },
+        "hints": [],
+        "background": "sea-blue-01",
+        "assetPlacements": [
+          {
+            "id": "art-001",
+            "assetId": "land-coast.island.h2.mist-forest-01.v1",
+            "anchor": "A3",
+            "objectId": "geo-04"
+          },
+          {
+            "id": "art-002",
+            "assetId": "land-coast.atoll.h1.broken-passages.v1",
+            "anchor": "C2",
+            "objectId": "geo-01"
+          },
+          {
+            "id": "art-003",
+            "assetId": "sea-life.accent.h1.buoy.v1",
+            "anchor": "D5",
+            "objectId": "geo-02"
+          },
+          {
+            "id": "art-004",
+            "assetId": "land-coast.settlement.h1.restaurant-island.v1",
+            "anchor": "E4",
+            "objectId": "geo-03"
+          }
+        ]
+      },
+      "semanticReview": {
+        "kind": "f02b-bound-beta-release-1",
+        "releaseId": "pub-9d596d422dfe800fdca2d5801b2090e7b5a893d2ceb470a88d54f499d734e2e5",
+        "entrySha256": "7dc53eeb915dc00b6379b83e1e6a60542a89a8c2d8c1958af88a2fffb6aac123"
+      }
     },
     {
       "id": "C-10",
-      "dataVersion": 1,
-      "status": "pending",
-      "presentation": null,
-      "semanticReview": null
+      "dataVersion": 3,
+      "status": "approved",
+      "presentation": {
+        "title": "Sam und das Meer auf dem Küchentisch – Teil 2: Das universelle Fass",
+        "intro": [
+          "Mette macht ein Seefahrtsstück für den Küchentisch, und Sam liefert ihr die Vorlage. Am Daubenkreis hat Sam eine Idee für die Ausstattung: „Wir nehmen ein Fass als Trommel. Laut ist Sturm, sehr laut ist sehr viel Sturm.“",
+          "„Und wie klingt dann ein Schrank, der umfällt?“ – „Auch sehr laut.“ – „Eben.“ Mette hätte lieber ein Geräusch, das etwas erzählt, als eines, das einfach nur beeindruckt. Sam betrachtet das Fass mit dem unguten Gefühl, dass es als Schrank womöglich besser besetzt wäre.",
+          "Für den Entwurf bekommt Mette die Fahrtaufzeichnungen mit dem Ausgangspunkt Daubenkreis. Erst die Geschichte, dann die Geräusche. Sam darf das Fass immerhin schon in der Besetzungsliste unter „Vielleicht“ eintragen."
+        ],
+        "objectNames": {
+          "geo-01": "Schaumspalt",
+          "geo-02": "Daubenkreis",
+          "geo-03": "Flackerhut",
+          "geo-04": "Fernblick",
+          "geo-05": "Tangwache"
+        },
+        "clueTexts": {
+          "H1": "In genau einer der beiden Stunden 1 und 2 war das Schiff genau 4 Hexfelder von Fernblick entfernt.",
+          "H2": "Im Logbuch steht: In genau einer der Stunden 2 bis einschließlich 6 war das Schiff genau 4 Hexfelder von Tangwache entfernt.",
+          "H3": "Für die Stunden 1 bis einschließlich 3 ist außerdem festgehalten: In genau zwei dieser Stunden war das Schiff unmittelbar neben Tangwache (Abstand 1 Hexfeld)."
+        },
+        "hints": [],
+        "background": "sea-blue-01",
+        "assetPlacements": [
+          {
+            "id": "art-001",
+            "assetId": "sea-life.accent.h1.barrels.v1",
+            "anchor": "B1",
+            "objectId": "geo-02"
+          },
+          {
+            "id": "art-002",
+            "assetId": "navigation.lighthouse.h1.cyan-magenta-island.v1",
+            "anchor": "B4",
+            "objectId": "geo-03"
+          },
+          {
+            "id": "art-003",
+            "assetId": "sea-life.accent.h1.driftwood.v1",
+            "anchor": "C2",
+            "objectId": "geo-05"
+          },
+          {
+            "id": "art-004",
+            "assetId": "land-coast.atoll.h1.broken-passages.v1",
+            "anchor": "D4",
+            "objectId": "geo-01"
+          },
+          {
+            "id": "art-005",
+            "assetId": "navigation.lighthouse.h1.offcenter-beacon.v1",
+            "anchor": "E1",
+            "objectId": "geo-04"
+          }
+        ]
+      },
+      "semanticReview": {
+        "kind": "f02b-bound-beta-release-1",
+        "releaseId": "pub-9d596d422dfe800fdca2d5801b2090e7b5a893d2ceb470a88d54f499d734e2e5",
+        "entrySha256": "098a74cdff1df4fec44dd121dde870c1f76ef7e440194bba866a22ae04ecc0d2"
+      }
     },
     {
       "id": "C-11",
-      "dataVersion": 1,
-      "status": "pending",
-      "presentation": null,
-      "semanticReview": null
+      "dataVersion": 3,
+      "status": "approved",
+      "presentation": {
+        "title": "Die amtliche Nebenkostenabrechnung",
+        "intro": [
+          "++ AN DIE PIRAT:INNEN-INNUNG +++",
+          "++ BEANTRAGE ERSTATTUNG DER NAVIGATIONSKOSTEN +++ FAHRTBEGINN NEBELLICHT +++ VOLLSTÄNDIGES FAHRTPROTOKOLL FEHLT +++ AUFZEICHNUNGEN ANBEI +++",
+          "++ BITTE AUCH KOSTEN DIESES TELEGRAMMS ERSTATTEN +++ JEDES WORT KOSTET +++ DANKE +++"
+        ],
+        "objectNames": {
+          "geo-01": "Plankendorf",
+          "geo-02": "Wackelkahn",
+          "geo-03": "Schattenhain",
+          "geo-04": "Nebellicht",
+          "geo-05": "Hinterbucht"
+        },
+        "clueTexts": {
+          "H1": "STUNDE 1 BIS EINSCHLIESSLICH 5: NIE AUF NACHBARFELD VON WACKELKAHN.",
+          "H2": "STUNDE 2 BIS EINSCHLIESSLICH 5: NIE EXAKT VIER HEXFELDER ABSTAND ZU WACKELKAHN.",
+          "H3": "STUNDE 5 UND 6: IN GENAU EINER DIESER STUNDEN AUF NACHBARFELD VON WACKELKAHN.",
+          "H4": "STUNDE 3 BIS EINSCHLIESSLICH 6: IN GENAU EINER STUNDE EXAKT DREI HEXFELDER ABSTAND ZU NEBELLICHT."
+        },
+        "hints": [],
+        "background": "sea-blue-01",
+        "assetPlacements": [
+          {
+            "id": "art-001",
+            "assetId": "navigation.lighthouse.h1.offcenter-beacon.v1",
+            "anchor": "A3",
+            "objectId": "geo-04"
+          },
+          {
+            "id": "art-002",
+            "assetId": "land-coast.island.h3.smuggler-cove.v1",
+            "anchor": "B2",
+            "objectId": "geo-05"
+          },
+          {
+            "id": "art-003",
+            "assetId": "land-coast.island.h2.mist-forest-02.v1",
+            "anchor": "C5",
+            "objectId": "geo-03"
+          },
+          {
+            "id": "art-004",
+            "assetId": "land-coast.settlement.h2.hut-settlement-02.v1",
+            "anchor": "E3",
+            "objectId": "geo-01"
+          },
+          {
+            "id": "art-005",
+            "assetId": "sea-life.accent.h1.rowboat.v1",
+            "anchor": "E5",
+            "objectId": "geo-02"
+          }
+        ]
+      },
+      "semanticReview": {
+        "kind": "f02b-bound-beta-release-1",
+        "releaseId": "pub-9d596d422dfe800fdca2d5801b2090e7b5a893d2ceb470a88d54f499d734e2e5",
+        "entrySha256": "f4bd6a36ddb937a9e56ce0b782af0428e8e130c75f18785b38376e1dc368ffa0"
+      }
     },
     {
       "id": "C-12",
-      "dataVersion": 1,
-      "status": "pending",
-      "presentation": null,
-      "semanticReview": null
+      "dataVersion": 3,
+      "status": "approved",
+      "presentation": {
+        "title": "Viele Grüße von Knopf",
+        "intro": [
+          "Liebe Frau Hummel, am Riffbogen möchte ich Ihnen meinen kleinen Reisebegleiter vorstellen: Knopf, ehemaliger Mitarbeiter der internen Hamsterpost der Buddelbecker Bank, jetzt Haustier. Er hat ein eigenes kleines Reisehäuschen und muss keine Nachrichten befördern. Ich habe ihm erklärt, dass er hier nicht beruflich unterwegs ist. Er hat an einem Sonnenblumenkern genagt.",
+          "Weil Sie sich so lange um ihn gekümmert haben, dachte ich, Sie hätten vielleicht gern etwas von unserer Fahrt zu lesen. Die Karte mit der Fahrt ab Riffbogen lege ich dem Brief bei, sobald ich den Weg aus meinen Notizen zusammengestellt habe. Das ist etwas anderes als ein Rohrplan, aber vielleicht gefällt Ihnen das gerade deshalb.",
+          "Viele Grüße, Sam. Knopf lässt einen Nagespan beilegen."
+        ],
+        "objectNames": {
+          "geo-01": "Korkpost",
+          "geo-02": "Wachlicht",
+          "geo-03": "Buchtblick",
+          "geo-04": "Strohsaum",
+          "geo-05": "Bimmelort",
+          "geo-06": "Kisteninsel",
+          "geo-07": "Riffbogen"
+        },
+        "clueTexts": {
+          "H1": "In Stunde 6 lag das Schiff genau 2 Hexfelder von Wachlicht entfernt.",
+          "H2": "In genau einer der Stunden 3 bis einschließlich 5 war unser Schiff genau 3 Hexfelder vom Ausgangspunkt Riffbogen entfernt.",
+          "H3": "In den Stunden 1 bis einschließlich 6 betrug der Abstand des Schiffs zu Korkpost in genau zwei Stunden genau 3 Hexfelder.",
+          "H4": "Die Position des Schiffs in Stunde 3 war im Hexraster genau 2 Hexfelder von seiner Position in Stunde 6 entfernt."
+        },
+        "hints": [],
+        "background": "sea-blue-01",
+        "assetPlacements": [
+          {
+            "id": "art-001",
+            "assetId": "land-coast.atoll.h1.broken-passages.v1",
+            "anchor": "A1",
+            "objectId": "geo-07"
+          },
+          {
+            "id": "art-002",
+            "assetId": "sea-life.accent.h1.buoy.v1",
+            "anchor": "A3",
+            "objectId": "geo-05"
+          },
+          {
+            "id": "art-003",
+            "assetId": "sea-life.accent.h1.bottle.v1",
+            "anchor": "A5",
+            "objectId": "geo-01"
+          },
+          {
+            "id": "art-004",
+            "assetId": "land-coast.island.h2.lookout-bay-02.v1",
+            "anchor": "B2",
+            "objectId": "geo-03"
+          },
+          {
+            "id": "art-005",
+            "assetId": "land-coast.settlement.h2.hut-settlement-03.v1",
+            "anchor": "B4",
+            "objectId": "geo-04"
+          },
+          {
+            "id": "art-006",
+            "assetId": "sea-life.accent.h1.crate.v1",
+            "anchor": "E1",
+            "objectId": "geo-06"
+          },
+          {
+            "id": "art-007",
+            "assetId": "navigation.lighthouse.h1.offcenter-beacon.v1",
+            "anchor": "E4",
+            "objectId": "geo-02"
+          }
+        ]
+      },
+      "semanticReview": {
+        "kind": "f02b-bound-beta-release-1",
+        "releaseId": "pub-9d596d422dfe800fdca2d5801b2090e7b5a893d2ceb470a88d54f499d734e2e5",
+        "entrySha256": "2ec1df3ac417a98921abdca71716e20b53b4f79f70d282b8235319195c380c14"
+      }
     },
     {
       "id": "C-13",
-      "dataVersion": 1,
-      "status": "pending",
-      "presentation": null,
-      "semanticReview": null
+      "dataVersion": 3,
+      "status": "approved",
+      "presentation": {
+        "title": "Sam und das Meer auf dem Küchentisch – Teil 4: Eine Frage des Publikums",
+        "intro": [
+          "Am Korkpost findet Sam eine Rückmeldung zu Mettes geplantem Tischtheater. Sie stammt von Oskar, der gern einmal eine Seefahrt miterleben würde, ohne selbst aufs Wasser zu müssen: „Ihr dürft ruhig auch erzählen, wo das Schiff war. Ich brauche keinen besonderen Schatz und keinen Kampf. Ich möchte mir vorstellen können, wie es ist, unterwegs zu sein.“",
+          "Sam hatte beim Blick auf die Seekarte schon einen schönen Titel mit einem Tempel und einem sehr gefährlichen Geheimnis im Kopf. Dummerweise ist ein Tempel auf einer Karte noch kein erlebtes Tempelabenteuer. Oskar will keine Heldengeschichte auf Verdacht.",
+          "„Du machst die Regie“, sagt Sam zu Mette. „Ich kümmere mich um die wirkliche Fahrt.“ Dafür liegen die Aufzeichnungen mit dem Start am Korkpost bereit."
+        ],
+        "objectNames": {
+          "geo-01": "Tempelblick",
+          "geo-02": "Kokosknick",
+          "geo-03": "Korkpost",
+          "geo-04": "Dunstzipfel",
+          "geo-05": "Ankerpunkt"
+        },
+        "clueTexts": {
+          "H1": "In genau einer der Stunden 4 bis einschließlich 6 befand sich das Schiff unmittelbar neben Kokosknick, im Abstand von genau 1 Hexfeld.",
+          "H2": "In den Stunden 3 bis einschließlich 5 war das Schiff in genau zwei Stunden genau 2 Hexfelder von Kokosknick entfernt.",
+          "H3": "Für Stunde 5 steht im Bericht: Das Schiff befand sich unmittelbar neben Ankerpunkt, im Abstand von genau 1 Hexfeld.",
+          "H4": "In Stunde 4 betrug der Abstand des Schiffs zum nächstgelegenen Feld von Tempelblick genau 3 Hexfelder."
+        },
+        "hints": [],
+        "background": "sea-blue-01",
+        "assetPlacements": [
+          {
+            "id": "art-001",
+            "assetId": "sea-life.accent.h1.bottle.v1",
+            "anchor": "A3",
+            "objectId": "geo-03"
+          },
+          {
+            "id": "art-002",
+            "assetId": "land-coast.island.h2.mist-forest-03.v1",
+            "anchor": "B1",
+            "objectId": "geo-04"
+          },
+          {
+            "id": "art-003",
+            "assetId": "land-coast.island.h4.jungle-temple.v1",
+            "anchor": "B4",
+            "objectId": "geo-01"
+          },
+          {
+            "id": "art-004",
+            "assetId": "sea-life.accent.h1.buoy.v1",
+            "anchor": "D1",
+            "objectId": "geo-05"
+          },
+          {
+            "id": "art-005",
+            "assetId": "land-coast.island.h1.palm-beach.v1",
+            "anchor": "E3",
+            "objectId": "geo-02"
+          }
+        ]
+      },
+      "semanticReview": {
+        "kind": "f02b-bound-beta-release-1",
+        "releaseId": "pub-9d596d422dfe800fdca2d5801b2090e7b5a893d2ceb470a88d54f499d734e2e5",
+        "entrySha256": "ff8949b4e444405c7d7634340fbc1f215df24ed68edfe27109f1814b070bc562"
+      }
     },
     {
       "id": "C-14",
-      "dataVersion": 1,
-      "status": "pending",
-      "presentation": null,
-      "semanticReview": null
+      "dataVersion": 3,
+      "status": "approved",
+      "presentation": {
+        "title": "Niemand muss furchtlos sein",
+        "intro": [
+          "Am Krummkahn wirkt der neue Mitfahrende Nils etwas bedrückt. „Wenn ich an Bord etwas falsch mache, merkt das doch sofort jeder.“ Sam schüttelt den Kopf. „Du musst hier niemandem etwas beweisen.“",
+          "Nils wirkt erleichtert. Sam bietet an, die Fahrt ab Krummkahn gemeinsam anhand der Aufzeichnungen nachzuvollziehen. So kann man sich mit einer Seekarte vertraut machen, ohne sich vor irgendwem als besonders furchtlos ausgeben zu müssen. Und einen Schiffbruch muss man für eine gute Piratengeschichte auch nicht eigens veranstalten."
+        ],
+        "objectNames": {
+          "geo-01": "Astflotte",
+          "geo-02": "Krummkahn"
+        },
+        "clueTexts": {
+          "H1": "In genau einer der beiden Stunden 5 und 6 war das Schiff genau 5 Hexfelder von Krummkahn entfernt.",
+          "H2": "Der Kurswechsel in Stunde 5 betrug gegenüber der Fahrtrichtung der unmittelbar vorherigen Etappe 120° nach links.",
+          "H3": "In Stunde 3 wurde der Kurs gegenüber der Fahrtrichtung der unmittelbar vorherigen Etappe um 60° nach links geändert."
+        },
+        "hints": [],
+        "background": "sea-blue-01",
+        "assetPlacements": [
+          {
+            "id": "art-001",
+            "assetId": "navigation.wreck.h1.offcenter-sloop.v1",
+            "anchor": "D5",
+            "objectId": "geo-02"
+          },
+          {
+            "id": "art-002",
+            "assetId": "sea-life.accent.h1.driftwood.v1",
+            "anchor": "E2",
+            "objectId": "geo-01"
+          }
+        ]
+      },
+      "semanticReview": {
+        "kind": "f02b-bound-beta-release-1",
+        "releaseId": "pub-9d596d422dfe800fdca2d5801b2090e7b5a893d2ceb470a88d54f499d734e2e5",
+        "entrySha256": "bec7227e3055870994fc67e9019cfd938f844a6fa3e09421eb020cae9bcc5e68"
+      }
     },
     {
       "id": "C-15",
-      "dataVersion": 1,
-      "status": "pending",
-      "presentation": null,
-      "semanticReview": null
+      "dataVersion": 3,
+      "status": "approved",
+      "presentation": {
+        "title": "Eine freundliche Piratenflagge",
+        "intro": [
+          "Entwurfszettel für Susi von Nadel und Faden. Sam möchte eine Piratenflagge, bei der man auch als freundlicher Mensch nicht sofort verdächtig wirkt. Vorschlag: Der Totenkopf wird durch ein Gesicht ersetzt, das aussieht, als hätte es gerade jemanden erkannt, den es mag. Susi darf sich frei fühlen, den Vorschlag zu verwerfen.",
+          "Das kleine Bojenmotiv am Grünpunkt, dem Ausgangspunkt der Fahrt, hat Sam noch auf eine andere Idee gebracht: Statt eines Gesichts könnte auf dem Stoff die Erinnerung an eine wirkliche Fahrt zu sehen sein. Nicht als Signalflagge, sondern als persönliches Motiv.",
+          "Für den Entwurf liegt die Karte bei. Die Fahrtaufzeichnungen gehören nicht auf den Stoff. Sam möchte erst den Weg rekonstruieren und dann mit Susi überlegen, wie daraus ein schönes Muster werden könnte."
+        ],
+        "objectNames": {
+          "geo-01": "Fassdrift",
+          "geo-02": "Grünpunkt"
+        },
+        "clueTexts": {
+          "H1": "Für die Stunden 3 bis einschließlich 6 gilt: In keiner dieser Stunden betrug der Abstand des Schiffs zu Grünpunkt genau 2 Hexfelder.",
+          "H2": "In Stunde 1 war das Schiff nicht genau 4 Hexfelder von Fassdrift entfernt.",
+          "H3": "In Stunde 2 drehte der Kurs gegenüber der Fahrtrichtung der unmittelbar vorherigen Etappe um 60° nach rechts.",
+          "H4": "Die beiden Schiffspositionen in Stunde 3 und Stunde 6 lagen im Hexraster genau 1 Hexfeld auseinander.",
+          "H5": "Die Schiffsposition in Stunde 0 und die in Stunde 4 hatten im Hexraster einen Abstand von genau 3 Hexfeldern zueinander."
+        },
+        "hints": [],
+        "background": "sea-blue-01",
+        "assetPlacements": [
+          {
+            "id": "art-001",
+            "assetId": "sea-life.accent.h1.buoy.v1",
+            "anchor": "C5",
+            "objectId": "geo-02"
+          },
+          {
+            "id": "art-002",
+            "assetId": "sea-life.accent.h1.barrels.v1",
+            "anchor": "E1",
+            "objectId": "geo-01"
+          }
+        ]
+      },
+      "semanticReview": {
+        "kind": "f02b-bound-beta-release-1",
+        "releaseId": "pub-9d596d422dfe800fdca2d5801b2090e7b5a893d2ceb470a88d54f499d734e2e5",
+        "entrySha256": "7faa60b1f8bd42c19fcca1c7a4cefe0e22efde18c222a193f76d38a2b2ac2e8f"
+      }
     }
   ]
 }

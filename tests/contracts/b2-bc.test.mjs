@@ -138,7 +138,7 @@ test('export is byte-identical, repairs 700 directories, and protected inventori
    assert.equal(presentation.required.includes('cluePlaceRefs'),false);
    delete presentation.properties.cluePlaceRefs;
    assert.deepEqual(schema,old,ref+' changed beyond optional presentation references');
-  }else if(ref==='puzzles/manifest.json')assertCatalogExtension(JSON.parse(current),JSON.parse(original));
+  }else if(ref==='puzzles/manifest.json')assertCatalogExtension(JSON.parse(fs.readFileSync(path.join(ROOT,'puzzles/demo-manifest.json'))),JSON.parse(original));
   else assert.equal(sha256(current),sha256(original),ref);
  }
 });

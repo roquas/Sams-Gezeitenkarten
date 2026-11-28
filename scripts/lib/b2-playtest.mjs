@@ -108,7 +108,7 @@ export function validatePlaytestBindings({registry,manifest,rows}){
 }
 export function buildPlaytest(source=readPlaytestSource()){
  const {registry,manifest}=source,byVariant=validatePlaytestBindings(source);
- const catalog=read('puzzles/manifest.json'),assetLibrary=read('assets/catalog/library.json');
+ const catalog=read('puzzles/demo-manifest.json'),assetLibrary=read('assets/catalog/library.json');
  const background=(manifest.sourceManifest??manifest).input.b1Manifest.input.batchManifest.provenance.backgroundId;
  const files=new Map(),entries=[];
  for(const entry of [...registry.entries].sort((a,b)=>a.testName.localeCompare(b.testName))){

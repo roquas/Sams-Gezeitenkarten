@@ -2,11 +2,12 @@
   "identity": {
     "instanceId": "inst-44fff1572c07f7be6041ab5105e1a4365135475170db7cd0a4c9b2f680d1d944",
     "mapStructureId": "map-2b9fbb64d1d5e2990cd38296a495424caf28e3f5f54bbd8d0c3da56f3643bc86",
+    "sourcePublicationId": "pub-9d596d422dfe800fdca2d5801b2090e7b5a893d2ceb470a88d54f499d734e2e5",
     "variantId": "var-1dd5a6a72713fbfda2d30d18fc3e347df0afe377d04e116900f1438d8495a5d9"
   },
   "projectionSchemaVersion": 2,
   "puzzle": {
-    "dataVersion": 1,
+    "dataVersion": 3,
     "id": "C-10",
     "logic": {
       "clues": [
@@ -88,55 +89,56 @@
     "presentation": {
       "assetPlacements": [
         {
-          "anchor": "D4",
-          "assetId": "land-coast.atoll.h1.broken-passages.v1",
-          "id": "art-01",
-          "objectId": "geo-01"
-        },
-        {
           "anchor": "B1",
           "assetId": "sea-life.accent.h1.barrels.v1",
-          "id": "art-02",
+          "id": "art-001",
           "objectId": "geo-02"
         },
         {
           "anchor": "B4",
           "assetId": "navigation.lighthouse.h1.cyan-magenta-island.v1",
-          "id": "art-03",
+          "id": "art-002",
           "objectId": "geo-03"
-        },
-        {
-          "anchor": "E1",
-          "assetId": "navigation.lighthouse.h1.offcenter-beacon.v1",
-          "id": "art-04",
-          "objectId": "geo-04"
         },
         {
           "anchor": "C2",
           "assetId": "sea-life.accent.h1.driftwood.v1",
-          "id": "art-05",
+          "id": "art-003",
           "objectId": "geo-05"
+        },
+        {
+          "anchor": "D4",
+          "assetId": "land-coast.atoll.h1.broken-passages.v1",
+          "id": "art-004",
+          "objectId": "geo-01"
+        },
+        {
+          "anchor": "E1",
+          "assetId": "navigation.lighthouse.h1.offcenter-beacon.v1",
+          "id": "art-005",
+          "objectId": "geo-04"
         }
       ],
       "background": "sea-blue-01",
       "clueTexts": {
-        "H1": "Von Stunde 1 bis Stunde 2 war das Schiff genau einmal genau 4 Hexfelder von dem Ort geo-04 (E1) entfernt.",
-        "H2": "Von Stunde 2 bis Stunde 6 war das Schiff genau einmal genau 4 Hexfelder von dem Ort geo-05 (C2) entfernt.",
-        "H3": "Von Stunde 1 bis Stunde 3 war das Schiff genau zweimal neben dem Ort geo-05 (C2)."
+        "H1": "In genau einer der beiden Stunden 1 und 2 war das Schiff genau 4 Hexfelder von Fernblick entfernt.",
+        "H2": "Im Logbuch steht: In genau einer der Stunden 2 bis einschließlich 6 war das Schiff genau 4 Hexfelder von Tangwache entfernt.",
+        "H3": "Für die Stunden 1 bis einschließlich 3 ist außerdem festgehalten: In genau zwei dieser Stunden war das Schiff unmittelbar neben Tangwache (Abstand 1 Hexfeld)."
       },
       "hints": [],
       "intro": [
-        "Redaktionelle Vorschau – Podcasttexte und Bedeutungsprüfung stehen noch aus.",
-        "Hexabstand zu einem Ort: kleinster geometrischer Abstand zu einer seiner Zellen; Land verlängert ihn nicht."
+        "Mette macht ein Seefahrtsstück für den Küchentisch, und Sam liefert ihr die Vorlage. Am Daubenkreis hat Sam eine Idee für die Ausstattung: „Wir nehmen ein Fass als Trommel. Laut ist Sturm, sehr laut ist sehr viel Sturm.“",
+        "„Und wie klingt dann ein Schrank, der umfällt?“ – „Auch sehr laut.“ – „Eben.“ Mette hätte lieber ein Geräusch, das etwas erzählt, als eines, das einfach nur beeindruckt. Sam betrachtet das Fass mit dem unguten Gefühl, dass es als Schrank womöglich besser besetzt wäre.",
+        "Für den Entwurf bekommt Mette die Fahrtaufzeichnungen mit dem Ausgangspunkt Daubenkreis. Erst die Geschichte, dann die Geräusche. Sam darf das Fass immerhin schon in der Besetzungsliste unter „Vielleicht“ eintragen."
       ],
       "objectNames": {
-        "geo-01": "Ort geo-01",
-        "geo-02": "Ort geo-02",
-        "geo-03": "Ort geo-03",
-        "geo-04": "Ort geo-04",
-        "geo-05": "Ort geo-05"
+        "geo-01": "Schaumspalt",
+        "geo-02": "Daubenkreis",
+        "geo-03": "Flackerhut",
+        "geo-04": "Fernblick",
+        "geo-05": "Tangwache"
       },
-      "title": "C-10"
+      "title": "Sam und das Meer auf dem Küchentisch – Teil 2: Das universelle Fass"
     },
     "rulesVersion": "gezeitenkarten-2",
     "schemaVersion": 2

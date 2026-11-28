@@ -1,14 +1,14 @@
 """Local deterministic playtest ZIP, using the existing runtime packager."""
 import subprocess
 import zipfile
-from package import ROOT, collect, deployment_bytes, deployment_name
+from package import ROOT, technical_playtest_files, deployment_bytes, deployment_name
 
 
 def package_positive():
     # Fresh validated public projection; no generation or diagnostic export.
     subprocess.run(['node', str(ROOT / 'scripts/export-b2-playtest.mjs'),
                     '--stock', 'POSITIVE'], cwd=ROOT, check=True)
-    files = collect(ROOT)
+    files = technical_playtest_files(ROOT)
     files += ['.dev/b2-positive/B2-POSITIVE-01.json', '.dev/b2-positive/manifest.json']
     output = ROOT / 'dist/B2-positive-playtest.zip'
     output.parent.mkdir(exist_ok=True)

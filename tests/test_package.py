@@ -19,7 +19,7 @@ spec.loader.exec_module(packager)
 class PackagingTests(unittest.TestCase):
     def test_private_b2_stock_is_not_packaged(self):
         self.assertFalse(any(ref.startswith(('.dev/', 'docs/', 'scripts/')) for ref in self.files))
-        self.assertEqual(json.loads((ROOT / 'puzzles/manifest.json').read_text())['defaultId'], 'drei-peilungen')
+        self.assertEqual(json.loads((ROOT / 'puzzles/manifest.json').read_text())['defaultId'], 'C-06')
         for ref in self.files:
             if ref.endswith('.json'):
                 text = (ROOT / ref).read_text()
@@ -27,16 +27,16 @@ class PackagingTests(unittest.TestCase):
                                       'B2-S01-', 'B2-S02-', 'B2-BC-', 'B2-POSITIVE-', 'gk-b2-search-run-sha256', 'presentationAssignment', 'crossTable'):
                     self.assertNotIn(private_field, text, ref)
 
-    def test_regular_standard_and_rule_images_are_in_the_validated_runtime(self):
+    def test_complete_release_inventory_and_rules_are_in_runtime(self):
         manifest = json.loads((ROOT / 'puzzles/manifest.json').read_text())
-        self.assertEqual([p['id'] for p in manifest['puzzles']], ['model-demo', 'drei-peilungen'])
-        standard = json.loads((ROOT / 'puzzles/drei-peilungen.json').read_text())
-        self.assertEqual(standard['puzzle']['logic']['steps'], 6)
-        self.assertNotIn('solution', standard['puzzle'])
-        for ref in ['puzzles/drei-peilungen.json', 'src/ui/rules.mjs',
+        self.assertEqual(len(manifest['puzzles']), 15)
+        self.assertEqual(set(p['id'] for p in manifest['puzzles']), {f'C-{i:02}' for i in range(1,16)})
+        for ref in ['puzzles/inventory.json', 'assets/catalog/community-beta.json', 'src/ui/rules.mjs',
                     'assets/rules/title-map.jpg', 'assets/rules/hours.png',
                     'assets/rules/marks.png', 'assets/rules/tools.png', 'assets/rules/route.png']:
             self.assertIn(ref, self.files)
+        self.assertNotIn('puzzles/model-demo.json', self.files)
+        self.assertNotIn('puzzles/drei-peilungen.json', self.files)
 
     @classmethod
     def setUpClass(cls):
@@ -50,7 +50,16 @@ class PackagingTests(unittest.TestCase):
             target = self.root / ref
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(ROOT / ref, target)
-        # Keep just the guaranteed demo package. Other installed assets are optional.
+        # Isolated technical fixture preserves the packager's general validation contracts.
+        for ref in ['puzzles/model-demo.json', 'assets/catalog/library.json']:
+            shutil.copyfile(ROOT / ref, self.root / ref)
+        (self.root / 'puzzles/inventory.json').unlink()
+        self.write('puzzles/manifest.json', json.loads((ROOT / 'puzzles/demo-manifest.json').read_text()))
+        library = self.read('assets/catalog/library.json')
+        for ref in [a['image']['path'] for a in library['assets']] + [b['image'] for b in library['backgrounds']]:
+            target = self.root / ref
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(ROOT / ref, target)
         dto = self.read('puzzles/model-demo.json')
         manifest = self.read('puzzles/manifest.json')
         manifest['defaultId'] = 'model-demo'

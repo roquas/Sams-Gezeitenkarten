@@ -21,7 +21,7 @@ class PositiveV2PackagingTests(unittest.TestCase):
         first = hashlib.sha256(output.read_bytes()).hexdigest()
         subprocess.run(command, cwd=ROOT, check=True, capture_output=True)
         self.assertEqual(hashlib.sha256(output.read_bytes()).hexdigest(), first)
-        runtime = packager.collect(ROOT)
+        runtime = packager.technical_playtest_files(ROOT)
         extras = {'.dev/b2-positive-v2/manifest.json', '.dev/b2-positive-v2/B2-POSITIVE-V2-01.json'}
         expected = {packager.deployment_name(ref) for ref in runtime} | extras
         with zipfile.ZipFile(output) as archive:

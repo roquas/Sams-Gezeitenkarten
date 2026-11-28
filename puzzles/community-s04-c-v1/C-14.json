@@ -2,11 +2,12 @@
   "identity": {
     "instanceId": "inst-215a5d662d11dabd52aa092c5e270bd2cd644462e59107c048a3e26ff5c90043",
     "mapStructureId": "map-11d5cacc74e77ce2f8de46afe00678447d3e4210d97cd72abfe4754301deb23e",
+    "sourcePublicationId": "pub-9d596d422dfe800fdca2d5801b2090e7b5a893d2ceb470a88d54f499d734e2e5",
     "variantId": "var-99d32997b8a8f6334eff448abcc10de769e6dc962507052ca0906e32bb0e2fe0"
   },
   "projectionSchemaVersion": 2,
   "puzzle": {
-    "dataVersion": 1,
+    "dataVersion": 3,
     "id": "C-14",
     "logic": {
       "clues": [
@@ -61,34 +62,34 @@
     "presentation": {
       "assetPlacements": [
         {
-          "anchor": "E2",
-          "assetId": "sea-life.accent.h1.driftwood.v1",
-          "id": "art-01",
-          "objectId": "geo-01"
-        },
-        {
           "anchor": "D5",
           "assetId": "navigation.wreck.h1.offcenter-sloop.v1",
-          "id": "art-02",
+          "id": "art-001",
           "objectId": "geo-02"
+        },
+        {
+          "anchor": "E2",
+          "assetId": "sea-life.accent.h1.driftwood.v1",
+          "id": "art-002",
+          "objectId": "geo-01"
         }
       ],
       "background": "sea-blue-01",
       "clueTexts": {
-        "H1": "Von Stunde 5 bis Stunde 6 war das Schiff genau einmal genau 5 Hexfelder von dem Ort geo-02 (D5) entfernt.",
-        "H2": "Kurswechsel in Stunde 5 gegenüber der unmittelbar vorherigen Fahrtrichtung: 120° links.",
-        "H3": "Kurswechsel in Stunde 3 gegenüber der unmittelbar vorherigen Fahrtrichtung: 60° links."
+        "H1": "In genau einer der beiden Stunden 5 und 6 war das Schiff genau 5 Hexfelder von Krummkahn entfernt.",
+        "H2": "Der Kurswechsel in Stunde 5 betrug gegenüber der Fahrtrichtung der unmittelbar vorherigen Etappe 120° nach links.",
+        "H3": "In Stunde 3 wurde der Kurs gegenüber der Fahrtrichtung der unmittelbar vorherigen Etappe um 60° nach links geändert."
       },
       "hints": [],
       "intro": [
-        "Redaktionelle Vorschau – Podcasttexte und Bedeutungsprüfung stehen noch aus.",
-        "Hexabstand zu einem Ort: kleinster geometrischer Abstand zu einer seiner Zellen; Land verlängert ihn nicht."
+        "Am Krummkahn wirkt der neue Mitfahrende Nils etwas bedrückt. „Wenn ich an Bord etwas falsch mache, merkt das doch sofort jeder.“ Sam schüttelt den Kopf. „Du musst hier niemandem etwas beweisen.“",
+        "Nils wirkt erleichtert. Sam bietet an, die Fahrt ab Krummkahn gemeinsam anhand der Aufzeichnungen nachzuvollziehen. So kann man sich mit einer Seekarte vertraut machen, ohne sich vor irgendwem als besonders furchtlos ausgeben zu müssen. Und einen Schiffbruch muss man für eine gute Piratengeschichte auch nicht eigens veranstalten."
       ],
       "objectNames": {
-        "geo-01": "Ort geo-01",
-        "geo-02": "Ort geo-02"
+        "geo-01": "Astflotte",
+        "geo-02": "Krummkahn"
       },
-      "title": "C-14"
+      "title": "Niemand muss furchtlos sein"
     },
     "rulesVersion": "gezeitenkarten-2",
     "schemaVersion": 2

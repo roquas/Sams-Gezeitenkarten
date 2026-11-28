@@ -18,9 +18,10 @@ class Handler(SimpleHTTPRequestHandler):
 
     def translate_path(self, path):
         path = urlsplit(path).path
-        if not path.startswith(PREFIX):
+        prefix = next((p for p in [PREFIX, '/gk/alternate-release/'] if path.startswith(p)), None)
+        if prefix is None:
             return str(ROOT / '__outside_deployment__')
-        relative = path[len(PREFIX):]
+        relative = path[len(prefix):]
         return super().translate_path('/' + relative)
 
     def send_header(self, keyword, value):

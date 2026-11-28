@@ -2,11 +2,12 @@
   "identity": {
     "instanceId": "inst-9420fc57e05f90dde60bb087bf5a89ff2757d514b914726a6c1bb83aacf65771",
     "mapStructureId": "map-643cd9357e326d6e6f4d5b2045f551fdb40eecac3850b907123ae4062404e41c",
+    "sourcePublicationId": "pub-9d596d422dfe800fdca2d5801b2090e7b5a893d2ceb470a88d54f499d734e2e5",
     "variantId": "var-a512eb09f0dceb5cbf822d8129124c6f87e831b617397f6af806dc0f2fc75103"
   },
   "projectionSchemaVersion": 2,
   "puzzle": {
-    "dataVersion": 1,
+    "dataVersion": 3,
     "id": "C-13",
     "logic": {
       "clues": [
@@ -97,56 +98,57 @@
     "presentation": {
       "assetPlacements": [
         {
-          "anchor": "B4",
-          "assetId": "land-coast.island.h4.jungle-temple.v1",
-          "id": "art-01",
-          "objectId": "geo-01"
-        },
-        {
-          "anchor": "E3",
-          "assetId": "land-coast.island.h1.palm-beach.v1",
-          "id": "art-02",
-          "objectId": "geo-02"
-        },
-        {
           "anchor": "A3",
           "assetId": "sea-life.accent.h1.bottle.v1",
-          "id": "art-03",
+          "id": "art-001",
           "objectId": "geo-03"
         },
         {
           "anchor": "B1",
           "assetId": "land-coast.island.h2.mist-forest-03.v1",
-          "id": "art-04",
+          "id": "art-002",
           "objectId": "geo-04"
+        },
+        {
+          "anchor": "B4",
+          "assetId": "land-coast.island.h4.jungle-temple.v1",
+          "id": "art-003",
+          "objectId": "geo-01"
         },
         {
           "anchor": "D1",
           "assetId": "sea-life.accent.h1.buoy.v1",
-          "id": "art-05",
+          "id": "art-004",
           "objectId": "geo-05"
+        },
+        {
+          "anchor": "E3",
+          "assetId": "land-coast.island.h1.palm-beach.v1",
+          "id": "art-005",
+          "objectId": "geo-02"
         }
       ],
       "background": "sea-blue-01",
       "clueTexts": {
-        "H1": "Von Stunde 4 bis Stunde 6 war das Schiff genau einmal neben dem Ort geo-02 (E3).",
-        "H2": "Von Stunde 3 bis Stunde 5 war das Schiff genau zweimal genau 2 Hexfelder von dem Ort geo-02 (E3) entfernt.",
-        "H3": "Hexabstand in Stunde 5 zu Ort geo-05 (D1): genau 1.",
-        "H4": "Hexabstand in Stunde 4 zu Ort geo-01 (B4, C4, C5, D5): genau 3."
+        "H1": "In genau einer der Stunden 4 bis einschließlich 6 befand sich das Schiff unmittelbar neben Kokosknick, im Abstand von genau 1 Hexfeld.",
+        "H2": "In den Stunden 3 bis einschließlich 5 war das Schiff in genau zwei Stunden genau 2 Hexfelder von Kokosknick entfernt.",
+        "H3": "Für Stunde 5 steht im Bericht: Das Schiff befand sich unmittelbar neben Ankerpunkt, im Abstand von genau 1 Hexfeld.",
+        "H4": "In Stunde 4 betrug der Abstand des Schiffs zum nächstgelegenen Feld von Tempelblick genau 3 Hexfelder."
       },
       "hints": [],
       "intro": [
-        "Redaktionelle Vorschau – Podcasttexte und Bedeutungsprüfung stehen noch aus.",
-        "Hexabstand zu einem Ort: kleinster geometrischer Abstand zu einer seiner Zellen; Land verlängert ihn nicht."
+        "Am Korkpost findet Sam eine Rückmeldung zu Mettes geplantem Tischtheater. Sie stammt von Oskar, der gern einmal eine Seefahrt miterleben würde, ohne selbst aufs Wasser zu müssen: „Ihr dürft ruhig auch erzählen, wo das Schiff war. Ich brauche keinen besonderen Schatz und keinen Kampf. Ich möchte mir vorstellen können, wie es ist, unterwegs zu sein.“",
+        "Sam hatte beim Blick auf die Seekarte schon einen schönen Titel mit einem Tempel und einem sehr gefährlichen Geheimnis im Kopf. Dummerweise ist ein Tempel auf einer Karte noch kein erlebtes Tempelabenteuer. Oskar will keine Heldengeschichte auf Verdacht.",
+        "„Du machst die Regie“, sagt Sam zu Mette. „Ich kümmere mich um die wirkliche Fahrt.“ Dafür liegen die Aufzeichnungen mit dem Start am Korkpost bereit."
       ],
       "objectNames": {
-        "geo-01": "Ort geo-01",
-        "geo-02": "Ort geo-02",
-        "geo-03": "Ort geo-03",
-        "geo-04": "Ort geo-04",
-        "geo-05": "Ort geo-05"
+        "geo-01": "Tempelblick",
+        "geo-02": "Kokosknick",
+        "geo-03": "Korkpost",
+        "geo-04": "Dunstzipfel",
+        "geo-05": "Ankerpunkt"
       },
-      "title": "C-13"
+      "title": "Sam und das Meer auf dem Küchentisch – Teil 4: Eine Frage des Publikums"
     },
     "rulesVersion": "gezeitenkarten-2",
     "schemaVersion": 2

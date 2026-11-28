@@ -23,6 +23,13 @@ export function assertHistoricalEvidence(storedBytes,currentBytes){
   assert.equal(now.sha256,sha256(fs.readFileSync(path.join(ROOT,ref))));
   now.sha256=old.sha256;
  }
+ // The release moves only the technical demo manifest; all historical B2 bytes stay pinned.
+ for(const ref of ['scripts/lib/b2-positive.mjs','scripts/lib/b2-positive-v2.mjs']){
+  const old=stored.inputs.find(i=>i.path===ref),now=current.inputs.find(i=>i.path===ref);if(!old)continue;
+  const liveSource=fs.readFileSync(path.join(ROOT,ref),'utf8');
+  assert.equal(sha256(liveSource.replace("read('puzzles/demo-manifest.json')","read('puzzles/manifest.json')")),old.sha256);
+  assert.equal(now.sha256,sha256(liveSource));now.sha256=old.sha256;
+ }
  const live=current.format==='b2-positive-v2-evidence-1'?buildPositiveV2Playtest():buildPositivePlaytest();
  assert.deepEqual(current.publicFiles,[...live].map(([name,bytes])=>({name,sha256:sha256(bytes)})));
  current.publicFiles=[...historicalCatalogFiles(live,stored.baseCommit)].map(([name,bytes])=>({name,sha256:sha256(bytes)}));

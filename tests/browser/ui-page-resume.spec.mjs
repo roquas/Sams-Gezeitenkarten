@@ -1,2 +1,2 @@
 import {registerResumeTests} from '../integration/page-resume.mjs';
-registerResumeTests('/?puzzle=model-demo');
+registerResumeTests('/?catalog=regular&puzzle=model-demo');

@@ -5,9 +5,9 @@ import {openGame} from '../helpers/open-game.mjs';
 test('chart navigation waits for asynchronous application startup after window load',async({page})=>{
  let requested,release;
  const requestStarted=new Promise(resolve=>requested=resolve),gate=new Promise(resolve=>release=resolve);
- await page.route('**/puzzles/manifest.json',async route=>{requested();await gate;await route.continue();});
+ await page.route('**/puzzles/demo-manifest.json',async route=>{requested();await gate;await route.continue();});
  let ready=false;
- const opening=openGame(page,'/?puzzle=model-demo').then(()=>{ready=true;});
+ const opening=openGame(page,'/?catalog=regular&puzzle=model-demo').then(()=>{ready=true;});
  try{
   await requestStarted;await page.waitForLoadState('load');
   expect(await page.evaluate(()=>document.readyState)).toBe('complete');
@@ -19,4 +19,4 @@ test('chart navigation waits for asynchronous application startup after window l
  await expect(page.locator('#puzzleLoadError')).toBeHidden();
 });
 
-registerChartScrollTests('/?puzzle=model-demo');
+registerChartScrollTests('/?catalog=regular&puzzle=model-demo');

@@ -1,0 +1,1027 @@
+{
+  "schemaVersion": 2,
+  "backgrounds": [
+    {
+      "id": "sea-blue-01",
+      "family": "blue-sea",
+      "image": "assets/seekarte/sea-blue-01.webp"
+    }
+  ],
+  "assets": [
+    {
+      "id": "navigation.lighthouse.h1.offcenter-beacon.v1",
+      "family": "navigation",
+      "role": "geographic",
+      "stage": "illustration",
+      "passable": true,
+      "geometry": {
+        "cells": [
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "image": {
+        "path": "assets/library/lighthouse-offcenter-v1.png",
+        "width": 360,
+        "height": 408
+      },
+      "provenance": {
+        "source": "source-sha256:899253c5dcbb769f02415ff8300f96d1cc0a0a8174d71a4918be2cf6334bbf2b",
+        "rights": "AI-generated for this project using project style reference; no third-party stock used."
+      },
+      "candidateFamilies": [
+        "blue-sea"
+      ],
+      "production": "enabled",
+      "semanticClass": "lighthouse"
+    },
+    {
+      "id": "land-coast.atoll.h1.broken-passages.v1",
+      "family": "land-coast",
+      "role": "geographic",
+      "stage": "illustration",
+      "passable": true,
+      "geometry": {
+        "cells": [
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "image": {
+        "path": "assets/library/atoll-broken-v1.png",
+        "width": 360,
+        "height": 408
+      },
+      "provenance": {
+        "source": "source-sha256:899253c5dcbb769f02415ff8300f96d1cc0a0a8174d71a4918be2cf6334bbf2b",
+        "rights": "AI-generated for this project using project style reference; no third-party stock used."
+      },
+      "candidateFamilies": [
+        "blue-sea"
+      ],
+      "production": "enabled",
+      "semanticClass": "atoll"
+    },
+    {
+      "id": "navigation.wreck.h1.offcenter-sloop.v1",
+      "family": "navigation",
+      "role": "geographic",
+      "stage": "illustration",
+      "passable": true,
+      "geometry": {
+        "cells": [
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "image": {
+        "path": "assets/library/wreck-offcenter-v1.png",
+        "width": 360,
+        "height": 408
+      },
+      "provenance": {
+        "source": "source-sha256:899253c5dcbb769f02415ff8300f96d1cc0a0a8174d71a4918be2cf6334bbf2b",
+        "rights": "AI-generated for this project using project style reference; no third-party stock used."
+      },
+      "candidateFamilies": [
+        "blue-sea"
+      ],
+      "production": "enabled",
+      "semanticClass": "wreck"
+    },
+    {
+      "id": "land-coast.island.h3.smuggler-cove.v1",
+      "family": "land-coast",
+      "role": "geographic",
+      "stage": "illustration",
+      "passable": false,
+      "geometry": {
+        "cells": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            -1
+          ],
+          [
+            2,
+            -1
+          ]
+        ]
+      },
+      "image": {
+        "path": "assets/library/smuggler-cove-h3-v1.png",
+        "width": 912,
+        "height": 768
+      },
+      "provenance": {
+        "source": "source-sha256:ceacea10026c9e393da54a694ab1f7333dbb137a7f2ff8d9a1c8eedacd3515c5",
+        "rights": "AI-generated for this project using project-owned style references; no third-party stock used."
+      },
+      "candidateFamilies": [
+        "blue-sea"
+      ],
+      "production": "enabled",
+      "semanticClass": "island"
+    },
+    {
+      "id": "land-coast.island.h4.long-sand.v1",
+      "family": "land-coast",
+      "role": "geographic",
+      "stage": "illustration",
+      "passable": false,
+      "geometry": {
+        "cells": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            0
+          ]
+        ]
+      },
+      "image": {
+        "path": "assets/library/long-sand-h4-v1.png",
+        "width": 1344,
+        "height": 408
+      },
+      "provenance": {
+        "source": "source-sha256:ceacea10026c9e393da54a694ab1f7333dbb137a7f2ff8d9a1c8eedacd3515c5",
+        "rights": "AI-generated for this project using project-owned style references; no third-party stock used."
+      },
+      "candidateFamilies": [
+        "blue-sea"
+      ],
+      "production": "enabled",
+      "semanticClass": "island"
+    },
+    {
+      "id": "land-coast.island.h4.jungle-temple.v1",
+      "family": "land-coast",
+      "role": "geographic",
+      "stage": "illustration",
+      "passable": false,
+      "geometry": {
+        "cells": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "image": {
+        "path": "assets/library/jungle-temple-h4-v1.png",
+        "width": 856,
+        "height": 680
+      },
+      "provenance": {
+        "source": "source-sha256:ceacea10026c9e393da54a694ab1f7333dbb137a7f2ff8d9a1c8eedacd3515c5",
+        "rights": "AI-generated for this project using project-owned style references; no third-party stock used."
+      },
+      "candidateFamilies": [
+        "blue-sea"
+      ],
+      "production": "enabled",
+      "semanticClass": "island"
+    },
+    {
+      "id": "land-coast.settlement.h4.tesoro.v4",
+      "family": "land-coast",
+      "role": "geographic",
+      "stage": "illustration",
+      "passable": false,
+      "geometry": {
+        "cells": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "image": {
+        "path": "assets/library/tesoro-h4-v4.png",
+        "width": 856,
+        "height": 680
+      },
+      "provenance": {
+        "source": "source-sha256:ab1b895227aa1ef6434c4446b91da8c76e96f49a1b8f5f2b92fc8154f0523ea9",
+        "rights": "AI-generated for this project using project-owned style references; no third-party stock used."
+      },
+      "candidateFamilies": [
+        "blue-sea"
+      ],
+      "production": "enabled",
+      "semanticClass": "settlement"
+    },
+    {
+      "id": "sea-life.accent.h1.barrels.v1",
+      "family": "sea-life",
+      "role": "geographic",
+      "stage": "illustration",
+      "geometry": {
+        "cells": [
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "image": {
+        "path": "assets/library/flavor-barrels-v1.png",
+        "width": 360,
+        "height": 408
+      },
+      "provenance": {
+        "source": "source-sha256:5380b587ffce5adae69756576e4c02aca482c8458d73bd12764088cffdbcbc0d",
+        "rights": "AI-generated for this project using project-owned style references; no third-party stock used."
+      },
+      "candidateFamilies": [
+        "blue-sea"
+      ],
+      "passable": true,
+      "production": "enabled",
+      "semanticClass": "barrels"
+    },
+    {
+      "id": "sea-life.accent.h1.buoy.v1",
+      "family": "sea-life",
+      "role": "geographic",
+      "stage": "illustration",
+      "geometry": {
+        "cells": [
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "image": {
+        "path": "assets/library/flavor-buoy-v1.png",
+        "width": 360,
+        "height": 408
+      },
+      "provenance": {
+        "source": "source-sha256:5380b587ffce5adae69756576e4c02aca482c8458d73bd12764088cffdbcbc0d",
+        "rights": "AI-generated for this project using project-owned style references; no third-party stock used."
+      },
+      "candidateFamilies": [
+        "blue-sea"
+      ],
+      "passable": true,
+      "production": "enabled",
+      "semanticClass": "buoy"
+    },
+    {
+      "id": "sea-life.accent.h1.rowboat.v1",
+      "family": "sea-life",
+      "role": "geographic",
+      "stage": "illustration",
+      "geometry": {
+        "cells": [
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "image": {
+        "path": "assets/library/flavor-rowboat-v1.png",
+        "width": 360,
+        "height": 408
+      },
+      "provenance": {
+        "source": "source-sha256:5380b587ffce5adae69756576e4c02aca482c8458d73bd12764088cffdbcbc0d",
+        "rights": "AI-generated for this project using project-owned style references; no third-party stock used."
+      },
+      "candidateFamilies": [
+        "blue-sea"
+      ],
+      "passable": true,
+      "production": "enabled",
+      "semanticClass": "rowboat"
+    },
+    {
+      "id": "sea-life.accent.h1.crate.v1",
+      "family": "sea-life",
+      "role": "geographic",
+      "stage": "illustration",
+      "geometry": {
+        "cells": [
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "image": {
+        "path": "assets/library/flavor-crate-v1.png",
+        "width": 360,
+        "height": 408
+      },
+      "provenance": {
+        "source": "source-sha256:5380b587ffce5adae69756576e4c02aca482c8458d73bd12764088cffdbcbc0d",
+        "rights": "AI-generated for this project using project-owned style references; no third-party stock used."
+      },
+      "candidateFamilies": [
+        "blue-sea"
+      ],
+      "passable": true,
+      "production": "enabled",
+      "semanticClass": "crate"
+    },
+    {
+      "id": "sea-life.accent.h1.bottle.v1",
+      "family": "sea-life",
+      "role": "geographic",
+      "stage": "illustration",
+      "geometry": {
+        "cells": [
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "image": {
+        "path": "assets/library/flavor-bottle-v1.png",
+        "width": 360,
+        "height": 408
+      },
+      "provenance": {
+        "source": "source-sha256:5380b587ffce5adae69756576e4c02aca482c8458d73bd12764088cffdbcbc0d",
+        "rights": "AI-generated for this project using project-owned style references; no third-party stock used."
+      },
+      "candidateFamilies": [
+        "blue-sea"
+      ],
+      "passable": true,
+      "production": "enabled",
+      "semanticClass": "bottle"
+    },
+    {
+      "id": "sea-life.accent.h1.driftwood.v1",
+      "family": "sea-life",
+      "role": "geographic",
+      "stage": "illustration",
+      "geometry": {
+        "cells": [
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "image": {
+        "path": "assets/library/flavor-driftwood-v1.png",
+        "width": 360,
+        "height": 408
+      },
+      "provenance": {
+        "source": "source-sha256:5380b587ffce5adae69756576e4c02aca482c8458d73bd12764088cffdbcbc0d",
+        "rights": "AI-generated for this project using project-owned style references; no third-party stock used."
+      },
+      "candidateFamilies": [
+        "blue-sea"
+      ],
+      "passable": true,
+      "production": "enabled",
+      "semanticClass": "driftwood"
+    },
+    {
+      "id": "land-coast.island.h1.palm-beach.v1",
+      "family": "land-coast",
+      "semanticClass": "island",
+      "role": "geographic",
+      "stage": "illustration",
+      "production": "enabled",
+      "geometry": {
+        "cells": [
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "image": {
+        "path": "assets/library/palm-beach-h1-v1.png",
+        "width": 360,
+        "height": 408
+      },
+      "provenance": {
+        "source": "source-sha256:282ec550ca80c7ffa8378842831334d0b555360a0a1f9511b42af5c3354228fa",
+        "rights": "AI-generated project illustration, generated for Sams Gezeitenkarten."
+      },
+      "candidateFamilies": [
+        "blue-sea"
+      ],
+      "passable": false
+    },
+    {
+      "id": "navigation.lighthouse.h1.cyan-magenta-island.v1",
+      "family": "navigation",
+      "semanticClass": "lighthouse",
+      "role": "geographic",
+      "stage": "illustration",
+      "production": "enabled",
+      "geometry": {
+        "cells": [
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "image": {
+        "path": "assets/library/cyan-magenta-island-h1-v1.png",
+        "width": 360,
+        "height": 408
+      },
+      "provenance": {
+        "source": "source-sha256:59f2c030ca6cc347becc9d7d866ce48c441b07d7b9877d15bb8367613a0a7988",
+        "rights": "AI-generated project illustration, generated for Sams Gezeitenkarten."
+      },
+      "candidateFamilies": [
+        "blue-sea"
+      ],
+      "passable": false
+    },
+    {
+      "id": "land-coast.settlement.h1.restaurant-island.v1",
+      "family": "land-coast",
+      "semanticClass": "settlement",
+      "role": "geographic",
+      "stage": "illustration",
+      "production": "enabled",
+      "geometry": {
+        "cells": [
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "image": {
+        "path": "assets/library/restaurant-island-h1-v1.png",
+        "width": 360,
+        "height": 408
+      },
+      "provenance": {
+        "source": "source-sha256:f303d4ac9293fcfa0976fb761210b57c865c8444654cea32770deeb7e23de628",
+        "rights": "AI-generated project illustration, generated for Sams Gezeitenkarten."
+      },
+      "candidateFamilies": [
+        "blue-sea"
+      ],
+      "passable": false
+    },
+    {
+      "id": "land-coast.island.h2.mist-forest-01.v1",
+      "family": "land-coast",
+      "semanticClass": "island",
+      "role": "geographic",
+      "stage": "illustration",
+      "production": "enabled",
+      "passable": false,
+      "geometry": {
+        "cells": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      "image": {
+        "path": "assets/library/mist-forest-h2-01-v1.png",
+        "width": 688,
+        "height": 408
+      },
+      "provenance": {
+        "source": "source-sha256:bd7b9c2f39e2db88e2bd242a8e290984f4e6963332ae3bfb1295cb0754c8d9c4",
+        "rights": "AI-generated project illustration, generated for Sams Gezeitenkarten."
+      },
+      "candidateFamilies": [
+        "blue-sea"
+      ]
+    },
+    {
+      "id": "land-coast.island.h2.mist-forest-02.v1",
+      "family": "land-coast",
+      "semanticClass": "island",
+      "role": "geographic",
+      "stage": "illustration",
+      "production": "enabled",
+      "passable": false,
+      "geometry": {
+        "cells": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            -1
+          ]
+        ]
+      },
+      "image": {
+        "path": "assets/library/mist-forest-h2-02-v1.png",
+        "width": 528,
+        "height": 680
+      },
+      "provenance": {
+        "source": "source-sha256:db8676e10245a618d687ce5a8184679236c60a0cd8b2d1613c8d21ae75678e0d",
+        "rights": "AI-generated project illustration, generated for Sams Gezeitenkarten."
+      },
+      "candidateFamilies": [
+        "blue-sea"
+      ]
+    },
+    {
+      "id": "land-coast.island.h2.mist-forest-03.v1",
+      "family": "land-coast",
+      "semanticClass": "island",
+      "role": "geographic",
+      "stage": "illustration",
+      "production": "enabled",
+      "passable": false,
+      "geometry": {
+        "cells": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      "image": {
+        "path": "assets/library/mist-forest-h2-03-v1.png",
+        "width": 528,
+        "height": 680
+      },
+      "provenance": {
+        "source": "source-sha256:52514f837f47499eec95f10e58f5ed6692bb722028f578f3778ff63d4b4ca969",
+        "rights": "AI-generated project illustration, generated for Sams Gezeitenkarten."
+      },
+      "candidateFamilies": [
+        "blue-sea"
+      ]
+    },
+    {
+      "id": "land-coast.settlement.h2.prison-island-03.v1",
+      "family": "land-coast",
+      "semanticClass": "settlement",
+      "role": "geographic",
+      "stage": "illustration",
+      "production": "enabled",
+      "passable": false,
+      "geometry": {
+        "cells": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      "image": {
+        "path": "assets/library/prison-island-h2-03-v1.png",
+        "width": 528,
+        "height": 680
+      },
+      "provenance": {
+        "source": "source-sha256:1cf2490313aad7895c8a9ffbfba652948166b1db3ccc4bff8143ce38d868590f",
+        "rights": "AI-generated project illustration, generated for Sams Gezeitenkarten."
+      },
+      "candidateFamilies": [
+        "blue-sea"
+      ]
+    },
+    {
+      "id": "land-coast.settlement.h2.hut-settlement-02.v1",
+      "family": "land-coast",
+      "semanticClass": "settlement",
+      "role": "geographic",
+      "stage": "illustration",
+      "production": "enabled",
+      "passable": false,
+      "geometry": {
+        "cells": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            -1
+          ]
+        ]
+      },
+      "image": {
+        "path": "assets/library/hut-settlement-h2-02-v1.png",
+        "width": 528,
+        "height": 680
+      },
+      "provenance": {
+        "source": "source-sha256:97690c67887b76cbdf70b2bbf637e0bd7b714c6289f757b58564e29f81e0af43",
+        "rights": "AI-generated project illustration, generated for Sams Gezeitenkarten."
+      },
+      "candidateFamilies": [
+        "blue-sea"
+      ]
+    },
+    {
+      "id": "land-coast.settlement.h2.hut-settlement-03.v1",
+      "family": "land-coast",
+      "semanticClass": "settlement",
+      "role": "geographic",
+      "stage": "illustration",
+      "production": "enabled",
+      "passable": false,
+      "geometry": {
+        "cells": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      "image": {
+        "path": "assets/library/hut-settlement-h2-03-v1.png",
+        "width": 528,
+        "height": 680
+      },
+      "provenance": {
+        "source": "source-sha256:9168a9e10b6a52a35e3290548293e1c0a5f502e7794e99eedc3913a0d68365a0",
+        "rights": "AI-generated project illustration, generated for Sams Gezeitenkarten."
+      },
+      "candidateFamilies": [
+        "blue-sea"
+      ]
+    },
+    {
+      "id": "land-coast.island.h2.lookout-bay-01.v1",
+      "family": "land-coast",
+      "semanticClass": "island",
+      "role": "geographic",
+      "stage": "illustration",
+      "production": "enabled",
+      "passable": false,
+      "geometry": {
+        "cells": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      "image": {
+        "path": "assets/library/lookout-bay-h2-01-v1.png",
+        "width": 688,
+        "height": 408
+      },
+      "provenance": {
+        "source": "source-sha256:69300bd7f3eaf577a0fb624f4ada84eac3c70d5f808be955fa063fef8133d69f",
+        "rights": "AI-generated project illustration, generated for Sams Gezeitenkarten."
+      },
+      "candidateFamilies": [
+        "blue-sea"
+      ]
+    },
+    {
+      "id": "land-coast.island.h2.lookout-bay-02.v1",
+      "family": "land-coast",
+      "semanticClass": "island",
+      "role": "geographic",
+      "stage": "illustration",
+      "production": "enabled",
+      "passable": false,
+      "geometry": {
+        "cells": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            -1
+          ]
+        ]
+      },
+      "image": {
+        "path": "assets/library/lookout-bay-h2-02-v1.png",
+        "width": 528,
+        "height": 680
+      },
+      "provenance": {
+        "source": "source-sha256:d62e37fad0c240990b6cc1485068cffee148e61972c364e9cadc171895902e01",
+        "rights": "AI-generated project illustration, generated for Sams Gezeitenkarten."
+      },
+      "candidateFamilies": [
+        "blue-sea"
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "assetId": "navigation.lighthouse.h1.offcenter-beacon.v1",
+      "backgroundId": "sea-blue-01",
+      "status": "approved",
+      "notes": "Public projection of the bound asset review.",
+      "reviewer": "review-sha256:5f3e05216f1a3434875de9b873d96d3be537e2afa87a934317be9fa595e1a1d4",
+      "date": "2026-10-19",
+      "assetSha256": "716ab0f81fafb7669ccad71907c6845c7db77d380595abcdefa7b4139dc4e68f",
+      "backgroundSha256": "e33cf0d09477e93588cfc209bb0ab9b224d7624139d707fede23a390b14f2582"
+    },
+    {
+      "assetId": "land-coast.atoll.h1.broken-passages.v1",
+      "backgroundId": "sea-blue-01",
+      "status": "approved",
+      "notes": "Public projection of the bound asset review.",
+      "reviewer": "review-sha256:82aaa6102cc5722f7ca7013f5095713b0c953348888b95505d84b095de508a2c",
+      "date": "2026-10-19",
+      "assetSha256": "764bf3e2f85e566fe30d380af6ea8d6835d1936d533f76a295fd0e638b98f8d2",
+      "backgroundSha256": "e33cf0d09477e93588cfc209bb0ab9b224d7624139d707fede23a390b14f2582"
+    },
+    {
+      "assetId": "navigation.wreck.h1.offcenter-sloop.v1",
+      "backgroundId": "sea-blue-01",
+      "status": "approved",
+      "notes": "Public projection of the bound asset review.",
+      "reviewer": "review-sha256:57dac5f165d9712924840547b2249048e47996bcf3d7b0d836fef9cdd1a5be80",
+      "date": "2026-10-19",
+      "assetSha256": "a7c9386e7ff0b291015a6e1b0a88c5a29b9d36cc5f174e7d09a326f9dda42fec",
+      "backgroundSha256": "e33cf0d09477e93588cfc209bb0ab9b224d7624139d707fede23a390b14f2582"
+    },
+    {
+      "assetId": "land-coast.island.h3.smuggler-cove.v1",
+      "backgroundId": "sea-blue-01",
+      "status": "approved",
+      "notes": "Public projection of the bound asset review.",
+      "reviewer": "review-sha256:17479ea8820c149f6d2f3245cca307b4525c1feeb6236e55acf9328a24335d0f",
+      "date": "2026-10-19",
+      "assetSha256": "ef714948e10fb923fc6c7e5299ea4cc7064468a8d267c5e0f6463dbe0c1d4075",
+      "backgroundSha256": "e33cf0d09477e93588cfc209bb0ab9b224d7624139d707fede23a390b14f2582"
+    },
+    {
+      "assetId": "land-coast.island.h4.long-sand.v1",
+      "backgroundId": "sea-blue-01",
+      "status": "approved",
+      "notes": "Public projection of the bound asset review.",
+      "reviewer": "review-sha256:3a8d9a90283190be6e4293148bbd507d5a59c64f334c584519162ad040850cb2",
+      "date": "2026-10-19",
+      "assetSha256": "599ff785c04453aa9f75b9214b7c994a6596b3b63026b8bfd31d89c8870f2130",
+      "backgroundSha256": "e33cf0d09477e93588cfc209bb0ab9b224d7624139d707fede23a390b14f2582"
+    },
+    {
+      "assetId": "land-coast.island.h4.jungle-temple.v1",
+      "backgroundId": "sea-blue-01",
+      "status": "approved",
+      "notes": "Public projection of the bound asset review.",
+      "reviewer": "review-sha256:1f282b87333b3e252f4ef4570ee87b67c2488d6b92155320425c191e33c97107",
+      "date": "2026-10-19",
+      "assetSha256": "6b3a942beda696b1fca3039fb032d7a2719c9ecc42e5e3c9741a530479b31254",
+      "backgroundSha256": "e33cf0d09477e93588cfc209bb0ab9b224d7624139d707fede23a390b14f2582"
+    },
+    {
+      "assetId": "land-coast.settlement.h4.tesoro.v4",
+      "backgroundId": "sea-blue-01",
+      "status": "approved",
+      "notes": "Public projection of the bound asset review.",
+      "reviewer": "review-sha256:204331cbba234d31755bc67e4512f2d2e17ec5a13ea843ca1b97556ea7668435",
+      "date": "2026-10-19",
+      "assetSha256": "5f0e774404cdea43237b230d3b12515df5c4b0dc547b3ff5bee8ad33c1ed2b61",
+      "backgroundSha256": "e33cf0d09477e93588cfc209bb0ab9b224d7624139d707fede23a390b14f2582"
+    },
+    {
+      "assetId": "sea-life.accent.h1.barrels.v1",
+      "backgroundId": "sea-blue-01",
+      "status": "approved",
+      "notes": "Public projection of the bound asset review.",
+      "reviewer": "review-sha256:1b94deb32b7c38627bdd9402609688a7d506e074f5a8389159e795a95a6c931c",
+      "date": "2026-10-30",
+      "assetSha256": "d1c19b1bbf4eccbfcd5663f65d624679215cace208589ecf66656c60893ee1ae",
+      "backgroundSha256": "e33cf0d09477e93588cfc209bb0ab9b224d7624139d707fede23a390b14f2582"
+    },
+    {
+      "assetId": "sea-life.accent.h1.buoy.v1",
+      "backgroundId": "sea-blue-01",
+      "status": "approved",
+      "notes": "Public projection of the bound asset review.",
+      "reviewer": "review-sha256:9c9de59e344acc7a14f34b2b7ec8995d4e474261ad8babcc9ce21443ba6b5d4d",
+      "date": "2026-10-30",
+      "assetSha256": "dc75de096edb1061a06c1c7224a7a8388ff85724d67d3abd9bdb9c50b5d925e5",
+      "backgroundSha256": "e33cf0d09477e93588cfc209bb0ab9b224d7624139d707fede23a390b14f2582"
+    },
+    {
+      "assetId": "sea-life.accent.h1.rowboat.v1",
+      "backgroundId": "sea-blue-01",
+      "status": "approved",
+      "notes": "Public projection of the bound asset review.",
+      "reviewer": "review-sha256:99fbac003742425520626c6fe14324af4f02af79577d09d62ee6bff5f3441714",
+      "date": "2026-10-30",
+      "assetSha256": "aa0b04087dc4cdca9edaf9c92771c371d0988a464bc644cf3141912cbb8e976f",
+      "backgroundSha256": "e33cf0d09477e93588cfc209bb0ab9b224d7624139d707fede23a390b14f2582"
+    },
+    {
+      "assetId": "sea-life.accent.h1.crate.v1",
+      "backgroundId": "sea-blue-01",
+      "status": "approved",
+      "notes": "Public projection of the bound asset review.",
+      "reviewer": "review-sha256:2b7fac4cc925e3704acdd5b487cf6431249f1dd35092f73f701da0a10bbea4ee",
+      "date": "2026-10-30",
+      "assetSha256": "c3c28310db72fd4d46ed9cf369e9cffbd3603e8a332bb9c71594a53ce24accee",
+      "backgroundSha256": "e33cf0d09477e93588cfc209bb0ab9b224d7624139d707fede23a390b14f2582"
+    },
+    {
+      "assetId": "sea-life.accent.h1.bottle.v1",
+      "backgroundId": "sea-blue-01",
+      "status": "approved",
+      "notes": "Public projection of the bound asset review.",
+      "reviewer": "review-sha256:277525579ac93dcbd05aa94eb59ae2f9d2aded51b8b2a257903447bbd9906ef1",
+      "date": "2026-10-30",
+      "assetSha256": "df44a66dac7b54a02c146f6a2fc93367b39a3c4f5389169a348d03ac3858d0f8",
+      "backgroundSha256": "e33cf0d09477e93588cfc209bb0ab9b224d7624139d707fede23a390b14f2582"
+    },
+    {
+      "assetId": "sea-life.accent.h1.driftwood.v1",
+      "backgroundId": "sea-blue-01",
+      "status": "approved",
+      "notes": "Public projection of the bound asset review.",
+      "reviewer": "review-sha256:5abe630b6562cf681c06290ddb002c41bfea06ed2bba36edc9c1f224768915cc",
+      "date": "2026-10-30",
+      "assetSha256": "a224cc0693fe02f357085e86406d757696ff12a1b97181275145142fa74c02f9",
+      "backgroundSha256": "e33cf0d09477e93588cfc209bb0ab9b224d7624139d707fede23a390b14f2582"
+    },
+    {
+      "assetId": "land-coast.island.h1.palm-beach.v1",
+      "backgroundId": "sea-blue-01",
+      "status": "approved",
+      "notes": "Public projection of the bound asset review.",
+      "reviewer": "review-sha256:59b93812c49e672447d661617f763493a205f2f899140c9e77780cfd5aeccb00",
+      "date": "2026-10-30",
+      "assetSha256": "9c9225e2d8c1b03a307b54442cc183bb3ba7f1067274aaac282c342380bbb53f",
+      "backgroundSha256": "e33cf0d09477e93588cfc209bb0ab9b224d7624139d707fede23a390b14f2582"
+    },
+    {
+      "assetId": "navigation.lighthouse.h1.cyan-magenta-island.v1",
+      "backgroundId": "sea-blue-01",
+      "status": "approved",
+      "notes": "Public projection of the bound asset review.",
+      "reviewer": "review-sha256:a725106470c5e5d1953a0883f173aab176a4450fa5020d282881d2d17dcb121e",
+      "date": "2026-10-30",
+      "assetSha256": "0c4f978994d6e36b43599ff56fc5ecf374a4d2003f0e0f13fab67d1c20418f7b",
+      "backgroundSha256": "e33cf0d09477e93588cfc209bb0ab9b224d7624139d707fede23a390b14f2582"
+    },
+    {
+      "assetId": "land-coast.settlement.h1.restaurant-island.v1",
+      "backgroundId": "sea-blue-01",
+      "status": "approved",
+      "notes": "Public projection of the bound asset review.",
+      "reviewer": "review-sha256:6438d2b3dee0e73136da5adb2e50ab08f2b21d94872fae36595973d0502fb6ff",
+      "date": "2026-10-30",
+      "assetSha256": "1b0aae1d8942b52297c5754a932de1b40955e530b26085107779557bb3537329",
+      "backgroundSha256": "e33cf0d09477e93588cfc209bb0ab9b224d7624139d707fede23a390b14f2582"
+    },
+    {
+      "assetId": "land-coast.island.h2.mist-forest-01.v1",
+      "backgroundId": "sea-blue-01",
+      "status": "approved",
+      "notes": "Public projection of the bound asset review.",
+      "reviewer": "review-sha256:bf599d252ff211c711bbf56d2740beda3c0a5349b13cb4111f56b766972884f6",
+      "date": "2026-10-30",
+      "assetSha256": "742d38ace2b00c7e6b6c51cb507fe9b26bcff8b33763adcfd40c48143207d3c0",
+      "backgroundSha256": "e33cf0d09477e93588cfc209bb0ab9b224d7624139d707fede23a390b14f2582"
+    },
+    {
+      "assetId": "land-coast.island.h2.mist-forest-02.v1",
+      "backgroundId": "sea-blue-01",
+      "status": "approved",
+      "notes": "Public projection of the bound asset review.",
+      "reviewer": "review-sha256:18c7128a0729cd40bc49ba0b93265ca7d9d990284c0af2f73ac5324fcf1322af",
+      "date": "2026-10-30",
+      "assetSha256": "69c73a2eeac9960c6ae1f0102ac3dac41679f572837e89a1b0b62798496eaf91",
+      "backgroundSha256": "e33cf0d09477e93588cfc209bb0ab9b224d7624139d707fede23a390b14f2582"
+    },
+    {
+      "assetId": "land-coast.island.h2.mist-forest-03.v1",
+      "backgroundId": "sea-blue-01",
+      "status": "approved",
+      "notes": "Public projection of the bound asset review.",
+      "reviewer": "review-sha256:ba785c833d403da9292d8098a5a79f37b26d232d961971734ef11fa07d3f1200",
+      "date": "2026-10-30",
+      "assetSha256": "c25d0ce042681f4649e110cc7b0dd3eceb877d93fa06bb69807b33108d51f552",
+      "backgroundSha256": "e33cf0d09477e93588cfc209bb0ab9b224d7624139d707fede23a390b14f2582"
+    },
+    {
+      "assetId": "land-coast.settlement.h2.prison-island-03.v1",
+      "backgroundId": "sea-blue-01",
+      "status": "approved",
+      "notes": "Public projection of the bound asset review.",
+      "reviewer": "review-sha256:5261cef228459a875f7d77e92d28af3e857fb8a13ae73b41cd6828dfe1b589a0",
+      "date": "2026-10-30",
+      "assetSha256": "a558685ddaec7c7bfcef040e26a4c76e4cc98d13b0452ccac4f34eac91c1c299",
+      "backgroundSha256": "e33cf0d09477e93588cfc209bb0ab9b224d7624139d707fede23a390b14f2582"
+    },
+    {
+      "assetId": "land-coast.settlement.h2.hut-settlement-02.v1",
+      "backgroundId": "sea-blue-01",
+      "status": "approved",
+      "notes": "Public projection of the bound asset review.",
+      "reviewer": "review-sha256:2ab85104d0048fcab3967d04193c2a7d2649446f2ff7e60dffdf2c8fc06dffbe",
+      "date": "2026-10-30",
+      "assetSha256": "c7a9911a877ae26445aaf4999252098598463296d3e0f7a776fb6eb5950cd44f",
+      "backgroundSha256": "e33cf0d09477e93588cfc209bb0ab9b224d7624139d707fede23a390b14f2582"
+    },
+    {
+      "assetId": "land-coast.settlement.h2.hut-settlement-03.v1",
+      "backgroundId": "sea-blue-01",
+      "status": "approved",
+      "notes": "Public projection of the bound asset review.",
+      "reviewer": "review-sha256:6e168c713c7e268834b64bca686292c7257362c80f6b3abb199dcf268562cfb7",
+      "date": "2026-10-30",
+      "assetSha256": "203218a9100ad2b1d305d2d2d63143901ad2e6b187ad6bbf9dd145252af2464a",
+      "backgroundSha256": "e33cf0d09477e93588cfc209bb0ab9b224d7624139d707fede23a390b14f2582"
+    },
+    {
+      "assetId": "land-coast.island.h2.lookout-bay-01.v1",
+      "backgroundId": "sea-blue-01",
+      "status": "approved",
+      "notes": "Public projection of the bound asset review.",
+      "reviewer": "review-sha256:62d4be88308f77bb3093af5020a94f03ccd0a5daff5b5aff5027da93a265421e",
+      "date": "2026-10-30",
+      "assetSha256": "8d9d8a2f456b55a13b10d4fc191a88e4877ea0dc493eeed89008d302cac26ce6",
+      "backgroundSha256": "e33cf0d09477e93588cfc209bb0ab9b224d7624139d707fede23a390b14f2582"
+    },
+    {
+      "assetId": "land-coast.island.h2.lookout-bay-02.v1",
+      "backgroundId": "sea-blue-01",
+      "status": "approved",
+      "notes": "Public projection of the bound asset review.",
+      "reviewer": "review-sha256:e5166fda6beff580f39b48e073a6ab537c629a1c598c1471daef5921a6a51d21",
+      "date": "2026-10-30",
+      "assetSha256": "d225d154cd10f94090871f4d58040ac2ece67812fc37cc6d2676abc9c53efe4b",
+      "backgroundSha256": "e33cf0d09477e93588cfc209bb0ab9b224d7624139d707fede23a390b14f2582"
+    }
+  ],
+  "semanticVersion": 1
+}

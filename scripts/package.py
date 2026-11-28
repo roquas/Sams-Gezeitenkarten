@@ -68,6 +68,8 @@ def collect(root):
     if (root / '.htaccess').is_file():
         add(root / '.htaccess')
     add(root / 'puzzles/manifest.json')
+    if (root / 'puzzles/inventory.json').is_file():
+        add(root / 'puzzles/inventory.json')  # The landing page reads this dynamically.
     manifest_path = root / 'puzzles/manifest.json'
     manifest = json.loads(manifest_path.read_text(encoding='utf-8'))
     def package_source(ref):
@@ -98,6 +100,12 @@ def collect(root):
 def validate_release(root, files):
     # Use the application validators, including the independent solver. Python
     # only collects dependencies and writes bytes; it does not reimplement rules.
+    manifest = json.loads((root / 'puzzles/manifest.json').read_text(encoding='utf-8'))
+    if root.resolve() == ROOT.resolve() or any(re.fullmatch(r'C-\d{2}', p['id']) for p in manifest['puzzles']):
+        checked = subprocess.run(['node', str(ROOT / 'scripts/community-beta.mjs'), '--runtime-check', str(root)],
+                                 cwd=ROOT, capture_output=True, text=True)
+        if checked.returncode:
+            raise ValueError('Gebundene Beta-Freigabe fehlt oder ist veraltet:\n' + checked.stderr.strip())
     for command in [['node', str(ROOT / 'scripts/validate-puzzles.mjs')],
                     [sys.executable, str(ROOT / 'scripts/check-library-images.py'),
                      *[arg for ref in sorted(files) if Path(ref).suffix in ('.png', '.webp')
@@ -107,6 +115,17 @@ def validate_release(root, files):
         if result.returncode:
             raise ValueError('Vollständige Veröffentlichungsvalidierung fehlgeschlagen:\n' +
                              (result.stderr.strip() or result.stdout.strip()))
+
+
+def technical_playtest_files(root=ROOT):
+    """Legacy local B2 packages explicitly include their separate demo fixtures."""
+    files = set(collect(root))
+    files.update(['puzzles/demo-manifest.json', 'puzzles/model-demo.json',
+                  'puzzles/drei-peilungen.json', 'assets/catalog/library.json'])
+    library = json.loads((root / 'assets/catalog/library.json').read_text())
+    files.update(a['image']['path'] for a in library['assets'])
+    files.update(b['image'] for b in library['backgrounds'])
+    return sorted(files)
 
 
 def deployment_name(name):

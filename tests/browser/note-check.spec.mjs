@@ -25,7 +25,7 @@ async function noCheck(page){
  await expect(page.locator('#helpStatus .success')).toHaveCount(0);
 }
 test.beforeEach(async({page})=>{
- await page.goto('/?puzzle=model-demo');await ready(page);
+ await page.goto('/?catalog=regular&puzzle=model-demo');await ready(page);
 });
 
 test('empty repeated note checks are free and persist no game changes',async({page})=>{

@@ -1,97 +1,97 @@
 {
   "schemaVersion": 2,
   "defaultId": "C-06",
-  "assetCatalog": "../../assets/catalog/library.json",
+  "assetCatalog": "../../assets/catalog/community-beta.json",
   "resourceBase": "../../",
   "puzzles": [
     {
       "id": "C-06",
-      "title": "C-06",
+      "title": "Sam und die geistige Unterstützung",
       "path": "C-06.json",
       "kind": "test"
     },
     {
       "id": "C-11",
-      "title": "C-11",
+      "title": "Die amtliche Nebenkostenabrechnung",
       "path": "C-11.json",
       "kind": "test"
     },
     {
       "id": "C-07",
-      "title": "C-07",
+      "title": "Piraterie im Sitzen",
       "path": "C-07.json",
       "kind": "test"
     },
     {
       "id": "C-02",
-      "title": "C-02",
+      "title": "Ein Freibier auf eigene Kosten",
       "path": "C-02.json",
       "kind": "test"
     },
     {
-      "id": "C-08",
-      "title": "C-08",
-      "path": "C-08.json",
-      "kind": "test"
-    },
-    {
       "id": "C-14",
-      "title": "C-14",
+      "title": "Niemand muss furchtlos sein",
       "path": "C-14.json",
       "kind": "test"
     },
     {
       "id": "C-03",
-      "title": "C-03",
+      "title": "Karten klamüsern",
       "path": "C-03.json",
       "kind": "test"
     },
     {
       "id": "C-05",
-      "title": "C-05",
+      "title": "Ein Schiff zum Behalten",
       "path": "C-05.json",
       "kind": "test"
     },
     {
-      "id": "C-09",
-      "title": "C-09",
-      "path": "C-09.json",
-      "kind": "test"
-    },
-    {
       "id": "C-12",
-      "title": "C-12",
+      "title": "Viele Grüße von Knopf",
       "path": "C-12.json",
       "kind": "test"
     },
     {
       "id": "C-01",
-      "title": "C-01",
+      "title": "Eine Prise Piraterie",
       "path": "C-01.json",
       "kind": "test"
     },
     {
+      "id": "C-15",
+      "title": "Eine freundliche Piratenflagge",
+      "path": "C-15.json",
+      "kind": "test"
+    },
+    {
+      "id": "C-08",
+      "title": "Sam und das Meer auf dem Küchentisch – Teil 1: Ein Meer gesucht",
+      "path": "C-08.json",
+      "kind": "test"
+    },
+    {
+      "id": "C-10",
+      "title": "Sam und das Meer auf dem Küchentisch – Teil 2: Das universelle Fass",
+      "path": "C-10.json",
+      "kind": "test"
+    },
+    {
       "id": "C-04",
-      "title": "C-04",
+      "title": "Sam und das Meer auf dem Küchentisch – Teil 3: Wie klingt ein Leuchtfeuer?",
       "path": "C-04.json",
       "kind": "test"
     },
     {
       "id": "C-13",
-      "title": "C-13",
+      "title": "Sam und das Meer auf dem Küchentisch – Teil 4: Eine Frage des Publikums",
       "path": "C-13.json",
       "kind": "test"
     },
     {
-      "id": "C-15",
-      "title": "C-15",
-      "path": "C-15.json",
-      "kind": "test"
-    },
-    {
-      "id": "C-10",
-      "title": "C-10",
-      "path": "C-10.json",
+      "id": "C-09",
+      "title": "Sam und das Meer auf dem Küchentisch – Teil 5: Carribera in einer Schüssel",
+      "path": "C-09.json",
       "kind": "test"
     }
   ]

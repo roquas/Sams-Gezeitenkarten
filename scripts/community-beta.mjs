@@ -9,6 +9,7 @@ import {technicalClueText} from './lib/clue-text.mjs';
 import {projectPublicPuzzle} from '../src/puzzles/public.mjs';
 import {compilePuzzle} from '../src/puzzles/validate.mjs';
 import {validateManifest} from '../src/puzzles/loader.mjs';
+import {readReleaseEvidence,verifyReleasedPresentation,publicCommunityAssets,SERIES_ORDER} from './lib/community-release.mjs';
 
 const ROOT=fileURLToPath(new URL('../',import.meta.url));
 export const SOURCE='content/community-beta/s04-c-v1';
@@ -26,9 +27,12 @@ export function buildCommunityBeta({release=false,editorial=read(SOURCE+'/editor
  assert.deepEqual(editorial.cases.map(c=>c.id).sort(),ids);
  assert.deepEqual([...selection.order].sort(),ids);
  assert.deepEqual(selection.entries.map(c=>c.id).sort(),ids);
- const library=read('assets/catalog/library.json'),files=new Map(),entries=[];
+ assert.deepEqual(selection.order.filter(id=>SERIES_ORDER.includes(id)),SERIES_ORDER,'Series order differs from its approved context');
+ const sourceLibrary=read('assets/catalog/library.json'),library=publicCommunityAssets(sourceLibrary,source.cases.map(row=>({background:editorial.background,assetPlacements:editorial.cases.find(e=>e.id===row.id).presentation?.assetPlacements??row.assetPlacements}))),files=new Map(),entries=[];
  const sourceById=new Map(source.cases.map(c=>[c.id,c]));
  const editorialById=new Map(editorial.cases.map(c=>[c.id,c]));
+ const releaseEvidence=release||editorial.cases.some(c=>c.status==='approved')?readReleaseEvidence():null;
+ if(releaseEvidence)assert.equal(sha256(canonicalJson(library)),releaseEvidence.assetCatalogSha256,'Stale public asset projection');
  for(const id of selection.order){
   const row=sourceById.get(id),edit=editorialById.get(id),{logic}=row.definition;
   assert.deepEqual(logicalFingerprints(row.definition),row.fingerprints,'Logical identity changed: '+id);
@@ -43,10 +47,6 @@ export function buildCommunityBeta({release=false,editorial=read(SOURCE+'/editor
   if(release||edit.status==='approved'){
    assert.equal(edit.status,'approved','Flavor not approved: '+id);
    assert.ok(edit.presentation,'Missing flavor: '+id);
-   const review=edit.semanticReview;
-   assert.ok(review?.reviewer?.trim()&&review.introAndNamesChecked===true,'Missing semantic review: '+id);
-   assert.equal(review.presentationSha256,sha256(canonicalJson(edit.presentation)),'Stale semantic review: '+id);
-   assert.deepEqual([...review.clueIds].sort(),logic.clues.map(c=>c.id).sort(),'Review every clue: '+id);
   }
   const presentation=edit.presentation??{
    title:id,
@@ -57,9 +57,11 @@ export function buildCommunityBeta({release=false,editorial=read(SOURCE+'/editor
   };
   // Background and assignments stay attached to their original map objects.
   const internal={...row.definition,id,dataVersion:edit.dataVersion,presentation:{...presentation,
-   hints:[],background:editorial.background,assetPlacements:row.assetPlacements}};
+   hints:[],background:editorial.background,assetPlacements:edit.presentation?.assetPlacements??row.assetPlacements}};
+  if(release||edit.status==='approved')verifyReleasedPresentation(releaseEvidence,row,edit,internal.presentation);
   const identity=Object.fromEntries(['mapStructure','instance','variant'].map((key,i)=>[
    ['mapStructureId','instanceId','variantId'][i],['map','inst','var'][i]+'-'+row.fingerprints[key].split(':')[1]]));
+  if(releaseEvidence)identity.sourcePublicationId=releaseEvidence.id;
   const dto=projectPublicPuzzle(internal,{identity,assetLibrary:library});
   const compiled=compilePuzzle(dto.puzzle,{assetLibrary:library});
   assert.deepEqual(compiled.solution,row.definition.solution,'Target route changed: '+id);
@@ -67,24 +69,46 @@ export function buildCommunityBeta({release=false,editorial=read(SOURCE+'/editor
   entries.push({id,title:presentation.title,path:id+'.json',kind:'test'});
  }
  files.set('manifest.json',json(validateManifest({schemaVersion:2,defaultId:selection.order[0],
-  assetCatalog:'../../assets/catalog/library.json',resourceBase:'../../',puzzles:entries})));
+  assetCatalog:'../../assets/catalog/community-beta.json',resourceBase:'../../',puzzles:entries})));
  files.set('inventory.json',json({schemaVersion:1,scope:'community:S04-C-v1',
   releaseReady:editorial.cases.every(c=>c.status==='approved'),
   files:[...files].map(([name,bytes])=>({path:name,bytes:Buffer.byteLength(bytes),sha256:sha256(bytes)}))}));
- return files;
+ files.publicAssets=json(library);return files;
 }
 
+export function rootCommunityFiles(files){
+ const manifest=JSON.parse(files.get('manifest.json'));
+ manifest.assetCatalog='../assets/catalog/community-beta.json';manifest.resourceBase='../';manifest.puzzles.forEach(e=>e.path='community-s04-c-v1/'+e.path);
+ const manifestBytes=json(validateManifest(manifest)),inventory=JSON.parse(files.get('inventory.json'));
+ inventory.files=[{path:'manifest.json',bytes:Buffer.byteLength(manifestBytes),sha256:sha256(manifestBytes)},...inventory.files.filter(f=>f.path!=='manifest.json').map(f=>({...f,path:'community-s04-c-v1/'+f.path}))];
+ return new Map([['manifest.json',manifestBytes],['inventory.json',json(inventory)]]);
+}
+
+export function verifyCommunityRuntime(directory){
+ const files=buildCommunityBeta({release:true}),rootFiles=rootCommunityFiles(files);
+ const expected=new Map([...rootFiles].map(([name,bytes])=>['puzzles/'+name,bytes]));
+ for(const [name,bytes] of files)if(name!=='manifest.json'&&name!=='inventory.json')expected.set(OUTPUT+'/'+name,bytes);
+ expected.set('assets/catalog/community-beta.json',files.publicAssets);
+ for(const [name,bytes] of expected)assert.equal(fs.readFileSync(path.join(directory,name),'utf8'),bytes,'Stale/missing bound runtime: '+name);
+ return '15 bound release puzzles and dynamic inventory verified.';
+}
 export function main(args=process.argv.slice(2)){
+ if(args[0]==='--runtime-check'){assert.equal(args.length,2);return verifyCommunityRuntime(args[1]);}
  assert.ok(args.length<=1&&args.every(a=>['--write','--release-check'].includes(a)),
-  'Usage: node scripts/community-beta.mjs [--write|--release-check]');
+  'Usage: node scripts/community-beta.mjs [--write|--release-check|--runtime-check DIRECTORY]');
  const files=buildCommunityBeta({release:args.includes('--release-check')});
+ const rootFiles=rootCommunityFiles(files);
  const out=path.join(ROOT,OUTPUT);
  if(args.includes('--write')){
   fs.mkdirSync(out,{recursive:true});
   for(const [name,bytes] of files)fs.writeFileSync(path.join(out,name),bytes);
+  for(const [name,bytes] of rootFiles)fs.writeFileSync(path.join(ROOT,'puzzles',name),bytes);
+  fs.writeFileSync(path.join(ROOT,'assets/catalog/community-beta.json'),files.publicAssets);
  }
  assert.deepEqual(fs.readdirSync(out).sort(),[...files.keys()].sort(),'Unexpected catalog files');
  for(const [name,bytes] of files)assert.equal(fs.readFileSync(path.join(out,name),'utf8'),bytes,'Stale export: '+name);
+ for(const [name,bytes] of rootFiles)assert.equal(fs.readFileSync(path.join(ROOT,'puzzles',name),'utf8'),bytes,'Stale default catalog: '+name);
+ assert.equal(fs.readFileSync(path.join(ROOT,'assets/catalog/community-beta.json'),'utf8'),files.publicAssets,'Stale public asset catalog');
  return 'S04-C: 15 existing cases validated; '+(args.includes('--release-check')?'flavor approvals checked.':'check editorial.json before a community release.');
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){

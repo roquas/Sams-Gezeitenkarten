@@ -13,7 +13,7 @@ async function open(page){
  p.clueTexts.I='Von Roberts Boot fuhren wir ostwärts; Zwilling lag fern.';
  p.clueTexts.II=longText;p.cluePlaceRefs={I:['o1','o2'],II:[],III:[]};
  await page.route('**/puzzles/model-demo.json',r=>r.fulfill({json:dto}));
- await page.goto('/?puzzle=model-demo');await expect(page.locator('#map .cell')).toHaveCount(25,{timeout:15000});
+ await page.goto('/?catalog=regular&puzzle=model-demo');await expect(page.locator('#map .cell')).toHaveCount(25,{timeout:15000});
  await page.emulateMedia({reducedMotion:'reduce'});
 }
 async function overview(page){
@@ -49,7 +49,7 @@ async function snapshot(page,info,name){
 
 for(const [device,width,height] of [['desktop',1440,1080],['mobile',390,844]])test(`${device}: overview ink stays readable and stationary, with a long clue`,async({page},info)=>{
  await page.setViewportSize({width,height});await open(page);await overview(page);
- await expect(page.locator('#allClues').locator('..').locator('summary')).toHaveText('Aus Robins Logbuch');
+ await expect(page.locator('#allClues').locator('..').locator('summary')).toHaveText('Die Aufzeichnungen');
  await expect(page.locator('#logbook .book-place-action,#logbook .clue-nav')).toHaveCount(0);
  await expect(page.locator('#allClues [role="checkbox"]')).toHaveCount(3);
  await expect(item(page,'II')).toHaveAccessibleName('II '+longText);
