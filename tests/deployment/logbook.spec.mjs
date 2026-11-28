@@ -1,4 +1,5 @@
-import './demo-fixtures.mjs';
+import {registerDemoFixtures} from './demo-fixtures.mjs';
+registerDemoFixtures();
 import {test,expect} from '@playwright/test';
 import {readFileSync} from 'node:fs';
 
