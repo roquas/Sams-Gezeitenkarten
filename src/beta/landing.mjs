@@ -54,7 +54,7 @@ export async function showLanding(){
  $('exportFeedback').onclick=exportFeedback;
  renderFeedback();
  try{
-  context=puzzleContext();catalog=await context.loader.manifest();
+  context=puzzleContext();renderFeedback();catalog=await context.loader.manifest();
   $('catalogStatus').textContent=(context.development?'Entwicklungsbestand '+context.stock+' · ':'')+catalog.puzzles.length+(catalog.puzzles.length===1?' verfügbares Rätsel':' verfügbare Rätsel');
   if(context.community){
    const story=main.querySelector('.beta-intro-copy>.story');story.nextElementSibling.remove();
