@@ -14,7 +14,7 @@ test('actual release root offers exactly fifteen, ordered series, current revisi
  expect(rows.find(e=>e.id==='C-14').title).toBe('Niemand muss furchtlos sein');
  await page.getByRole('link',{name:'Spielregeln lesen',exact:true}).click();
  await expect(page.locator('#landingRulesTitle')).toBeInViewport();
- for(const img of await page.locator('#landingRules article img').all())expect(await img.evaluate(async e=>{await e.decode();return e.naturalWidth>0;})).toBe(true);
+ for(const img of await page.locator('#landingRules article img').all()){await img.scrollIntoViewIfNeeded();expect(await img.evaluate(async e=>{await e.decode();return e.naturalWidth>0;})).toBe(true);}
 });
 test('all fifteen real ZIP puzzles compile with exact names, clues, start, blocked and multicell art; images decode',async({page},info)=>{
  const errors=[];page.on('pageerror',e=>errors.push(e.message));const bad=[];page.on('response',r=>{if(r.status()>=400)bad.push(r.url());});

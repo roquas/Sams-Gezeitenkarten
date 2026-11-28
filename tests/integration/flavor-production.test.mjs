@@ -117,11 +117,12 @@ test('two independent import processes cannot accept conflicting revisions',asyn
 test('CLI requires explicit targets, prepares only a selected beta draft and never edits beta source',t=>{
  assert.throws(()=>cli(['pilot']),/Usage/);assert.throws(()=>cli(['pilot','--store','x','--out','y','--bad','x']),/Usage/);
  const {f,dir,store}=setup(t),original=fs.readFileSync(path.join(ROOT,'content/community-beta/s04-c-v1/editorial.json'));
- const output=path.join(dir,'editorial-draft.json');
- assert.throws(()=>cli(['materialize','--store',store.directory,'--case','C-06','--data-version','2','--out',output]),/no selected revision/);
+ const output=path.join(dir,'editorial-draft.json'),currentVersion=JSON.parse(original).cases.find(c=>c.id==='C-06').dataVersion,nextVersion=String(currentVersion+1);
+ assert.throws(()=>cli(['materialize','--store',store.directory,'--case','C-06','--data-version',nextVersion,'--out',output]),/no selected revision/);
  const result=imported(store,f);store.selectRevision({reference:revisionReference(result.records[0]),actor:'Tester',reason:'TECHNICAL TEST'});
- const report=cli(['materialize','--store',store.directory,'--case','C-06','--data-version','2','--out',output]);
+ assert.throws(()=>cli(['materialize','--store',store.directory,'--case','C-06','--data-version',String(currentVersion),'--out',output]),/new dataVersion/);
+ const report=cli(['materialize','--store',store.directory,'--case','C-06','--data-version',nextVersion,'--out',output]);
  assert.equal(report.status,'draft');const editorial=JSON.parse(fs.readFileSync(output));assert.equal(editorial.cases.find(c=>c.id==='C-06').semanticReview,null);
  assert.deepEqual(fs.readFileSync(path.join(ROOT,'content/community-beta/s04-c-v1/editorial.json')),original);
- assert.throws(()=>cli(['materialize','--store',store.directory,'--case','C-06','--data-version','3','--out',output]),/EEXIST/);
+ assert.throws(()=>cli(['materialize','--store',store.directory,'--case','C-06','--data-version',String(currentVersion+2),'--out',output]),/EEXIST/);
 });

@@ -22,7 +22,8 @@ export function registerModelTests(url){
   await expect(page.locator('#map .reference-label')).toHaveCount(0);await expect(page.locator('#map .start-glow')).toHaveCount(1);
   await page.locator('#showPlaces').click();await expect(page.locator('#map .reference-label')).toHaveText('Zwilling');
   await expect(page.locator('#map [data-start-marker]')).toHaveCount(1);expect(errors).toEqual([]);
-  const dto=await (await page.request.get(new URL('puzzles/model-demo.json',page.url()).href)).json();
+  // Browser transport also honors the explicit legacy fixture routes in ZIP tests.
+  const dto=await page.evaluate(async()=>{const response=await fetch(new URL('puzzles/model-demo.json',location.href));if(!response.ok)throw Error('Fixture HTTP '+response.status);return response.json();});
   expect(dto.puzzle.solution).toBeUndefined();expect(dto.puzzle.metadata).toBeUndefined();expect(dto.puzzle.generator).toBeUndefined();
  });
  test('prototype property IDs only label explicit own object names',async({page})=>{
