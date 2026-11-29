@@ -15,6 +15,125 @@ spec = importlib.util.spec_from_file_location('packager', ROOT / 'scripts/packag
 packager = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(packager)
 
+_runtime_files = None
+
+
+def runtime_files():
+    global _runtime_files
+    if _runtime_files is None:
+        _runtime_files = packager.collect(ROOT)
+    return _runtime_files
+
+
+class CommunityReleasePackagingTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name)
+        for ref in runtime_files():
+            target = self.root / ref
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(ROOT / ref, target)
+
+    def read(self, ref):
+        return json.loads((self.root / ref).read_text())
+
+    def write(self, ref, value):
+        target = self.root / ref
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(json.dumps(value), encoding='utf-8')
+
+    def unreviewed_copy(self, *, scope=True, publication=True, catalog=True, namespace=True):
+        manifest = self.read('puzzles/manifest.json')
+        for entry in manifest['puzzles']:
+            original = self.root / 'puzzles' / entry['path']
+            dto = json.loads(original.read_text())
+            entry['id'] = entry['id'].replace('C-', 'X-')
+            entry['title'] = 'UNREVIEWED ' + entry['title']
+            folder = 'community-s04-c-v1' if namespace else 'renamed'
+            entry['path'] = folder + '/' + entry['id'] + '.json'
+            dto['puzzle']['id'] = entry['id']
+            dto['puzzle']['presentation']['title'] = entry['title']
+            if not publication:
+                dto['identity'].pop('sourcePublicationId')
+            original.unlink()
+            self.write('puzzles/' + entry['path'], dto)
+        manifest['defaultId'] = manifest['defaultId'].replace('C-', 'X-')
+        if not catalog:
+            manifest['assetCatalog'] = '../assets/catalog/renamed.json'
+            shutil.copyfile(self.root / 'assets/catalog/community-beta.json', self.root / 'assets/catalog/renamed.json')
+        self.write('puzzles/manifest.json', manifest)
+        if scope:
+            # Keep even a self-consistent local inventory: it cannot grant approval.
+            inventory = self.read('puzzles/inventory.json')
+            inventory['files'] = []
+            for ref in ['manifest.json', *[e['path'] for e in manifest['puzzles']]]:
+                data = (self.root / 'puzzles' / ref).read_bytes()
+                inventory['files'].append({'path': ref, 'bytes': len(data), 'sha256': hashlib.sha256(data).hexdigest()})
+            self.write('puzzles/inventory.json', inventory)
+        else:
+            (self.root / 'puzzles/inventory.json').unlink()
+
+    def rejected(self):
+        output = self.root / 'dist/Sams-Gezeitenkarten.zip'
+        output.parent.mkdir(exist_ok=True)
+        output.write_bytes(b'previous valid release')
+        with self.assertRaisesRegex(ValueError, 'Gebundene Beta-Freigabe'):
+            packager.package(self.root)
+        self.assertEqual(output.read_bytes(), b'previous valid release')
+        self.assertFalse(output.with_suffix('.zip.tmp').exists())
+
+    def test_unchanged_external_release_remains_valid(self):
+        with contextlib.redirect_stdout(io.StringIO()):
+            output = packager.package(self.root)
+        with zipfile.ZipFile(output) as archive:
+            self.assertEqual(set(archive.namelist()), {packager.deployment_name(n) for n in runtime_files()})
+            for ref in runtime_files():
+                self.assertEqual(archive.read(packager.deployment_name(ref)), packager.deployment_bytes(ROOT, ref))
+
+    def test_renamed_ids_and_unapproved_titles_cannot_bypass_retained_scope_and_publication(self):
+        self.unreviewed_copy()
+        self.assertEqual(self.read('puzzles/inventory.json')['scope'], 'community:S04-C-v1')
+        manifest = self.read('puzzles/manifest.json')
+        self.assertTrue(all(e['id'].startswith('X-') for e in manifest['puzzles']))
+        first = self.read('puzzles/' + manifest['puzzles'][0]['path'])
+        self.assertEqual(first['identity']['sourcePublicationId'], json.loads((ROOT / 'puzzles/community-s04-c-v1/C-06.json').read_text())['identity']['sourcePublicationId'])
+        self.rejected()
+
+    def test_publication_binding_alone_still_requires_approval(self):
+        self.unreviewed_copy(scope=False, catalog=False, namespace=False)
+        self.rejected()
+
+    def test_scope_binding_alone_still_requires_approval(self):
+        self.unreviewed_copy(publication=False, catalog=False, namespace=False)
+        self.rejected()
+
+    def test_catalog_binding_alone_still_requires_approval(self):
+        self.unreviewed_copy(scope=False, publication=False, namespace=False)
+        self.rejected()
+
+    def test_catalog_namespace_alone_still_requires_approval(self):
+        self.unreviewed_copy(scope=False, publication=False, catalog=False)
+        self.rejected()
+
+    def test_missing_and_contradictory_release_bindings_stay_blocked(self):
+        original = self.read('puzzles/inventory.json')
+        for scope in [None, 'b2:S01', 'community:unknown']:
+            with self.subTest(scope=scope):
+                if scope is None:
+                    (self.root / 'puzzles/inventory.json').unlink()
+                else:
+                    self.write('puzzles/inventory.json', {**original, 'scope': scope})
+                self.rejected()
+                self.write('puzzles/inventory.json', original)
+        manifest = self.read('puzzles/manifest.json')
+        for entry in manifest['puzzles']:
+            ref = 'puzzles/' + entry['path']
+            dto = self.read(ref)
+            dto['identity']['sourcePublicationId'] = 'pub-' + '0' * 64
+            self.write(ref, dto)
+        self.rejected()
+
 
 class PackagingTests(unittest.TestCase):
     def test_private_b2_stock_is_not_packaged(self):
@@ -40,7 +159,7 @@ class PackagingTests(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.files = packager.collect(ROOT)
+        cls.files = runtime_files()
 
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
@@ -264,6 +383,21 @@ class PackagingTests(unittest.TestCase):
         self.write('puzzles/manifest.json', c)
         with contextlib.redirect_stdout(io.StringIO()):
             self.assertTrue(packager.package(self.root).is_file())
+
+    def test_technical_demo_and_b2_contexts_do_not_infer_community_from_ids(self):
+        for puzzle_id, scope in [('C-99', 'regular'), ('B2-TECHNICAL-01', 'b2:S01')]:
+            with self.subTest(scope=scope):
+                manifest = self.read('puzzles/manifest.json')
+                manifest['defaultId'] = puzzle_id
+                manifest['puzzles'][0]['id'] = puzzle_id
+                self.write('puzzles/manifest.json', manifest)
+                dto = self.read('puzzles/model-demo.json')
+                dto['puzzle']['id'] = puzzle_id
+                dto['identity']['sourcePublicationId'] = 'pub-technical'
+                self.write('puzzles/model-demo.json', dto)
+                self.write('puzzles/inventory.json', {'schemaVersion': 1, 'scope': scope})
+                with contextlib.redirect_stdout(io.StringIO()):
+                    self.assertTrue(packager.package(self.root).is_file())
 
 
 if __name__ == '__main__':

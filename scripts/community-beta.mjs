@@ -10,6 +10,7 @@ import {projectPublicPuzzle} from '../src/puzzles/public.mjs';
 import {compilePuzzle} from '../src/puzzles/validate.mjs';
 import {validateManifest} from '../src/puzzles/loader.mjs';
 import {readReleaseEvidence,verifyReleasedPresentation,publicCommunityAssets,SERIES_ORDER} from './lib/community-release.mjs';
+import {readContentPackage} from './lib/content-package.mjs';
 
 const ROOT=fileURLToPath(new URL('../',import.meta.url));
 export const SOURCE='content/community-beta/s04-c-v1';
@@ -92,10 +93,24 @@ export function verifyCommunityRuntime(directory){
  for(const [name,bytes] of expected)assert.equal(fs.readFileSync(path.join(directory,name),'utf8'),bytes,'Stale/missing bound runtime: '+name);
  return '15 bound release puzzles and dynamic inventory verified.';
 }
+export function verifyPackagedRelease(directory){
+ const release=readReleaseEvidence(),base=path.resolve(directory),{manifest,readPuzzle}=readContentPackage(base);
+ const inventoryPath=path.join(base,'puzzles/inventory.json');
+ const inventory=fs.existsSync(inventoryPath)?JSON.parse(fs.readFileSync(inventoryPath,'utf8')):null;
+ // Each existing binding independently requires the same strict release check.
+ // Puzzle IDs and titles are never authorization.
+ const community=base===path.resolve(ROOT)||
+  (typeof inventory?.scope==='string'&&inventory.scope.startsWith('community:'))||
+  (manifest.assetCatalog&&path.resolve(base,'puzzles',manifest.assetCatalog)===path.join(base,'assets/catalog/community-beta.json'))||
+  manifest.puzzles.some(entry=>path.resolve(base,'puzzles',entry.path).startsWith(path.join(base,OUTPUT)+path.sep)||
+   readPuzzle(entry).identity?.sourcePublicationId===release.id);
+ return community?verifyCommunityRuntime(base):'No Community release claimed; technical package validators remain mandatory.';
+}
 export function main(args=process.argv.slice(2)){
  if(args[0]==='--runtime-check'){assert.equal(args.length,2);return verifyCommunityRuntime(args[1]);}
+ if(args[0]==='--package-check'){assert.equal(args.length,2);return verifyPackagedRelease(args[1]);}
  assert.ok(args.length<=1&&args.every(a=>['--write','--release-check'].includes(a)),
-  'Usage: node scripts/community-beta.mjs [--write|--release-check|--runtime-check DIRECTORY]');
+  'Usage: node scripts/community-beta.mjs [--write|--release-check|--runtime-check DIRECTORY|--package-check DIRECTORY]');
  const files=buildCommunityBeta({release:args.includes('--release-check')});
  const rootFiles=rootCommunityFiles(files);
  const out=path.join(ROOT,OUTPUT);

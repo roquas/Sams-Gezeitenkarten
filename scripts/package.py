@@ -100,12 +100,10 @@ def collect(root):
 def validate_release(root, files):
     # Use the application validators, including the independent solver. Python
     # only collects dependencies and writes bytes; it does not reimplement rules.
-    manifest = json.loads((root / 'puzzles/manifest.json').read_text(encoding='utf-8'))
-    if root.resolve() == ROOT.resolve() or any(re.fullmatch(r'C-\d{2}', p['id']) for p in manifest['puzzles']):
-        checked = subprocess.run(['node', str(ROOT / 'scripts/community-beta.mjs'), '--runtime-check', str(root)],
-                                 cwd=ROOT, capture_output=True, text=True)
-        if checked.returncode:
-            raise ValueError('Gebundene Beta-Freigabe fehlt oder ist veraltet:\n' + checked.stderr.strip())
+    checked = subprocess.run(['node', str(ROOT / 'scripts/community-beta.mjs'), '--package-check', str(root)],
+                             cwd=ROOT, capture_output=True, text=True)
+    if checked.returncode:
+        raise ValueError('Gebundene Beta-Freigabe fehlt oder ist veraltet:\n' + checked.stderr.strip())
     for command in [['node', str(ROOT / 'scripts/validate-puzzles.mjs')],
                     [sys.executable, str(ROOT / 'scripts/check-library-images.py'),
                      *[arg for ref in sorted(files) if Path(ref).suffix in ('.png', '.webp')
