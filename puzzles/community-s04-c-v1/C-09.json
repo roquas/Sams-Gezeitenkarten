@@ -2,11 +2,12 @@
   "identity": {
     "instanceId": "inst-42742842f156a6bf59da8fd23bbf0a418a44f0c61f69866385783f05c47920cd",
     "mapStructureId": "map-c184cf4120ce98c9b4fad4c526c43fff49dcdd3175edfc26f1153084f50af252",
+    "sourcePublicationId": "pub-9d596d422dfe800fdca2d5801b2090e7b5a893d2ceb470a88d54f499d734e2e5",
     "variantId": "var-02dd37bbeb3e4ac1d215d87f0e42f66650e44760af192281b4f41087266bcb20"
   },
   "projectionSchemaVersion": 2,
   "puzzle": {
-    "dataVersion": 1,
+    "dataVersion": 3,
     "id": "C-09",
     "logic": {
       "clues": [
@@ -107,51 +108,52 @@
     "presentation": {
       "assetPlacements": [
         {
+          "anchor": "A3",
+          "assetId": "land-coast.island.h2.mist-forest-01.v1",
+          "id": "art-001",
+          "objectId": "geo-04"
+        },
+        {
           "anchor": "C2",
           "assetId": "land-coast.atoll.h1.broken-passages.v1",
-          "id": "art-01",
+          "id": "art-002",
           "objectId": "geo-01"
         },
         {
           "anchor": "D5",
           "assetId": "sea-life.accent.h1.buoy.v1",
-          "id": "art-02",
+          "id": "art-003",
           "objectId": "geo-02"
         },
         {
           "anchor": "E4",
           "assetId": "land-coast.settlement.h1.restaurant-island.v1",
-          "id": "art-03",
+          "id": "art-004",
           "objectId": "geo-03"
-        },
-        {
-          "anchor": "A3",
-          "assetId": "land-coast.island.h2.mist-forest-01.v1",
-          "id": "art-04",
-          "objectId": "geo-04"
         }
       ],
       "background": "sea-blue-01",
       "clueTexts": {
-        "H1": "In Stunde 6 war das Schiff neben dem Ort geo-01 (C2).",
-        "H2": "In Stunde 2 war das Schiff genau 2 Hexfelder von dem Ort geo-02 (D5) entfernt.",
-        "H3": "Von Stunde 5 bis Stunde 6 war das Schiff genau einmal genau 2 Hexfelder von dem Ort geo-04 (A3, B3) entfernt.",
-        "H4": "In Stunde 6 war das Schiff genau 3 Hexfelder von dem Ort geo-04 (A3, B3) entfernt.",
-        "H5": "Von Stunde 1 bis Stunde 6 war das Schiff genau dreimal neben dem Ort geo-01 (C2).",
-        "H6": "Hexabstand in Stunde 4 zu Ort geo-03 (E4): genau 1."
+        "H1": "Für Stunde 6: Das Schiff befand sich genau 1 Hexfeld von Blaupass entfernt, also direkt daneben.",
+        "H2": "In Stunde 2 lag der Abstand des Schiffs zu Bojenwacht bei genau 2 Hexfeldern.",
+        "H3": "In genau einer der beiden Stunden 5 und 6 betrug der Abstand des Schiffs zum nächstgelegenen Feld von Moosdickicht genau 2 Hexfelder.",
+        "H4": "In Stunde 6 war das nächstgelegene Feld von Moosdickicht genau 3 Hexfelder vom Schiff entfernt.",
+        "H5": "In den Stunden 1 bis einschließlich 6 befand sich das Schiff in genau drei Stunden unmittelbar neben Blaupass (Abstand 1 Hexfeld).",
+        "H6": "In Stunde 4 war das Schiff genau 1 Hexfeld von Topfinsel entfernt. Für das Theater genügen Sörens eigene Küchengeräte."
       },
       "hints": [],
       "intro": [
-        "Redaktionelle Vorschau – Podcasttexte und Bedeutungsprüfung stehen noch aus.",
-        "Hexabstand zu einem Ort: kleinster geometrischer Abstand zu einer seiner Zellen; Land verlängert ihn nicht."
+        "Liebes morgiges Ich, das Theater mit Mette ist inzwischen eine sehr überschaubare Sache geworden. Sie möchte eine Seefahrt für Menschen erzählen, die nicht selber mitfahren. Das heißt nicht, dass wir dafür ein Schiff in ein Wohnzimmer tragen müssen.",
+        "Sören hatte eine Idee: „Nimm eine Schüssel für das Wasser, ein Sieb mit ein bisschen trockenem Reis für das Rauschen. Und einen Kochlöffel, falls du umrühren möchtest.“ Mette meint, das reiche ihr als Anfang für die Geräusche. Der Kochlöffel ist noch nicht fest besetzt. Sören möchte ihn auch zum Kochen benutzen können.",
+        "Die Fahrt vom Blaupass ist meine Vorlage für das Stück. Mette hat die Regie, ich habe die Fahrtaufzeichnungen, und das Publikum darf sich sein eigenes Meer vorstellen. Ein Küchentisch ist dafür eigentlich viel besser als eine riesige Kulisse. Man kann sich sogar mit an den Tisch setzen."
       ],
       "objectNames": {
-        "geo-01": "Ort geo-01",
-        "geo-02": "Ort geo-02",
-        "geo-03": "Ort geo-03",
-        "geo-04": "Ort geo-04"
+        "geo-01": "Blaupass",
+        "geo-02": "Bojenwacht",
+        "geo-03": "Topfinsel",
+        "geo-04": "Moosdickicht"
       },
-      "title": "C-09"
+      "title": "Sam und das Meer auf dem Küchentisch – Teil 5: Carribera in einer Schüssel"
     },
     "rulesVersion": "gezeitenkarten-2",
     "schemaVersion": 2

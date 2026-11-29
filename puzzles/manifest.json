@@ -1,20 +1,98 @@
 {
   "schemaVersion": 2,
-  "defaultId": "drei-peilungen",
-  "assetCatalog": "../assets/catalog/library.json",
+  "defaultId": "C-06",
+  "assetCatalog": "../assets/catalog/community-beta.json",
   "resourceBase": "../",
   "puzzles": [
     {
-      "id": "model-demo",
-      "title": "Die Probefahrt",
-      "path": "model-demo.json",
-      "kind": "demo"
+      "id": "C-06",
+      "title": "Sam und die geistige Unterstützung",
+      "path": "community-s04-c-v1/C-06.json",
+      "kind": "test"
     },
     {
-      "id": "drei-peilungen",
-      "title": "Die drei Peilungen",
-      "path": "drei-peilungen.json",
-      "kind": "demo"
+      "id": "C-11",
+      "title": "Die amtliche Nebenkostenabrechnung",
+      "path": "community-s04-c-v1/C-11.json",
+      "kind": "test"
+    },
+    {
+      "id": "C-07",
+      "title": "Piraterie im Sitzen",
+      "path": "community-s04-c-v1/C-07.json",
+      "kind": "test"
+    },
+    {
+      "id": "C-02",
+      "title": "Ein Freibier auf eigene Kosten",
+      "path": "community-s04-c-v1/C-02.json",
+      "kind": "test"
+    },
+    {
+      "id": "C-14",
+      "title": "Niemand muss furchtlos sein",
+      "path": "community-s04-c-v1/C-14.json",
+      "kind": "test"
+    },
+    {
+      "id": "C-03",
+      "title": "Karten klamüsern",
+      "path": "community-s04-c-v1/C-03.json",
+      "kind": "test"
+    },
+    {
+      "id": "C-05",
+      "title": "Ein Schiff zum Behalten",
+      "path": "community-s04-c-v1/C-05.json",
+      "kind": "test"
+    },
+    {
+      "id": "C-12",
+      "title": "Viele Grüße von Knopf",
+      "path": "community-s04-c-v1/C-12.json",
+      "kind": "test"
+    },
+    {
+      "id": "C-01",
+      "title": "Eine Prise Piraterie",
+      "path": "community-s04-c-v1/C-01.json",
+      "kind": "test"
+    },
+    {
+      "id": "C-15",
+      "title": "Eine freundliche Piratenflagge",
+      "path": "community-s04-c-v1/C-15.json",
+      "kind": "test"
+    },
+    {
+      "id": "C-08",
+      "title": "Sam und das Meer auf dem Küchentisch – Teil 1: Ein Meer gesucht",
+      "path": "community-s04-c-v1/C-08.json",
+      "kind": "test"
+    },
+    {
+      "id": "C-10",
+      "title": "Sam und das Meer auf dem Küchentisch – Teil 2: Das universelle Fass",
+      "path": "community-s04-c-v1/C-10.json",
+      "kind": "test"
+    },
+    {
+      "id": "C-04",
+      "title": "Sam und das Meer auf dem Küchentisch – Teil 3: Wie klingt ein Leuchtfeuer?",
+      "path": "community-s04-c-v1/C-04.json",
+      "kind": "test"
+    },
+    {
+      "id": "C-13",
+      "title": "Sam und das Meer auf dem Küchentisch – Teil 4: Eine Frage des Publikums",
+      "path": "community-s04-c-v1/C-13.json",
+      "kind": "test"
+    },
+    {
+      "id": "C-09",
+      "title": "Sam und das Meer auf dem Küchentisch – Teil 5: Carribera in einer Schüssel",
+      "path": "community-s04-c-v1/C-09.json",
+      "kind": "test"
     }
   ]
 }

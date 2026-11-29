@@ -11,7 +11,7 @@ export async function showLanding(){
  const rules=document.querySelector('#gameRules article').cloneNode(true);
  const main=document.createElement('main');main.id='landing';main.innerHTML=`
  <section class="panel pad beta-intro" aria-labelledby="landingTitle"><div class="beta-masthead"><small>Gezeitenkarten · Sams Logbuch</small><span>Freiwilliger Betatest</span></div><div class="beta-intro-copy"><div class="eyebrow">Sechs Stunden · Eine Route</div><h1 id="landingTitle">Sams Gezeitenkarten</h1>
- <p class="story">Rekonstruiere Sams Route aus Robins Logbuch: Kombiniere Hinweise, halte Möglichkeiten auf der Seekarte fest und finde den richtigen Kurs.</p>
+ <p class="story">Rekonstruiere die gesuchte Route aus den Aufzeichnungen: Kombiniere Hinweise, halte Möglichkeiten auf der Seekarte fest und finde den richtigen Kurs.</p>
  <p>Hilf beim Betatest mit, wenn Du möchtest. Du kannst Rückmeldungen auch ohne Lösung geben. Alles bleibt in diesem Browser, bis Du eine exportierte Datei selbst weitergibst. Ohne Anmeldung und ohne automatischen Upload.</p><nav class="beta-intro-nav" aria-label="Einstieg"><a class="btn primary" href="#selectionTitle">Rätsel auswählen</a><a href="#landingRulesTitle">Spielregeln lesen</a></nav></div><span class="brass-rail rail-bottom" aria-hidden="true"></span></section>
  <section class="panel pad" aria-labelledby="selectionTitle"><h2 id="selectionTitle" tabindex="-1">Rätselauswahl</h2><p id="catalogStatus" role="status">Katalog wird geladen …</p><div id="puzzleCards" class="beta-cards"></div></section>
  <section class="panel pad" aria-labelledby="feedbackTitle"><h2 id="feedbackTitle">Dein Betatest-Feedback</h2>
@@ -27,7 +27,8 @@ export async function showLanding(){
  experience.addEventListener('change',()=>{$('feedbackSaveStatus').textContent=store.setExperience(experience.value||null)?'Rätselerfahrung lokal gespeichert.':'Noch nicht dauerhaft gespeichert. Bitte exportieren.';});
  let context,catalog,loaded=[];const refreshCards=[];
  function renderFeedback(){
-  const records=new Map(store.records().map(r=>[r.recordId,r]));
+  const releaseId=loaded[0]?.identity?.sourcePublicationId;
+  const records=new Map((context?store.records():[]).filter(r=>!context.community||(releaseId&&r.identity.catalog===context.scope&&r.identity.sourcePublicationId===releaseId)).map(r=>[r.recordId,r]));
   // Also allow feedback on an unopened puzzle, without marking it begun.
   for(const puzzle of loaded){const identity=puzzleIdentity(puzzle,context.scope);if(!store.get(identity)){
    const id=recordId(identity);records.set(id,{recordId:id,identity,title:puzzle.title,phases:[],solvedAt:null,feedback:{difficulty:null,fairness:null,status:null,comment:''}});
@@ -48,12 +49,12 @@ export async function showLanding(){
    $('feedbackRecords').append(details);
   }
  }
- function exportFeedback(){downloadFeedback(store,{scope:context?.scope,catalogSchemaVersion:catalog?.schemaVersion});}
+ function exportFeedback(){downloadFeedback(store,{scope:context?.scope,catalogSchemaVersion:catalog?.schemaVersion,releaseId:loaded[0]?.identity?.sourcePublicationId});}
  setEmergencyExport(exportFeedback);
  $('exportFeedback').onclick=exportFeedback;
  renderFeedback();
  try{
-  context=puzzleContext();catalog=await context.loader.manifest();
+  context=puzzleContext();renderFeedback();catalog=await context.loader.manifest();
   $('catalogStatus').textContent=(context.development?'Entwicklungsbestand '+context.stock+' · ':'')+catalog.puzzles.length+(catalog.puzzles.length===1?' verfügbares Rätsel':' verfügbare Rätsel');
   if(context.community){
    const story=main.querySelector('.beta-intro-copy>.story');story.nextElementSibling.remove();

@@ -1,0 +1,385 @@
+{
+  "format": "f02b-bound-beta-release-1",
+  "release": {
+    "version": 1,
+    "id": "pub-9d596d422dfe800fdca2d5801b2090e7b5a893d2ceb470a88d54f499d734e2e5",
+    "scope": "community:S04-C-v1",
+    "seriesOrder": [
+      "C-08",
+      "C-10",
+      "C-04",
+      "C-13",
+      "C-09"
+    ],
+    "assetCatalogSha256": "035f54a0e72833532b8b72eecb7f5649dd87d2f00c8efdc7c2b627f1b2245a5d",
+    "entries": [
+      {
+        "id": "C-01",
+        "reference": {
+          "caseId": "C-01",
+          "flavorVariantId": "independent-1",
+          "revision": 1,
+          "revisionHash": "8857da2fcae101479f18a8c9eed7bce06423191c188c9f0db13e38dc0714f734"
+        },
+        "dataVersion": 3,
+        "presentationSha256": "10c3322f472f18ddd53b19c53764a5d302b22871e600022cb3b23154b557ceee",
+        "logicSha256": "49935f1345adcfb56b3b443e3ef1cae3bc95702c748c3ea22faa834589ffbf63",
+        "fingerprints": {
+          "mapStructure": "gk-map-v2-sha256:fd13b58981b8973e3a55cc4fee6d261b329e95e97f19daf7aff91ebb994cab4c",
+          "instance": "gk-instance-v2-sha256:fceff0d5ca55e054b07dc14160ef6a1c5918b2b38e838dfd4ad514019d6113e0",
+          "variant": "gk-variant-v2-sha256:8507620de68af19cd9dc8bc43c38e4bfed1f9a06584d8a9f350385ff0a56f94f"
+        },
+        "contextHash": "c95abb75984d8b4c0a1771181548e2b413bd66374b5e2d62b32d95cb62eb4b56",
+        "evidenceKind": "model",
+        "modelQualified": true,
+        "humanBetaAccepted": false,
+        "betaEligible": true,
+        "originalOtherConcerns": null,
+        "evidenceSha256": "3c5be227eac83dafbce0107825b8c8f7a491c85985ca7520fe841700bb08567f"
+      },
+      {
+        "id": "C-02",
+        "reference": {
+          "caseId": "C-02",
+          "flavorVariantId": "independent-1",
+          "revision": 1,
+          "revisionHash": "5b66dac1b374141c8b124c01fa8b67a7bdbc342ddf1104a9bcaeed6be0800f4f"
+        },
+        "dataVersion": 3,
+        "presentationSha256": "b229eb1dc5a6eb06615f615aa7a36f45428f1b0fcdd0dc25b60df7358d8b732b",
+        "logicSha256": "9cbd7778ecfb205c17df59ff51df2e3200e52ae85a4edef8db262caadfca26d6",
+        "fingerprints": {
+          "mapStructure": "gk-map-v2-sha256:de81b1b901905361b352c2fadce4778a2e490b626eec1370966d37af47d6019f",
+          "instance": "gk-instance-v2-sha256:ffa99f1936cd93835bda552bc37ac95b651379831d7cc1b3d8f00626aed9bb39",
+          "variant": "gk-variant-v2-sha256:59d896ba35679c86cf33767ee829a094e53045c9a844d44a7a9b1e9b3fc581e6"
+        },
+        "contextHash": "c95abb75984d8b4c0a1771181548e2b413bd66374b5e2d62b32d95cb62eb4b56",
+        "evidenceKind": "human-beta",
+        "modelQualified": false,
+        "humanBetaAccepted": true,
+        "betaEligible": true,
+        "originalOtherConcerns": "uncertain",
+        "evidenceSha256": "dd8e3b17b5fa82e7fdfbc5017186ce93d9700aeb057d7d1e22ebb45320a06321"
+      },
+      {
+        "id": "C-03",
+        "reference": {
+          "caseId": "C-03",
+          "flavorVariantId": "independent-1",
+          "revision": 1,
+          "revisionHash": "59d66d452d98aebea46a51f5e80fab1e557cae2edae8aedd15d390240e8bb60b"
+        },
+        "dataVersion": 3,
+        "presentationSha256": "1539dafac0f789cf9746e38d3f1176085aef4801a5977d377810759c7a6ea542",
+        "logicSha256": "d3735a98c64761e36e90130980235fd71a76825a46da59e1b6c122cee3eee8d7",
+        "fingerprints": {
+          "mapStructure": "gk-map-v2-sha256:0b72f0a2f6a1525f0a664c2dac6d895dcba63ef8e089ef6af57e62bd9e05177f",
+          "instance": "gk-instance-v2-sha256:ef038bd5a2c6975aa2c41dc00112207d042441d6707f272a295ffd0f50cbc1ee",
+          "variant": "gk-variant-v2-sha256:d1ee74aef47dcb237f5f72ee0345a36bc997083390a2429445d3f725e0ecda5f"
+        },
+        "contextHash": "c95abb75984d8b4c0a1771181548e2b413bd66374b5e2d62b32d95cb62eb4b56",
+        "evidenceKind": "model",
+        "modelQualified": true,
+        "humanBetaAccepted": false,
+        "betaEligible": true,
+        "originalOtherConcerns": null,
+        "evidenceSha256": "a0b013a836db98d4f4daafb180fe4e055c4e62492ec610fa81b9ea6f3d850afd"
+      },
+      {
+        "id": "C-04",
+        "reference": {
+          "caseId": "C-04",
+          "flavorVariantId": "beta-series-1",
+          "revision": 1,
+          "revisionHash": "9442940ee0c3290d21ea057350598eca7b9a0d114ae301a544bb73b7e98d0dcf"
+        },
+        "dataVersion": 3,
+        "presentationSha256": "7e70a73bb53557bbb4f5c7db89b4f06f01c564e55b23535f75d068c296231959",
+        "logicSha256": "63834e78d9db2f570a81b3793d140cb365f808ef0eb1cd19bd2857e081f6814c",
+        "fingerprints": {
+          "mapStructure": "gk-map-v2-sha256:0136ca736382b037a62770e67fb2e515b458b0f6105c35bc7dec01cd7e5d19e0",
+          "instance": "gk-instance-v2-sha256:805e2eaf9e0926d5b1592177987eb47ef17d372e309d8e3799d5e6f1a067e6f6",
+          "variant": "gk-variant-v2-sha256:24889c8160dc13c1441bb8f81164c0ca5c41a21a47cf05454b4ebe9b2442514f"
+        },
+        "contextHash": "f388e2a3896a1f253af355964b40412b26c38728cf05fca0a70ae50c9b62c838",
+        "evidenceKind": "model",
+        "modelQualified": true,
+        "humanBetaAccepted": false,
+        "betaEligible": true,
+        "originalOtherConcerns": null,
+        "evidenceSha256": "35f24b9f0051ef87506d1c95ea151b980a715cbf8f8016ffd009684c0ecad3f4"
+      },
+      {
+        "id": "C-05",
+        "reference": {
+          "caseId": "C-05",
+          "flavorVariantId": "independent-1",
+          "revision": 1,
+          "revisionHash": "ccb3580c7e4bb8d7324418d8dc0df18fd5af9ce8f1240183393bb61ba9848b5a"
+        },
+        "dataVersion": 3,
+        "presentationSha256": "d035f8aa997bf4d0c5c9a49dd3c1ae52040236fe3e4f4837fa0555e8cb61908c",
+        "logicSha256": "1c95252b7f6230a3757a88a6c895ec8d0d5bb600c5d9089660990aaf7e179c7b",
+        "fingerprints": {
+          "mapStructure": "gk-map-v2-sha256:0515bd4045e2b20b75bd327bb988ccb6218858cf0dbb88674cf64263ec1a9c49",
+          "instance": "gk-instance-v2-sha256:ec94a741ddd11cbb634a1c8d5ee5a1f5005073794c4ecc08543f0a5cdb5a6a7d",
+          "variant": "gk-variant-v2-sha256:a5937b0821594cee2f645ba660c68a563f6f84c68d7e76645e364b44be0f3aa8"
+        },
+        "contextHash": "c95abb75984d8b4c0a1771181548e2b413bd66374b5e2d62b32d95cb62eb4b56",
+        "evidenceKind": "model",
+        "modelQualified": true,
+        "humanBetaAccepted": false,
+        "betaEligible": true,
+        "originalOtherConcerns": null,
+        "evidenceSha256": "15aa3eddccba5c20c4c5efda1c7aaaaec7554a0dbcebe42a58a244341635caf9"
+      },
+      {
+        "id": "C-06",
+        "reference": {
+          "caseId": "C-06",
+          "flavorVariantId": "independent-1",
+          "revision": 2,
+          "revisionHash": "ed07b747ce1e245a4706ba1d895fe7931d58d216e5313a51b3d08a22b0512be0"
+        },
+        "dataVersion": 3,
+        "presentationSha256": "59f787b012966aa721c64fa22717a0ad099719798b1bb653831d8714ba6e4a65",
+        "logicSha256": "f576e25a002197b14b598e02f92aadd2beda34f2edbd280e46f3655f264c0d52",
+        "fingerprints": {
+          "mapStructure": "gk-map-v2-sha256:22f59cd7393e4f34830e3039fcac2677fe1dac4de54ab8217dd3221da1abbb07",
+          "instance": "gk-instance-v2-sha256:1111b58ac97e5598858a1c033bd65f37cf7e3b408bdcbdd3c0026151d2fbe135",
+          "variant": "gk-variant-v2-sha256:09a5d3fdd65cb416aff0d4ad22154dd6ae3930d4ad49a3b76ff55cc8a108fbe0"
+        },
+        "contextHash": "c95abb75984d8b4c0a1771181548e2b413bd66374b5e2d62b32d95cb62eb4b56",
+        "evidenceKind": "model",
+        "modelQualified": true,
+        "humanBetaAccepted": false,
+        "betaEligible": true,
+        "originalOtherConcerns": null,
+        "evidenceSha256": "d8425e10e5295ae9d6de1123a5afe6d9795eca3d0ec45c473bbf8e5a68e02786"
+      },
+      {
+        "id": "C-07",
+        "reference": {
+          "caseId": "C-07",
+          "flavorVariantId": "independent-1",
+          "revision": 1,
+          "revisionHash": "b7eec933527eb50a40aeafbf6c528d27153fb663b2ab019ee45efccf1b5a01ee"
+        },
+        "dataVersion": 3,
+        "presentationSha256": "2b04b434ef3599ee1c8b82771497f67b99814f13430365484ad51da8e86444be",
+        "logicSha256": "14920ea8b5422114732103d8d9f04c287abde16a76e85da119767d09cf3f1436",
+        "fingerprints": {
+          "mapStructure": "gk-map-v2-sha256:97392df7f2d323e340209c759d8160d774f554a43f3fc1edced11bb7beea382b",
+          "instance": "gk-instance-v2-sha256:c825b557619ed3e2f536593c61e93ee57afa8f280dd5dca44dc79a02fab0e757",
+          "variant": "gk-variant-v2-sha256:2dabfbbbbabfb2255ed780c195c2b874490c8bf247430390e7e871e5443776e3"
+        },
+        "contextHash": "c95abb75984d8b4c0a1771181548e2b413bd66374b5e2d62b32d95cb62eb4b56",
+        "evidenceKind": "model",
+        "modelQualified": true,
+        "humanBetaAccepted": false,
+        "betaEligible": true,
+        "originalOtherConcerns": null,
+        "evidenceSha256": "f7f5ea4ad8080b01c715e5154b26db254f71488702194965f34bed88b9a2ad45"
+      },
+      {
+        "id": "C-08",
+        "reference": {
+          "caseId": "C-08",
+          "flavorVariantId": "beta-series-1",
+          "revision": 1,
+          "revisionHash": "4a20492138e316b4c23f8995d2325242b6ee050a28075477a6e0f9020418892c"
+        },
+        "dataVersion": 3,
+        "presentationSha256": "77ac97542c7f342d500790b5da97a4eb5dc1a08714476a905a2abeaf5a6c31fa",
+        "logicSha256": "4dbc2425e8fd23e1650e0a899cd50722521ad084ada441db49c0478446e2d9dd",
+        "fingerprints": {
+          "mapStructure": "gk-map-v2-sha256:1ced80abbe8fa3bed383a030eb0c30e90255114d5984bce6ca350016c92d0a0c",
+          "instance": "gk-instance-v2-sha256:c4fa54b33dd1c5bd71c3b885a256ffaa757fab943718d88593680e90515ee20f",
+          "variant": "gk-variant-v2-sha256:ce143fac9432b6500970e71d9b64f38c3b495f5094be054fe67cc547297351ed"
+        },
+        "contextHash": "f388e2a3896a1f253af355964b40412b26c38728cf05fca0a70ae50c9b62c838",
+        "evidenceKind": "model",
+        "modelQualified": true,
+        "humanBetaAccepted": false,
+        "betaEligible": true,
+        "originalOtherConcerns": null,
+        "evidenceSha256": "7accaaef572fa9d97b7e7f7d2ce353eda781f4804ff06ad69c7c9f45820fd2d1"
+      },
+      {
+        "id": "C-09",
+        "reference": {
+          "caseId": "C-09",
+          "flavorVariantId": "beta-series-1",
+          "revision": 1,
+          "revisionHash": "97c6d262136e805e3109b1e9a3751de6bee1bdafa367377eafa79f9890fa833e"
+        },
+        "dataVersion": 3,
+        "presentationSha256": "5f06a4bc2d4970907e01902074e371baba2a4518fd68e60be32e8b4f39e33747",
+        "logicSha256": "7ca281eccf38043e3b169c79f5dfaa6561834ec78de3d36efa0728a031840825",
+        "fingerprints": {
+          "mapStructure": "gk-map-v2-sha256:c184cf4120ce98c9b4fad4c526c43fff49dcdd3175edfc26f1153084f50af252",
+          "instance": "gk-instance-v2-sha256:42742842f156a6bf59da8fd23bbf0a418a44f0c61f69866385783f05c47920cd",
+          "variant": "gk-variant-v2-sha256:02dd37bbeb3e4ac1d215d87f0e42f66650e44760af192281b4f41087266bcb20"
+        },
+        "contextHash": "f388e2a3896a1f253af355964b40412b26c38728cf05fca0a70ae50c9b62c838",
+        "evidenceKind": "model",
+        "modelQualified": true,
+        "humanBetaAccepted": false,
+        "betaEligible": true,
+        "originalOtherConcerns": null,
+        "evidenceSha256": "1e346cdb3fe5ccf15d01c15e58d1f8c6974ae83008818e9cc31a54081cadfa30"
+      },
+      {
+        "id": "C-10",
+        "reference": {
+          "caseId": "C-10",
+          "flavorVariantId": "beta-series-1",
+          "revision": 1,
+          "revisionHash": "68703fd5c7f61da3199c8fde975e5b097cf807e5066a905bc8cf08a3963b6def"
+        },
+        "dataVersion": 3,
+        "presentationSha256": "c9dadea20a4c082478eeb7f409e8acd4029b726e18184800f5d0205472c173f3",
+        "logicSha256": "ecafe127243d780e9cffd02632b1f62cc499ed67f893d3ce4c28a1ebe19a1c90",
+        "fingerprints": {
+          "mapStructure": "gk-map-v2-sha256:2b9fbb64d1d5e2990cd38296a495424caf28e3f5f54bbd8d0c3da56f3643bc86",
+          "instance": "gk-instance-v2-sha256:44fff1572c07f7be6041ab5105e1a4365135475170db7cd0a4c9b2f680d1d944",
+          "variant": "gk-variant-v2-sha256:1dd5a6a72713fbfda2d30d18fc3e347df0afe377d04e116900f1438d8495a5d9"
+        },
+        "contextHash": "f388e2a3896a1f253af355964b40412b26c38728cf05fca0a70ae50c9b62c838",
+        "evidenceKind": "model",
+        "modelQualified": true,
+        "humanBetaAccepted": false,
+        "betaEligible": true,
+        "originalOtherConcerns": null,
+        "evidenceSha256": "da67e4aa5e87fd5f1c00258c18a597fd2f902a464f046a09507c23cbc08d1432"
+      },
+      {
+        "id": "C-11",
+        "reference": {
+          "caseId": "C-11",
+          "flavorVariantId": "independent-1",
+          "revision": 1,
+          "revisionHash": "c872743b0f874f105147428ae3f3fbff4ec8fe09e4afcff92fa0d5247180c5df"
+        },
+        "dataVersion": 3,
+        "presentationSha256": "abc71738bc28e66f8e88b1ba3d59283dcd67a24aff86a43139dc08450455f430",
+        "logicSha256": "6e654299fcba0a7a857ccb530ae0e697db9b9c168882cad84f7bfabcff1d7891",
+        "fingerprints": {
+          "mapStructure": "gk-map-v2-sha256:db8dec752e54f7173e94e1ff1bad814d7af075a9505ebdb113ce59d6883fb5e2",
+          "instance": "gk-instance-v2-sha256:02ebd990d1a32105f24068b17b5ff9f655fee67ecb44c0f91e002bc8f062e549",
+          "variant": "gk-variant-v2-sha256:2676716b8e4edcd425f77b3dddd07c00d294ace341ab3a5cbc7de4c0e536b24d"
+        },
+        "contextHash": "c95abb75984d8b4c0a1771181548e2b413bd66374b5e2d62b32d95cb62eb4b56",
+        "evidenceKind": "model",
+        "modelQualified": true,
+        "humanBetaAccepted": false,
+        "betaEligible": true,
+        "originalOtherConcerns": null,
+        "evidenceSha256": "cd278fd3401f2fde2b3979f22fc8350fefd349b45ddb175533f3e1833ecb8f5d"
+      },
+      {
+        "id": "C-12",
+        "reference": {
+          "caseId": "C-12",
+          "flavorVariantId": "independent-1",
+          "revision": 1,
+          "revisionHash": "971a58607d184eabb6cb91d1f6307a814c583048e76ef78e7f54c85389460e35"
+        },
+        "dataVersion": 3,
+        "presentationSha256": "71299d4d87394495d29685b427b6704261dd0f754f509079fe1de62b1b531b04",
+        "logicSha256": "fd3dc84f5d2e0023fa8ed4b6179be6ed77d2dbfbd62f80a4621fbcbc09e939b0",
+        "fingerprints": {
+          "mapStructure": "gk-map-v2-sha256:5a5dd5ee776201cd79813bb550bb6ea3ecaa336dc22d9d72606bf6b2204e6d82",
+          "instance": "gk-instance-v2-sha256:19fbb550be9a84ea87c18fc220e2620ce694a5f9e9d41f80009a8433d3846c3b",
+          "variant": "gk-variant-v2-sha256:3d06d5bbd78d6064162b35d899781f5a38cf4459f20f05499e3613d5e6b257e8"
+        },
+        "contextHash": "c95abb75984d8b4c0a1771181548e2b413bd66374b5e2d62b32d95cb62eb4b56",
+        "evidenceKind": "model",
+        "modelQualified": true,
+        "humanBetaAccepted": false,
+        "betaEligible": true,
+        "originalOtherConcerns": null,
+        "evidenceSha256": "3d506467416c2677a794924cf27e92781c4fe030681e4db4e05fab1bdaa0e703"
+      },
+      {
+        "id": "C-13",
+        "reference": {
+          "caseId": "C-13",
+          "flavorVariantId": "beta-series-1",
+          "revision": 1,
+          "revisionHash": "724af560c9fd05b8aca4da02a16272b07359b7ed6be2df67c5d29c149cf54372"
+        },
+        "dataVersion": 3,
+        "presentationSha256": "0cef166335deffbf668c8e7fa258a1548530856cf16c5f11f7ad73a7eefc7460",
+        "logicSha256": "133a6d52c879e2def012964020d61e805d1272675c08b391d985ee5be41664bc",
+        "fingerprints": {
+          "mapStructure": "gk-map-v2-sha256:643cd9357e326d6e6f4d5b2045f551fdb40eecac3850b907123ae4062404e41c",
+          "instance": "gk-instance-v2-sha256:9420fc57e05f90dde60bb087bf5a89ff2757d514b914726a6c1bb83aacf65771",
+          "variant": "gk-variant-v2-sha256:a512eb09f0dceb5cbf822d8129124c6f87e831b617397f6af806dc0f2fc75103"
+        },
+        "contextHash": "f388e2a3896a1f253af355964b40412b26c38728cf05fca0a70ae50c9b62c838",
+        "evidenceKind": "model",
+        "modelQualified": true,
+        "humanBetaAccepted": false,
+        "betaEligible": true,
+        "originalOtherConcerns": null,
+        "evidenceSha256": "44334b2aeb090c43ee8d492fbaa9a5490cde0a0270388feaa39df4176e1d1344"
+      },
+      {
+        "id": "C-14",
+        "reference": {
+          "caseId": "C-14",
+          "flavorVariantId": "independent-1",
+          "revision": 2,
+          "revisionHash": "db1faa62d2d7c95e45d0d0c3839a6867f59cdc7264441fa04608f56a2a3a2ba5"
+        },
+        "dataVersion": 3,
+        "presentationSha256": "48b49092e7ac1740bf60017a9b3cb49e4696512cd401484fe6d2f569e5ee176e",
+        "logicSha256": "fea5c3a8aaca0a0fb5d9629aaa1d57991ecee84d454e3640c7db039955d8979f",
+        "fingerprints": {
+          "mapStructure": "gk-map-v2-sha256:11d5cacc74e77ce2f8de46afe00678447d3e4210d97cd72abfe4754301deb23e",
+          "instance": "gk-instance-v2-sha256:215a5d662d11dabd52aa092c5e270bd2cd644462e59107c048a3e26ff5c90043",
+          "variant": "gk-variant-v2-sha256:99d32997b8a8f6334eff448abcc10de769e6dc962507052ca0906e32bb0e2fe0"
+        },
+        "contextHash": "c95abb75984d8b4c0a1771181548e2b413bd66374b5e2d62b32d95cb62eb4b56",
+        "evidenceKind": "model",
+        "modelQualified": true,
+        "humanBetaAccepted": false,
+        "betaEligible": true,
+        "originalOtherConcerns": null,
+        "evidenceSha256": "c04ee3802cedce4913fdd013c3b3c3d0233213eada9a04bb8ec9b13feac6de16"
+      },
+      {
+        "id": "C-15",
+        "reference": {
+          "caseId": "C-15",
+          "flavorVariantId": "independent-1",
+          "revision": 1,
+          "revisionHash": "cf30cad5e74ced1663e75378875db68ac23f22475d85e560ce18c5b77b2014e0"
+        },
+        "dataVersion": 3,
+        "presentationSha256": "1e47d4256d1fafd23cc9db6a4186cc1fbbb8f8aa51cbf8f224591e43fd90c269",
+        "logicSha256": "ee77c1991bdbed48ddf966d691c34d8e0badcc8e7af12590b22707d3064c225f",
+        "fingerprints": {
+          "mapStructure": "gk-map-v2-sha256:fe7d3c0170a50eac4dfcf84778493f345996c63f438dd24d2f352c099fb7ff14",
+          "instance": "gk-instance-v2-sha256:7c3e9f70f7b3e02d94034d2f1fa07440ec5fc90117b7ed440acd66ad7b591e58",
+          "variant": "gk-variant-v2-sha256:36dd1f869d9029df976a7b577e72b97c3910b3a8409fb51572be308d33a2e40e"
+        },
+        "contextHash": "c95abb75984d8b4c0a1771181548e2b413bd66374b5e2d62b32d95cb62eb4b56",
+        "evidenceKind": "model",
+        "modelQualified": true,
+        "humanBetaAccepted": false,
+        "betaEligible": true,
+        "originalOtherConcerns": null,
+        "evidenceSha256": "15b0184ce09e539469db823888ccbe71f5c14970fddfcbb964d5f8d75130af65"
+      }
+    ],
+    "verification": {
+      "method": "f02b-c02-human-beta-acceptance-1",
+      "methodHash": "66e3a44ce2f7680fa8bc95c6862ee890d6ced8ba428bfe0da6f98672c772c58b",
+      "sourceReportSha256": "17976641557b2e47fed91fd64ace1d8a67aa8584099079d6a8f2297ba433a480",
+      "observedAt": "2026-11-28T22:13:09.602Z"
+    }
+  },
+  "signature": "98sCc6JHctNNIJfNfWAqz5WM2eXPRpkj/xZ20fUaW2zu3khxBZ1Q1ZosUPfmRXqnwliZmEctyrFwoEpFKZJdBw=="
+}

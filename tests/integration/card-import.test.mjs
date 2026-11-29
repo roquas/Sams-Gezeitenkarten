@@ -62,8 +62,10 @@ test('four real versioned cases reuse immutable named cards; route/start, defini
   assert.deepEqual(row,original);
  }
  assert.deepEqual(protectedFiles(),before);assert.deepEqual(digestDir(path.join(ROOT,stored)),cardBytes);
- assert.throws(()=>buildCommunityBeta({release:true}),/Flavor not approved/);
- assert.ok(read(SOURCE+'/editorial.json').cases.every(c=>c.status==='pending'&&c.presentation===null&&c.semanticReview===null));
+ // Importing cards preserves the existing release; it cannot authorize a fresh pending draft.
+ assert.doesNotThrow(()=>buildCommunityBeta({release:true}));
+ const pending=read(SOURCE+'/editorial.json');pending.cases[0]={...pending.cases[0],status:'pending',presentation:null,semanticReview:null};
+ assert.throws(()=>buildCommunityBeta({release:true,editorial:pending}),/Flavor not approved/);
 });
 
 test('new library accepts the real cases and a second puzzle origin with another route on the same cards',t=>{

@@ -28,7 +28,7 @@ export function buildPositivePlaytest(definition=readPositiveDefinition()){
  const dto=projectPublicPuzzle(definition,{identity,assetLibrary});
  const compiled=compilePuzzle(dto.puzzle,{assetLibrary});
  if(JSON.stringify(compiled.solution)!==JSON.stringify(proof.uniqueSolution))throw Error('Public projection changed solution');
- const catalog=read('puzzles/manifest.json');
+ const catalog=read('puzzles/demo-manifest.json');
  const manifest=validateManifest({schemaVersion:2,defaultId:POSITIVE_ID,
   assetCatalog:'../../assets/catalog/library.json',resourceBase:'../../',
   puzzles:[...catalog.puzzles.map(e=>({...e,path:'../../puzzles/'+e.path})),

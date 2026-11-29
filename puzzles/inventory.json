@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "scope": "community:S04-C-v1",
+  "releaseReady": true,
+  "files": [
+    {
+      "path": "manifest.json",
+      "bytes": 2559,
+      "sha256": "6f16953f09b8b62e7158970269305da4e9b959ac32797619b6e7f2d0ea7ba510"
+    },
+    {
+      "path": "community-s04-c-v1/C-06.json",
+      "bytes": 4709,
+      "sha256": "05885e75960371c98fbabf272edcbd5dbcf72a7be2c752d3f64b47e1aafefe0d"
+    },
+    {
+      "path": "community-s04-c-v1/C-11.json",
+      "bytes": 4414,
+      "sha256": "b2a5cc4da15b9c393c2ca505ad85a242d1d68785c3227c0748d728b7d34a5448"
+    },
+    {
+      "path": "community-s04-c-v1/C-07.json",
+      "bytes": 3649,
+      "sha256": "965bd93729a9b1f7af5545f076af0a766c067a840af09f98e0df61ab0395eece"
+    },
+    {
+      "path": "community-s04-c-v1/C-02.json",
+      "bytes": 5059,
+      "sha256": "54ffda1b5fe1e17edc5a75ce03f038ba982ba4d5c8fc8b3a2b957515e7e92642"
+    },
+    {
+      "path": "community-s04-c-v1/C-14.json",
+      "bytes": 3154,
+      "sha256": "ab25edb3bdc8be3d62a38eb632d4b733c74bbb6e241c7e0f09d077d00a3260f3"
+    },
+    {
+      "path": "community-s04-c-v1/C-03.json",
+      "bytes": 4222,
+      "sha256": "28028012df9fd8059863e8d30dcc155441d6ebf24d825813e60c2c5c1e19a52e"
+    },
+    {
+      "path": "community-s04-c-v1/C-05.json",
+      "bytes": 4069,
+      "sha256": "20926cc7876f249e73996cf35d36524b53f2d9120040d26e7b6da1228b2c4ca7"
+    },
+    {
+      "path": "community-s04-c-v1/C-12.json",
+      "bytes": 5584,
+      "sha256": "f4955bc8517eb29588406d461e1fa1a560afec2c04ac63a4686e3b53a70e7cfc"
+    },
+    {
+      "path": "community-s04-c-v1/C-01.json",
+      "bytes": 4128,
+      "sha256": "4b01a0368be9098745fcbba90aa965068ecaf8642f7a6642415cb7c365c63985"
+    },
+    {
+      "path": "community-s04-c-v1/C-15.json",
+      "bytes": 4101,
+      "sha256": "5725634667b0edc6407ffade04ceb04d51076a91acd6b70b83d98712d74c2833"
+    },
+    {
+      "path": "community-s04-c-v1/C-08.json",
+      "bytes": 5660,
+      "sha256": "16f337e729718e380146451b9a124e8cb7bd9584b194599bc166fa7dd3c9cf0c"
+    },
+    {
+      "path": "community-s04-c-v1/C-10.json",
+      "bytes": 4679,
+      "sha256": "2d582113cce8297f692031b341e8df0f5b06ba908e72abbd14aba45d5456fe51"
+    },
+    {
+      "path": "community-s04-c-v1/C-04.json",
+      "bytes": 4655,
+      "sha256": "0d4beca8670be8fba65bc1b7f7aadad7bf2986383f21b0123e9dafb9e40c9afe"
+    },
+    {
+      "path": "community-s04-c-v1/C-13.json",
+      "bytes": 4984,
+      "sha256": "bd3950bf3815c94f7030349378e5ce65d5df030cb1bb3ac9ecfabd5c88056804"
+    },
+    {
+      "path": "community-s04-c-v1/C-09.json",
+      "bytes": 5412,
+      "sha256": "1065030e861c42c298d0413fe0d6c704c136df6b4409cd845449555d0871d2b6"
+    }
+  ]
+}

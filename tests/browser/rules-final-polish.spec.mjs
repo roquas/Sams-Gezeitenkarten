@@ -1,5 +1,5 @@
 import {test,expect} from '@playwright/test';
-test.beforeEach(async({page})=>{await page.goto('/?puzzle=model-demo');await page.evaluate(()=>localStorage.clear());await page.reload();await expect(page.locator('#map .cell')).toHaveCount(25);});
+test.beforeEach(async({page})=>{await page.goto('/?catalog=regular&puzzle=model-demo');await page.evaluate(()=>localStorage.clear());await page.reload();await expect(page.locator('#map .cell')).toHaveCount(25);});
 test('editorial rules remain collapsed and offer the complete structured introduction',async({page})=>{
  const rules=page.locator('#gameRules');
  await expect(rules).not.toHaveAttribute('open','');
@@ -11,7 +11,7 @@ test('editorial rules remain collapsed and offer the complete structured introdu
  await expect(rules).toContainText('Landhindernisse verlängern diese geometrische Distanz nicht');
  await expect(rules).toContainText('5 Strafpunkte');await expect(rules).toContainText('10 Strafpunkte');
  await expect(rules).toContainText('Nordost (Stunde 1), Ost (Stunde 2), Südost (Stunde 3), Südwest (Stunde 4), West (Stunde 5) und Nordwest (Stunde 6)');
- await expect(rules).toContainText('sie schreibt Sam keinen Kurs vor');
+ await expect(rules).toContainText('sie schreibt dem Schiff keinen Kurs vor');
  await expect(rules).toContainText('eine kräftige Doppelkante hebt die gerade gewählte Stunde hervor');
  await expect(rules).toContainText('Ein weiterer Druck auf das Radar schaltet die Anzeige sofort aus');
  await expect(rules).not.toContainText('Zweimal');

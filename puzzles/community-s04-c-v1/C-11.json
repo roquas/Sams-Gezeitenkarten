@@ -2,11 +2,12 @@
   "identity": {
     "instanceId": "inst-02ebd990d1a32105f24068b17b5ff9f655fee67ecb44c0f91e002bc8f062e549",
     "mapStructureId": "map-db8dec752e54f7173e94e1ff1bad814d7af075a9505ebdb113ce59d6883fb5e2",
+    "sourcePublicationId": "pub-9d596d422dfe800fdca2d5801b2090e7b5a893d2ceb470a88d54f499d734e2e5",
     "variantId": "var-2676716b8e4edcd425f77b3dddd07c00d294ace341ab3a5cbc7de4c0e536b24d"
   },
   "projectionSchemaVersion": 2,
   "puzzle": {
-    "dataVersion": 1,
+    "dataVersion": 3,
     "id": "C-11",
     "logic": {
       "clues": [
@@ -101,56 +102,57 @@
     "presentation": {
       "assetPlacements": [
         {
-          "anchor": "E3",
-          "assetId": "land-coast.settlement.h2.hut-settlement-02.v1",
-          "id": "art-01",
-          "objectId": "geo-01"
-        },
-        {
-          "anchor": "E5",
-          "assetId": "sea-life.accent.h1.rowboat.v1",
-          "id": "art-02",
-          "objectId": "geo-02"
-        },
-        {
-          "anchor": "C5",
-          "assetId": "land-coast.island.h2.mist-forest-02.v1",
-          "id": "art-03",
-          "objectId": "geo-03"
-        },
-        {
           "anchor": "A3",
           "assetId": "navigation.lighthouse.h1.offcenter-beacon.v1",
-          "id": "art-04",
+          "id": "art-001",
           "objectId": "geo-04"
         },
         {
           "anchor": "B2",
           "assetId": "land-coast.island.h3.smuggler-cove.v1",
-          "id": "art-05",
+          "id": "art-002",
           "objectId": "geo-05"
+        },
+        {
+          "anchor": "C5",
+          "assetId": "land-coast.island.h2.mist-forest-02.v1",
+          "id": "art-003",
+          "objectId": "geo-03"
+        },
+        {
+          "anchor": "E3",
+          "assetId": "land-coast.settlement.h2.hut-settlement-02.v1",
+          "id": "art-004",
+          "objectId": "geo-01"
+        },
+        {
+          "anchor": "E5",
+          "assetId": "sea-life.accent.h1.rowboat.v1",
+          "id": "art-005",
+          "objectId": "geo-02"
         }
       ],
       "background": "sea-blue-01",
       "clueTexts": {
-        "H1": "Von Stunde 1 bis Stunde 5 war das Schiff nie neben dem Ort geo-02 (E5).",
-        "H2": "Von Stunde 2 bis Stunde 5 war das Schiff nie genau 4 Hexfelder von dem Ort geo-02 (E5) entfernt.",
-        "H3": "Von Stunde 5 bis Stunde 6 war das Schiff genau einmal neben dem Ort geo-02 (E5).",
-        "H4": "Von Stunde 3 bis Stunde 6 war das Schiff genau einmal genau 3 Hexfelder von dem Ort geo-04 (A3) entfernt."
+        "H1": "STUNDE 1 BIS EINSCHLIESSLICH 5: NIE AUF NACHBARFELD VON WACKELKAHN.",
+        "H2": "STUNDE 2 BIS EINSCHLIESSLICH 5: NIE EXAKT VIER HEXFELDER ABSTAND ZU WACKELKAHN.",
+        "H3": "STUNDE 5 UND 6: IN GENAU EINER DIESER STUNDEN AUF NACHBARFELD VON WACKELKAHN.",
+        "H4": "STUNDE 3 BIS EINSCHLIESSLICH 6: IN GENAU EINER STUNDE EXAKT DREI HEXFELDER ABSTAND ZU NEBELLICHT."
       },
       "hints": [],
       "intro": [
-        "Redaktionelle Vorschau – Podcasttexte und Bedeutungsprüfung stehen noch aus.",
-        "Hexabstand zu einem Ort: kleinster geometrischer Abstand zu einer seiner Zellen; Land verlängert ihn nicht."
+        "++ AN DIE PIRAT:INNEN-INNUNG +++",
+        "++ BEANTRAGE ERSTATTUNG DER NAVIGATIONSKOSTEN +++ FAHRTBEGINN NEBELLICHT +++ VOLLSTÄNDIGES FAHRTPROTOKOLL FEHLT +++ AUFZEICHNUNGEN ANBEI +++",
+        "++ BITTE AUCH KOSTEN DIESES TELEGRAMMS ERSTATTEN +++ JEDES WORT KOSTET +++ DANKE +++"
       ],
       "objectNames": {
-        "geo-01": "Ort geo-01",
-        "geo-02": "Ort geo-02",
-        "geo-03": "Ort geo-03",
-        "geo-04": "Ort geo-04",
-        "geo-05": "Ort geo-05"
+        "geo-01": "Plankendorf",
+        "geo-02": "Wackelkahn",
+        "geo-03": "Schattenhain",
+        "geo-04": "Nebellicht",
+        "geo-05": "Hinterbucht"
       },
-      "title": "C-11"
+      "title": "Die amtliche Nebenkostenabrechnung"
     },
     "rulesVersion": "gezeitenkarten-2",
     "schemaVersion": 2

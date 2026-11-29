@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {ROOT} from '../../scripts/lib/b2-playtest.mjs';
 const read=p=>JSON.parse(fs.readFileSync(new URL('../../'+p,import.meta.url)));
-export const regularCatalog=()=>read('puzzles/manifest.json');
+export const regularCatalog=()=>read('puzzles/demo-manifest.json');
 export function assertCatalogExtension(current,previous){
  assert.deepEqual(current,{...previous,defaultId:'drei-peilungen',puzzles:[...previous.puzzles,
   {id:'drei-peilungen',title:'Die drei Peilungen',path:'drei-peilungen.json',kind:'demo'}]});

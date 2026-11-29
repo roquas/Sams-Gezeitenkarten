@@ -13,7 +13,7 @@ for(const long of [false,true])test(`normal-motion turn preserves the ${long?'lo
   dto.puzzle.presentation.clueTexts.I=longText;
   await page.route('**/puzzles/model-demo.json',r=>r.fulfill({json:dto}));
  }
- await page.goto('/?puzzle=model-demo');
+ await page.goto('/?catalog=regular&puzzle=model-demo');
  const current=page.locator('#clueTrack [data-clue]');
  await expect(current).toHaveAttribute('data-clue','I');
  if(long){await current.click();await expect(current).toHaveAttribute('aria-checked','true');}

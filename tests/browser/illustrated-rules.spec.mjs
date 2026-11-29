@@ -1,10 +1,10 @@
 import {test,expect} from '../integration/webkit-startup.mjs';
 import fs from 'node:fs';
-const manifest=JSON.parse(fs.readFileSync(new URL('../../puzzles/manifest.json',import.meta.url)));
+const manifest=JSON.parse(fs.readFileSync(new URL('../../puzzles/demo-manifest.json',import.meta.url)));
 const article=page=>page.locator('#landingRules article');
 const cell=(page,id)=>page.locator(`#map .cell[data-id="${id}"]`);
 test('shared coordinate preparation is safe, idempotent, complete and preserves markup and attributes',async({page})=>{
- await page.goto('/');await expect(article(page).locator('[data-coordinate="C3"]')).toHaveCount(1);
+ await page.goto('/?catalog=regular');await expect(article(page).locator('[data-coordinate="C3"]')).toHaveCount(1);
  const result=await page.evaluate(async()=>{
   const {prepareCoordinates}=await import('/src/ui/coordinates.mjs');
   const root=document.createElement('section');root.innerHTML='<p title="A1">Alpha / Cyan <strong>γ / V</strong> &lt;img src=x onerror=alert(1)&gt;</p><a href="#A1">B2</a><code>C3</code>';
@@ -22,7 +22,7 @@ test('shared coordinate preparation is safe, idempotent, complete and preserves 
 });
 test('selection and game use identical six-hour rules, real figures and symbol coordinates; switching scopes the hour count',async({page})=>{
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
- await page.goto('/');await expect(page.locator('.beta-card')).toHaveCount(2);await expect(page.locator('.beta-card').first()).toContainText('Die drei Peilungen');
+ await page.goto('/?catalog=regular');await expect(page.locator('.beta-card')).toHaveCount(2);await expect(page.locator('.beta-card').first()).toContainText('Die drei Peilungen');
  await expect(article(page)).toContainText('sechs folgende Etappen');
  await expect(page.locator('#landingRules > p')).toHaveCount(0);
  await expect(article(page).locator('.rules-image-note')).toHaveCount(0);
@@ -55,7 +55,7 @@ test('selection and game use identical six-hour rules, real figures and symbol c
  await expect(page.locator('#gameRules .coord-inline .coord-inline')).toHaveCount(0);expect(errors).toEqual([]);
 });
 test('unselected direct game entry uses the six-hour default',async({page})=>{
- await page.goto('/?play=1');await expect(page.locator('h1')).toHaveText('Die drei Peilungen');await expect(page.locator('#hours [data-hour]:visible')).toHaveCount(6);await expect(page.locator('#verify')).toBeDisabled();
+ await page.goto('/?catalog=regular&play=1');await expect(page.locator('h1')).toHaveText('Die drei Peilungen');await expect(page.locator('#hours [data-hour]:visible')).toHaveCount(6);await expect(page.locator('#verify')).toBeDisabled();
 });
 // Each visual proof gets its own case: the original CI trace spent almost
 // 30 s on five landing screenshots before it even navigated to the game.
@@ -65,7 +65,7 @@ for(const width of [320,390,1440])test.describe(`illustrated viewport ${width}px
   const folder=info.project.name==='chromium'?'docs/verification/B1-rules':info.outputPath('visual');
   fs.mkdirSync(folder,{recursive:true});return folder;
  };
- const landing=async page=>{await page.goto('/');await expect(page.locator('.beta-card')).toHaveCount(manifest.puzzles.length);};
+ const landing=async page=>{await page.goto('/?catalog=regular');await expect(page.locator('.beta-card')).toHaveCount(manifest.puzzles.length);};
  test(`landing remains readable at ${width}px`,async({page},info)=>{
   await landing(page);const folder=output(info);
   await page.screenshot({type:'jpeg',quality:90,scale:'css',path:`${folder}/after-${width}.jpg`});
@@ -82,7 +82,7 @@ for(const width of [320,390,1440])test.describe(`illustrated viewport ${width}px
  });
  test(`game tools figure remains readable at ${width}px`,async({page},info)=>{
   const folder=output(info);
-  await page.goto('/?puzzle=drei-peilungen');await expect(page.locator('#map .cell')).toHaveCount(25);
+  await page.goto('/?catalog=regular&puzzle=drei-peilungen');await expect(page.locator('#map .cell')).toHaveCount(25);
   if(await page.locator('#logbookTab').isVisible())await page.locator('#logbookTab').click();
   await page.locator('#gameRules').evaluate(e=>e.open=true);
   const figure=page.locator('#gameRules figure').filter({has:page.locator('img[src$="/tools.png"]')});
@@ -96,7 +96,7 @@ for(const width of [320,390,1440])test.describe(`illustrated viewport ${width}px
 test('published six-hour puzzle accepts its unique route and exports its exact identity',async({page})=>{
  const source=JSON.parse(fs.readFileSync(new URL('../../docs/verification/B2-positive-v2/private/definition.json',import.meta.url)));
  const dto=JSON.parse(fs.readFileSync(new URL('../../puzzles/drei-peilungen.json',import.meta.url)));
- await page.goto('/?puzzle=drei-peilungen');await expect(page.locator('#map .cell')).toHaveCount(25);
+ await page.goto('/?catalog=regular&puzzle=drei-peilungen');await expect(page.locator('#map .cell')).toHaveCount(25);
  await page.locator('#routeTool').click();
  for(const id of source.solution.slice(1)){await cell(page,id).focus();await page.keyboard.press('Enter');}
  await expect(page.locator('.route-stroke')).toHaveCount(6);await page.locator('#verify').click();await expect(page.getByRole('dialog')).toContainText('Richtig gelöst');

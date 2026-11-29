@@ -6,8 +6,8 @@ import {readFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 const pageErrors=new WeakMap();
 test.beforeEach(async({page})=>{
- const manifest=read('puzzles/manifest.json');manifest.defaultId='model-demo';manifest.puzzles=manifest.puzzles.filter(p=>p.id==='model-demo');
- await page.route('**/puzzles/manifest.json',r=>r.fulfill({json:manifest}));const errors=[];pageErrors.set(page,errors);page.on('pageerror',error=>errors.push(error.message));});
+ const manifest=read('puzzles/demo-manifest.json');manifest.defaultId='model-demo';manifest.puzzles=manifest.puzzles.filter(p=>p.id==='model-demo');
+ await page.route('**/puzzles/demo-manifest.json',r=>r.fulfill({json:manifest}));const errors=[];pageErrors.set(page,errors);page.on('pageerror',error=>errors.push(error.message));});
 test.afterEach(({page})=>{expect(pageErrors.get(page)).toEqual([]);});
 const read=p=>JSON.parse(readFileSync(new URL('../../'+p,import.meta.url)));
 test('community pool offers all fifteen freely and retains optional ratings and experience in the download',async({page},testInfo)=>{
@@ -15,10 +15,10 @@ test('community pool offers all fifteen freely and retains optional ratings and 
  await expect(page.locator('#feedbackRecords details')).toHaveCount(15);
  await expect(page.getByRole('link',{name:'Beginnen',exact:true})).toHaveCount(15);
  await expect(page.locator('#landing')).toContainText('Fang gerne auch in der Mitte an');
- await expect(page.locator('#landing')).toContainText('noch nicht für den Community-Test freigegeben');
+ await expect(page.locator('#landing')).not.toContainText('noch nicht für den Community-Test freigegeben');
  await page.locator('#puzzleExperience').selectOption('occasional');
  expect((await page.locator('#puzzleExperience').boundingBox()).height).toBeGreaterThanOrEqual(44);
- const details=page.locator('#feedbackRecords details').filter({has:page.locator('summary').filter({hasText:/^C-10$/})});
+ const details=page.locator('#feedbackRecords details').filter({has:page.locator('summary').filter({hasText:"Sam und das Meer auf dem Küchentisch – Teil 2: Das universelle Fass"})});
  await details.locator('summary').click();
  const style=details.getByRole('combobox',{name:'Wie bist Du bei diesem Rätsel bisher überwiegend vorgegangen?',exact:true});
  await expect(style).toHaveValue('');
@@ -34,7 +34,7 @@ test('community pool offers all fifteen freely and retains optional ratings and 
  expect(data.puzzles).toHaveLength(1);expect(data.puzzles[0].phases).toEqual([]);
  expect(data.puzzles[0].feedback).toMatchObject({fun:4,solvingStyle:'route-comparison'});
  await page.screenshot({path:testInfo.outputPath('community-feedback.png'),fullPage:true});
- const card=page.locator('.beta-card').filter({has:page.getByRole('heading',{name:'C-10',exact:true})});
+ const card=page.locator('.beta-card').filter({has:page.getByRole('heading',{name:"Sam und das Meer auf dem Küchentisch – Teil 2: Das universelle Fass",exact:true})});
  await card.getByRole('link',{name:'Beginnen',exact:true}).click();
  await expect(page.locator('#map .cell')).toHaveCount(25);
  expect(new URL(page.url()).searchParams.get('catalog')).toBe('s04-c-community-v1');
@@ -51,7 +51,7 @@ test('community solution dialog archives fun and style on replay without changin
  await dialog.locator('[name=fun]').selectOption('5');await dialog.locator('[name=solvingStyle]').selectOption('mixed');
  await page.getByRole('button',{name:'Feedback speichern',exact:true}).click();
  await page.locator('#backToSelection').click();await expect(page.locator('#feedbackRecords details')).toHaveCount(15);
- const card=page.locator('.beta-card').filter({has:page.getByRole('heading',{name:'C-06',exact:true})});
+ const card=page.locator('.beta-card').filter({has:page.getByRole('heading',{name:"Sam und die geistige Unterstützung",exact:true})});
  await card.getByRole('link',{name:'Erneut spielen',exact:true}).click();
  await expect(page.locator('#map .cell')).toHaveCount(25);
  const record=(await records(page))[0];expect(record.phases).toHaveLength(2);
@@ -59,7 +59,7 @@ test('community solution dialog archives fun and style on replay without changin
  expect(record.feedback).toMatchObject({fun:null,solvingStyle:null});expect(record.solvedAt).toBeTruthy();
 });
 const cell=(page,id)=>page.locator(`#map .cell[data-id="${id}"]`);
-const game=async page=>{await page.goto('/?puzzle=model-demo');await expect(cell(page,'A5')).toBeVisible();};
+const game=async page=>{await page.goto('/?catalog=regular&puzzle=model-demo');await expect(cell(page,'A5')).toBeVisible();};
 const records=page=>page.evaluate(()=>Object.keys(localStorage).filter(k=>k.startsWith('gezeitenkarten-beta-v1:record:')).map(k=>JSON.parse(localStorage.getItem(k))));
 const time=async page=>(await records(page))[0].phases.reduce((n,p)=>n+p.activeMs,0);
 const saved=page=>page.evaluate(()=>JSON.parse(localStorage.getItem(Object.keys(localStorage).find(k=>k.startsWith('gezeitenkarten-model-demo-schema')))));
@@ -76,17 +76,17 @@ async function feedbackDetails(page,dataVersion=1){
  await expect(details).toHaveAttribute('open','');await expect(details.locator('[name=comment]')).toBeVisible();return details;
 }
 async function twoPuzzles(page){
- const manifest=read('puzzles/manifest.json'),dto=read('puzzles/model-demo.json');
+ const manifest=read('puzzles/demo-manifest.json'),dto=read('puzzles/model-demo.json');
  manifest.defaultId='model-demo';manifest.puzzles=manifest.puzzles.filter(p=>p.id==='model-demo');
  manifest.puzzles.push({id:'second',title:'Zweite Probefahrt',path:'second.json',kind:'test'});
  dto.puzzle.id='second';dto.puzzle.presentation.title='Zweite Probefahrt';dto.identity.instanceId='inst-second';dto.identity.variantId='var-second';
  dto.puzzle.logic.start='B5';dto.puzzle.logic.map.objects.push({id:'extra-land',cells:['E1'],passable:false});
- await page.route('**/puzzles/manifest.json',r=>r.fulfill({json:manifest}));await page.route('**/puzzles/second.json',r=>r.fulfill({json:dto}));
+ await page.route('**/puzzles/demo-manifest.json',r=>r.fulfill({json:manifest}));await page.route('**/puzzles/second.json',r=>r.fulfill({json:dto}));
 }
 async function settings(page){if(await page.locator('#logbookTab').isVisible())await page.locator('#logbookTab').click();const d=page.locator('details').filter({has:page.locator('#puzzleSelect')});await d.evaluate(n=>n.open=true);}
 
 test('landing shows only the catalog, readable shared rules, and exports general-only feedback',async({page})=>{
- await page.goto('/');await expect(page.getByRole('heading',{name:'Sams Gezeitenkarten',exact:true})).toBeVisible();await expect(page.locator('.beta-card')).toHaveCount(1);await expect(page.locator('.beta-card')).toContainText('Die Probefahrt');await expect(page.locator('.beta-card')).toContainText('Neu');await expect(page.getByRole('link',{name:'Beginnen',exact:true})).toBeVisible();
+ await page.goto('/?catalog=regular');await expect(page.getByRole('heading',{name:'Sams Gezeitenkarten',exact:true})).toBeVisible();await expect(page.locator('.beta-card')).toHaveCount(1);await expect(page.locator('.beta-card')).toContainText('Die Probefahrt');await expect(page.locator('.beta-card')).toContainText('Neu');await expect(page.getByRole('link',{name:'Beginnen',exact:true})).toBeVisible();
  await expect(page.locator('#landingRules article')).toBeVisible();expect(await page.locator('#landingRules article').innerHTML()).toBe(await page.locator('#gameRules article').innerHTML());
  expect((await download(page)).puzzles).toEqual([]);
  await page.locator('#generalFeedback').fill('Auf dem Telefon gut lesbar');await expect(page.locator('#feedbackSaveStatus')).toContainText('lokal gespeichert');
@@ -95,7 +95,7 @@ test('landing shows only the catalog, readable shared rules, and exports general
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
 });
 test('selection, direct links, switch and reload retain separate saves and update cell registry',async({page})=>{
- await twoPuzzles(page);await page.goto('/');await expect(page.locator('.beta-card')).toHaveCount(2);await page.getByRole('link',{name:'Beginnen',exact:true}).first().click();await expect(cell(page,'A5')).toBeVisible();
+ await twoPuzzles(page);await page.goto('/?catalog=regular');await expect(page.locator('.beta-card')).toHaveCount(2);await page.getByRole('link',{name:'Beginnen',exact:true}).first().click();await expect(cell(page,'A5')).toBeVisible();
  await cell(page,'A1').click();await settings(page);await page.locator('#puzzleSelect').selectOption('second');if(await page.locator('#chartTab').isVisible())await page.locator('#chartTab').click();
  await expect(page.locator('h1')).toHaveText('Zweite Probefahrt');await expect(cell(page,'E1')).toHaveClass(/blocked-cell/);await cell(page,'B1').focus();await page.keyboard.press('Enter');await expect(cell(page,'B1')).toContainText('?');
  await page.reload();await expect(cell(page,'B1')).toContainText('?');expect(new URL(page.url()).searchParams.get('puzzle')).toBe('second');
@@ -117,7 +117,7 @@ test('success persists across reset, feedback can be edited, replay archives ear
  await page.reload();r=(await records(page))[0];expect(r.phases).toHaveLength(2);expect(r.solvedAt).toBeTruthy();await cell(page,'A1').click();await page.locator('#backToSelection').click();await page.getByRole('link',{name:'Fortsetzen',exact:true}).click();await expect(cell(page,'A1')).toContainText('?');expect((await records(page))[0].phases).toHaveLength(2);
 });
 test('unsolved feedback and deliberate abandonment are independent of ordinary navigation',async({page})=>{
- await page.goto('/');let details=await feedbackDetails(page);await details.locator('[name=comment]').fill('Noch nicht gespielt');let r=(await download(page)).puzzles[0];expect(r.phases).toEqual([]);
+ await page.goto('/?catalog=regular');let details=await feedbackDetails(page);await details.locator('[name=comment]').fill('Noch nicht gespielt');let r=(await download(page)).puzzles[0];expect(r.phases).toEqual([]);
  await details.getByRole('combobox',{name:'Wie bist Du bei diesem Rätsel bisher überwiegend vorgegangen?',exact:true}).selectOption('stepwise');
  expect((await download(page)).puzzles[0].feedback.solvingStyle).toBe('stepwise');
  await page.getByRole('link',{name:'Beginnen',exact:true}).click();await expect(cell(page,'A5')).toBeVisible();await cell(page,'A1').click();await page.locator('#backToSelection').click();r=(await download(page)).puzzles[0];expect(r.phases[0].status).toBe('open');
@@ -170,7 +170,7 @@ test('timer persists reload and manual pause, excludes solved reopening, and nev
  await page.reload();await expect(page.locator('#betaTime')).toContainText('Zeit pausiert');await page.locator('#betaTime button').click();
  await expect(page.locator('#betaTime [role="status"]')).toHaveText('Aktive Zeit läuft · Näherungswert');
  await page.clock.runFor(6000);expect(await time(page)).toBeGreaterThan(paused);
- const other=await context.newPage();await other.goto('/?puzzle=model-demo');await expect(other.locator('#betaTime')).toContainText(/anderen Tab|läuft/);await other.close();
+ const other=await context.newPage();await other.goto('/?catalog=regular&puzzle=model-demo');await expect(other.locator('#betaTime')).toContainText(/anderen Tab|läuft/);await other.close();
  await solve(page);await page.getByRole('button',{name:'Überspringen / Schließen'}).click();const solved=await time(page);await page.clock.runFor(15000);expect(await time(page)).toBe(solved);await page.reload();await expect(page.locator('#betaTime')).toContainText('beendet');await page.clock.runFor(10000);expect(await time(page)).toBe(solved);
 });
 test('background time and 15 minute inactivity stop; explicit interaction resumes',async({page})=>{
@@ -216,7 +216,7 @@ test('revision and catalog removal keep distinct records in export',async({page}
  const dto=read('puzzles/model-demo.json');dto.puzzle.dataVersion=2;dto.identity.sourcePublicationId='pub-revision-two';await page.route('**/puzzles/model-demo.json',r=>r.fulfill({json:dto}));await page.reload();await page.getByRole('link',{name:'Beginnen',exact:true}).click();await expect(cell(page,'A5')).toBeVisible();await page.locator('#backToSelection').click();
  let data=await download(page);expect(data.puzzles).toHaveLength(2);expect(data.puzzles.map(p=>p.identity.dataVersion).sort()).toEqual([1,2]);
  const revised=await feedbackDetails(page,2);await revised.locator('[name=comment]').fill('Version zwei');
- await page.route('**/puzzles/manifest.json',r=>r.fulfill({json:{schemaVersion:2,defaultId:null,puzzles:[]}}));await page.reload();await expect(page.locator('.beta-card')).toHaveCount(0);data=await download(page);expect(data.puzzles).toHaveLength(2);expect(data.puzzles.some(p=>p.feedback.comment==='Version eins')).toBe(true);
+ await page.route('**/puzzles/demo-manifest.json',r=>r.fulfill({json:{schemaVersion:2,defaultId:null,puzzles:[]}}));await page.reload();await expect(page.locator('.beta-card')).toHaveCount(0);data=await download(page);expect(data.puzzles).toHaveLength(2);expect(data.puzzles.some(p=>p.feedback.comment==='Version eins')).toBe(true);
  expect(data.puzzles.find(p=>p.identity.dataVersion===1).feedback.comment).toBe('Version eins');
  expect(data.puzzles.find(p=>p.identity.dataVersion===2)).toMatchObject({identity:{sourcePublicationId:'pub-revision-two'},feedback:{comment:'Version zwei'}});
 });
@@ -225,7 +225,7 @@ for(const failure of ['quota','disabled'])test('storage '+failure+' shows a trut
   if(failure==='disabled')Object.defineProperty(window,'localStorage',{get(){throw new DOMException('Disabled','SecurityError');}});
   else Storage.prototype.setItem=()=>{throw new DOMException('Full','QuotaExceededError');};
  },failure);
- await page.goto('/');await expect(page.locator('#storageNotice')).toBeVisible();await page.locator('#generalFeedback').fill('Bitte erhalten');await expect(page.locator('#feedbackSaveStatus')).toContainText('nicht dauerhaft');expect((await download(page)).generalFeedback.comment).toBe('Bitte erhalten');
+ await page.goto('/?catalog=regular');await expect(page.locator('#storageNotice')).toBeVisible();await page.locator('#generalFeedback').fill('Bitte erhalten');await expect(page.locator('#feedbackSaveStatus')).toContainText('nicht dauerhaft');expect((await download(page)).generalFeedback.comment).toBe('Bitte erhalten');
 });
 test('subdirectory deployment resolves links, rules, catalog, game modules and export',async({page})=>{
  // Serve the actual files beneath a prefix without rewriting any application URLs.
@@ -234,7 +234,7 @@ test('subdirectory deployment resolves links, rules, catalog, game modules and e
   const extension=relative.split('.').at(-1),contentType={mjs:'text/javascript',css:'text/css',json:'application/json',html:'text/html',svg:'image/svg+xml',jpg:'image/jpeg',webp:'image/webp',png:'image/png'}[extension];
   await route.fulfill({path:fileURLToPath(new URL('../../'+relative,import.meta.url)),contentType});
  });
- await page.goto('/nested/beta/');await expect(page.locator('.beta-card')).toHaveCount(2);await page.locator('.beta-card').filter({hasText:'Die Probefahrt'}).getByRole('link',{name:'Beginnen',exact:true}).click();expect(new URL(page.url()).pathname).toBe('/nested/beta/');await expect(cell(page,'A5')).toBeVisible();await page.locator('#backToSelection').click();await expect(page.locator('#landingRules article')).toBeVisible();expect((await download(page)).puzzles).toHaveLength(1);
+ await page.goto('/nested/beta/?catalog=regular');await expect(page.locator('.beta-card')).toHaveCount(2);await page.locator('.beta-card').filter({hasText:'Die Probefahrt'}).getByRole('link',{name:'Beginnen',exact:true}).click();expect(new URL(page.url()).pathname).toBe('/nested/beta/');await expect(cell(page,'A5')).toBeVisible();await page.locator('#backToSelection').click();await expect(page.locator('#landingRules article')).toBeVisible();expect((await download(page)).puzzles).toHaveLength(1);
 });
 test('unknown direct links fail visibly without silently selecting another puzzle',async({page})=>{
  await page.goto('/?puzzle=missing');await expect(page.locator('#puzzleLoadError')).toContainText('Unbekanntes Rätsel');await expect(page.locator('#map .cell')).toHaveCount(0);
@@ -251,9 +251,9 @@ test('an in-game quota failure retains voluntarily saved feedback for immediate 
 test('multiple tabs share one timer and an old solved view cannot count a new phase',async({page,context})=>{
  await page.addInitScript(()=>Object.defineProperty(document,'hidden',{configurable:true,get:()=>false}));
  await page.clock.install({time:new Date('2026-11-20T12:00:00Z')});await page.clock.pauseAt(new Date('2026-11-20T12:00:01Z'));await game(page);await expect(page.locator('#betaTime')).toContainText('läuft');
- const other=await context.newPage();await other.addInitScript(()=>Object.defineProperty(document,'hidden',{configurable:true,get:()=>false}));await other.goto('/?puzzle=model-demo');await expect(other.locator('#betaTime')).toContainText('anderen Tab');
+ const other=await context.newPage();await other.addInitScript(()=>Object.defineProperty(document,'hidden',{configurable:true,get:()=>false}));await other.goto('/?catalog=regular&puzzle=model-demo');await expect(other.locator('#betaTime')).toContainText('anderen Tab');
  const before=await time(page);await page.clock.runFor(5000);const delta=await time(page)-before;expect(delta).toBeGreaterThanOrEqual(4900);expect(delta).toBeLessThan(6500);
- await solve(page);await page.getByRole('button',{name:'Überspringen / Schließen'}).click();await other.goto('/?puzzle=model-demo&phase=new');await expect(other.locator('#betaTime')).toContainText('läuft');
+ await solve(page);await page.getByRole('button',{name:'Überspringen / Schließen'}).click();await other.goto('/?catalog=regular&puzzle=model-demo&phase=new');await expect(other.locator('#betaTime')).toContainText('läuft');
  // Playwright's clock controls the entire context, including both tabs.
  const beforePhase=(await records(other))[0];await page.clock.runFor(5000);const afterPhase=(await records(other))[0];expect(afterPhase.phases[0].activeMs).toBe(beforePhase.phases[0].activeMs);expect(afterPhase.phases[1].activeMs-beforePhase.phases[1].activeMs).toBe(5000);await other.close();
 });

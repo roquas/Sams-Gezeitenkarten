@@ -2,11 +2,12 @@
   "identity": {
     "instanceId": "inst-805e2eaf9e0926d5b1592177987eb47ef17d372e309d8e3799d5e6f1a067e6f6",
     "mapStructureId": "map-0136ca736382b037a62770e67fb2e515b458b0f6105c35bc7dec01cd7e5d19e0",
+    "sourcePublicationId": "pub-9d596d422dfe800fdca2d5801b2090e7b5a893d2ceb470a88d54f499d734e2e5",
     "variantId": "var-24889c8160dc13c1441bb8f81164c0ca5c41a21a47cf05454b4ebe9b2442514f"
   },
   "projectionSchemaVersion": 2,
   "puzzle": {
-    "dataVersion": 1,
+    "dataVersion": 3,
     "id": "C-04",
     "logic": {
       "clues": [
@@ -95,43 +96,44 @@
     "presentation": {
       "assetPlacements": [
         {
+          "anchor": "A2",
+          "assetId": "land-coast.island.h4.long-sand.v1",
+          "id": "art-001",
+          "objectId": "geo-03"
+        },
+        {
           "anchor": "A4",
           "assetId": "navigation.lighthouse.h1.offcenter-beacon.v1",
-          "id": "art-01",
+          "id": "art-002",
           "objectId": "geo-01"
         },
         {
           "anchor": "E4",
           "assetId": "sea-life.accent.h1.driftwood.v1",
-          "id": "art-02",
+          "id": "art-003",
           "objectId": "geo-02"
-        },
-        {
-          "anchor": "A2",
-          "assetId": "land-coast.island.h4.long-sand.v1",
-          "id": "art-03",
-          "objectId": "geo-03"
         }
       ],
       "background": "sea-blue-01",
       "clueTexts": {
-        "H1": "Von Stunde 4 bis Stunde 6 war das Schiff nie neben dem Ort geo-02 (E4).",
-        "H2": "Von Stunde 1 bis Stunde 2 war das Schiff nie genau 3 Hexfelder von dem Ort geo-02 (E4) entfernt.",
-        "H3": "Von Stunde 2 bis Stunde 6 war das Schiff nie genau 3 Hexfelder von dem Ort geo-03 (A2, B2, C2, D2) entfernt.",
-        "H4": "Von Stunde 3 bis Stunde 5 war das Schiff genau einmal genau 2 Hexfelder von dem Ort geo-02 (E4) entfernt.",
-        "H5": "Hexabstand zwischen den Positionen in Stunde 3 und Stunde 5: genau 2."
+        "H1": "In keiner der Stunden 4 bis einschließlich 6 befand sich das Schiff unmittelbar neben Tangwache, also im Abstand von genau 1 Hexfeld.",
+        "H2": "Weder in Stunde 1 noch in Stunde 2 war das Schiff genau 3 Hexfelder von Tangwache entfernt.",
+        "H3": "Für Strandrast gilt: In keiner der Stunden 2 bis einschließlich 6 betrug der Abstand vom Schiff zum nächstgelegenen Feld von Strandrast genau 3 Hexfelder.",
+        "H4": "Genau in einer der Stunden 3 bis einschließlich 5 war das Schiff genau 2 Hexfelder von Tangwache entfernt.",
+        "H5": "Die Position des Schiffs in Stunde 3 und seine Position in Stunde 5 hatten im Hexraster einen Abstand von genau 2 Hexfeldern zueinander."
       },
       "hints": [],
       "intro": [
-        "Redaktionelle Vorschau – Podcasttexte und Bedeutungsprüfung stehen noch aus.",
-        "Hexabstand zu einem Ort: kleinster geometrischer Abstand zu einer seiner Zellen; Land verlängert ihn nicht."
+        "Probennotiz für Mettes Seefahrtsstück auf dem Küchentisch. Es soll auch für Menschen funktionieren, die nicht auf die Bühne schauen. Die Fahrtvorlage beginnt an Blinkwacht.",
+        "Sam: „Ein Leuchtfeuer! Das muss unbedingt ins Stück.“ Mette: „Gut. Wie erzählst du jemandem davon, der es nicht sehen kann?“ Sam: „Blink. Blink.“ Mette: „Das klingt in erster Linie nach Sam, der Blink sagt.“",
+        "Sam schlägt vor, das Licht besonders hell zu machen. Mette schreibt das Wort „erzählen“ sehr groß auf ihren Probenzettel. Aus diesen Fahrtaufzeichnungen soll eine verständliche Beschreibung entstehen; für die Bühnenwirkung ist später noch genügend Gelegenheit."
       ],
       "objectNames": {
-        "geo-01": "Ort geo-01",
-        "geo-02": "Ort geo-02",
-        "geo-03": "Ort geo-03"
+        "geo-01": "Blinkwacht",
+        "geo-02": "Tangwache",
+        "geo-03": "Strandrast"
       },
-      "title": "C-04"
+      "title": "Sam und das Meer auf dem Küchentisch – Teil 3: Wie klingt ein Leuchtfeuer?"
     },
     "rulesVersion": "gezeitenkarten-2",
     "schemaVersion": 2

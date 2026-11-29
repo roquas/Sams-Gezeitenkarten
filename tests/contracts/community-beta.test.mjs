@@ -15,15 +15,15 @@ test('all 15 original cases load through the application, keep identities and ha
  for(const row of source.cases){
   const puzzle=await loader.load(row.id),dto=JSON.parse(files.get(row.id+'.json'));
   assert.deepEqual(dto.puzzle.logic,row.definition.logic);
-  assert.deepEqual(dto.puzzle.presentation.assetPlacements,row.assetPlacements);
+  assert.deepEqual(dto.puzzle.presentation.assetPlacements,read(SOURCE+'/editorial.json').cases.find(e=>e.id===row.id).presentation.assetPlacements);
   assert.deepEqual(puzzle.solution,row.definition.solution);assert.equal(puzzle.analysis.status,'unique');
   assert.equal(puzzle.identity.variantId,'var-'+row.fingerprints.variant.split(':')[1]);
   assert.ok(!Object.hasOwn(dto.puzzle,'solution'));assert.ok(!Object.hasOwn(dto,'candidateId'));
  }
  const inventory=JSON.parse(files.get('inventory.json'));
  for(const entry of inventory.files){assert.equal(entry.sha256,sha256(files.get(entry.path)));assert.equal(entry.bytes,Buffer.byteLength(files.get(entry.path)));}
- assert.equal(inventory.releaseReady,false);assert.match(main(),/15 existing/);
- assert.throws(()=>buildCommunityBeta({release:true}),/Flavor not approved/);
+ assert.equal(inventory.releaseReady,true);assert.match(main(),/15 existing/);
+ assert.doesNotThrow(()=>buildCommunityBeta({release:true}));
 });
 test('human source contains twelve matched first plays, not repeat phases or invented scores',()=>{
  const observations=read(SOURCE+'/first-plays.json');
@@ -37,24 +37,52 @@ test('human source contains twelve matched first plays, not repeat phases or inv
  }
  for(const id of ['C-05','C-14'])assert.equal(observations.observations.find(r=>r.id===id).sourceFeedback,'phases[0].feedbackAtEnd');
 });
-test('reviewed presentations need a new dataVersion and text-bound complete semantic review',()=>{
- const files=buildCommunityBeta(),editorial=read(SOURCE+'/editorial.json');
- // In-memory review fixture only; no actual text approval is saved to the pool.
- for(const edit of editorial.cases){
-  const p=JSON.parse(files.get(edit.id+'.json')).puzzle.presentation;
-  edit.presentation=Object.fromEntries(['title','intro','objectNames','clueTexts'].map(k=>[k,p[k]]));
-  edit.status='approved';edit.dataVersion=2;
-  edit.semanticReview={reviewer:'test-fixture',presentationSha256:sha256(canonicalJson(edit.presentation)),
-   clueIds:Object.keys(p.clueTexts),introAndNamesChecked:true};
- }
- const approved=buildCommunityBeta({release:true,editorial});
- assert.equal(JSON.parse(approved.get('inventory.json')).releaseReady,true);
- const dto=JSON.parse(approved.get('C-06.json'));
- assert.equal(dto.puzzle.dataVersion,2);
- assert.deepEqual(dto.identity,JSON.parse(files.get('C-06.json')).identity);
+test('release binds all presentation fields, revision, dataVersion and genuine human/model disposition',()=>{
+ const editorial=read(SOURCE+'/editorial.json'),files=buildCommunityBeta({release:true});
+ const proof=read(SOURCE+'/release-evidence.json').release;
+ assert.equal(proof.entries.filter(e=>e.modelQualified).length,14);
+ assert.deepEqual(proof.entries.filter(e=>e.humanBetaAccepted).map(e=>e.id),['C-02']);
+ assert.equal(proof.entries.find(e=>e.id==='C-02').originalOtherConcerns,'uncertain');
+ for(const id of ['C-06','C-14'])assert.equal(proof.entries.find(e=>e.id===id).reference.revision,2);
+ assert.equal(proof.entries.find(e=>e.id==='C-14').reference.revisionHash,'db1faa62d2d7c95e45d0d0c3839a6867f59cdc7264441fa04608f56a2a3a2ba5');
+ assert.equal(proof.entries.find(e=>e.id==='C-06').reference.revisionHash,'ed07b747ce1e245a4706ba1d895fe7931d58d216e5313a51b3d08a22b0512be0');
+ assert.equal(JSON.parse(files.get('C-14.json')).puzzle.presentation.title,'Niemand muss furchtlos sein');
  for(const change of [e=>e.presentation.title+=' changed',e=>e.dataVersion=1,
-  e=>e.semanticReview.clueIds.pop(),e=>e.semanticReview.introAndNamesChecked=false]){
-  const copy=structuredClone(editorial);change(copy.cases[0]);
-  assert.throws(()=>buildCommunityBeta({release:true,editorial:copy}));
+  e=>e.presentation.intro.push('extra'),e=>e.presentation.objectNames[Object.keys(e.presentation.objectNames)[0]]+=' changed',
+  e=>e.presentation.clueTexts[Object.keys(e.presentation.clueTexts)[0]]+=' changed',e=>e.semanticReview={reviewer:'invented',introAndNamesChecked:true}]){
+  const copy=structuredClone(editorial);change(copy.cases[0]);assert.throws(()=>buildCommunityBeta({release:true,editorial:copy}));
  }
+});
+
+import {validateReleaseEvidence,readReleaseEvidence} from '../../scripts/lib/community-release.mjs';
+test('unsigned, stale, incomplete and relabelled human evidence cannot authorize a release',()=>{
+ const envelope=read(SOURCE+'/release-evidence.json'),key=fs.readFileSync(SOURCE+'/release-authority.pub');
+ assert.equal(readReleaseEvidence().id,envelope.release.id);
+ for(const mutate of [e=>e.release.entries.pop(),e=>e.release.entries.find(e=>e.id==='C-02').modelQualified=true,e=>e.signature='AA==',e=>e.release.entries[0].evidenceSha256='0'.repeat(64)]){
+  const copy=structuredClone(envelope);mutate(copy);assert.throws(()=>validateReleaseEvidence(copy,key));
+ }
+});
+
+import os from 'node:os';import path from 'node:path';
+import {generateKeyPairSync,sign} from 'node:crypto';
+import {rootCommunityFiles,verifyCommunityRuntime} from '../../scripts/community-beta.mjs';
+test('even correctly signed technical, incomplete or mislabelled attestations fail the release contract',()=>{
+ const original=read(SOURCE+'/release-evidence.json'),keys=generateKeyPairSync('ed25519');
+ for(const mutate of [e=>{e.release.entries[0].modelQualified=false;},e=>{e.release.entries[0].betaEligible=false;},e=>{e.release.entries.pop();},e=>{e.release.entries.find(e=>e.id==='C-02').originalOtherConcerns=null;},e=>{e.release.verification.method='technical';}]){
+  const e=structuredClone(original);mutate(e);e.signature=sign(null,Buffer.from(canonicalJson(e.release)),keys.privateKey).toString('base64');assert.throws(()=>validateReleaseEvidence(e,keys.publicKey));
+ }
+});
+test('isolated runtime copies require every final bound case and exact dynamic inventory/catalog bytes',()=>{
+ const root=fs.mkdtempSync(path.join(os.tmpdir(),'beta-runtime-'));
+ try{const files=buildCommunityBeta({release:true});const expected=new Map([...rootCommunityFiles(files)].map(([n,b])=>['puzzles/'+n,b]));
+ for(const [n,b]of files)if(n!=='manifest.json'&&n!=='inventory.json')expected.set(OUTPUT+'/'+n,b);
+ expected.set('assets/catalog/community-beta.json',files.publicAssets);
+ for(const [n,b]of expected){fs.mkdirSync(path.dirname(path.join(root,n)),{recursive:true});fs.writeFileSync(path.join(root,n),b);}
+ assert.match(verifyCommunityRuntime(root),/15 bound/);
+ for(const n of ['puzzles/inventory.json',OUTPUT+'/C-14.json','assets/catalog/community-beta.json','puzzles/manifest.json']){
+  const file=path.join(root,n),original=fs.readFileSync(file);fs.unlinkSync(file);assert.throws(()=>verifyCommunityRuntime(root));fs.writeFileSync(file,original);
+  const value=JSON.parse(original);value.changed=true;fs.writeFileSync(file,JSON.stringify(value));assert.throws(()=>verifyCommunityRuntime(root));fs.writeFileSync(file,original);
+ }
+ assert.match(verifyCommunityRuntime(root),/15 bound/);
+ }finally{fs.rmSync(root,{recursive:true,force:true});}
 });

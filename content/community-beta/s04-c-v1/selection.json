@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "poolId": "S04-C-community-v1",
-  "status": "awaiting-flavor",
+  "status": "beta-ready",
   "scope": "community:S04-C-v1",
   "selection": "All 15 existing selected S04-C cases; no further selection by one tester’s taste. Roles are editorial hypotheses and are not shown as quality or difficulty labels to players.",
   "assignment": "free-choice",
@@ -10,17 +10,17 @@
     "C-11",
     "C-07",
     "C-02",
-    "C-08",
     "C-14",
     "C-03",
     "C-05",
-    "C-09",
     "C-12",
     "C-01",
+    "C-15",
+    "C-08",
+    "C-10",
     "C-04",
     "C-13",
-    "C-15",
-    "C-10"
+    "C-09"
   ],
   "entries": [
     {

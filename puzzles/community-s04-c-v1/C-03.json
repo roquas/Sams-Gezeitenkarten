@@ -2,11 +2,12 @@
   "identity": {
     "instanceId": "inst-ef038bd5a2c6975aa2c41dc00112207d042441d6707f272a295ffd0f50cbc1ee",
     "mapStructureId": "map-0b72f0a2f6a1525f0a664c2dac6d895dcba63ef8e089ef6af57e62bd9e05177f",
+    "sourcePublicationId": "pub-9d596d422dfe800fdca2d5801b2090e7b5a893d2ceb470a88d54f499d734e2e5",
     "variantId": "var-d1ee74aef47dcb237f5f72ee0345a36bc997083390a2429445d3f725e0ecda5f"
   },
   "projectionSchemaVersion": 2,
   "puzzle": {
-    "dataVersion": 1,
+    "dataVersion": 3,
     "id": "C-03",
     "logic": {
       "clues": [
@@ -92,35 +93,36 @@
         {
           "anchor": "B4",
           "assetId": "sea-life.accent.h1.rowboat.v1",
-          "id": "art-01",
+          "id": "art-001",
           "objectId": "geo-01"
         },
         {
           "anchor": "D4",
           "assetId": "land-coast.island.h2.lookout-bay-01.v1",
-          "id": "art-02",
+          "id": "art-002",
           "objectId": "geo-02"
         }
       ],
       "background": "sea-blue-01",
       "clueTexts": {
-        "H1": "In Stunde 3 war das Schiff nicht genau 2 Hexfelder von dem Ort geo-02 (D4, E4) entfernt.",
-        "H2": "In Stunde 3 war das Schiff nicht genau 3 Hexfelder von dem Ort geo-02 (D4, E4) entfernt.",
-        "H3": "Von Stunde 2 bis Stunde 4 war das Schiff genau zweimal genau 2 Hexfelder von dem Ort geo-01 (B4) entfernt.",
-        "H4": "Fahrtrichtung von Stunde 0 zu Stunde 1: Nordwest.",
-        "H5": "Hexabstand in Stunde 6 zu Ort geo-02 (D4, E4): genau 1.",
-        "H6": "Hexabstand zwischen den Positionen in Stunde 0 und Stunde 2: genau 1."
+        "H1": "Frage: Betrug der kürzeste Hexabstand zu Blickwinkel in Stunde 3 genau zwei Hexfelder? Antwort: Nein.",
+        "H2": "Frage: Betrug der kürzeste Hexabstand zu Blickwinkel in Stunde 3 genau drei Hexfelder? Antwort: Ebenfalls nein.",
+        "H3": "Frage: In wie vielen der Stunden 2 bis einschließlich 4 betrug der Abstand zu Treibkahn exakt zwei Hexfelder? Antwort: In genau zwei Stunden.",
+        "H4": "Frage: In welche Richtung führte die Etappe von Stunde 0 zu Stunde 1? Antwort: Nordwesten.",
+        "H5": "Frage: Wie groß war in Stunde 6 der kürzeste Hexabstand zu Blickwinkel? Antwort: Genau ein Hexfeld.",
+        "H6": "Frage: Welchen Hexabstand hatten die Positionen in Stunde 0 und Stunde 2 voneinander? Antwort: Genau ein Hexfeld."
       },
       "hints": [],
       "intro": [
-        "Redaktionelle Vorschau – Podcasttexte und Bedeutungsprüfung stehen noch aus.",
-        "Hexabstand zu einem Ort: kleinster geometrischer Abstand zu einer seiner Zellen; Land verlängert ihn nicht."
+        "Aus den Ausbildungsunterlagen von Robert Rotbart: Karten klamüsern – eine Navigationsübung nach dem Vorbild des beliebten Klüsen klamüsern.",
+        "Die Idee zu dieser Übung entstand bei dem Versuch, die Anschaffung neuer Würfel aus dem Ausbildungsbudget zu vermeiden. Die Anschaffung neuer Seekarten war erheblich teurer, aber da war die Übung schon angekündigt.",
+        "Gegenstand der heutigen Prüfung ist eine Fahrt mit Ausgangspunkt Treibkahn. Die Auskünfte des Prüfers stehen bereits fest. Weitere Fragen beantwortet er aus Gründen der Vergleichbarkeit nicht."
       ],
       "objectNames": {
-        "geo-01": "Ort geo-01",
-        "geo-02": "Ort geo-02"
+        "geo-01": "Treibkahn",
+        "geo-02": "Blickwinkel"
       },
-      "title": "C-03"
+      "title": "Karten klamüsern"
     },
     "rulesVersion": "gezeitenkarten-2",
     "schemaVersion": 2

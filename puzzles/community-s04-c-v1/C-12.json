@@ -2,11 +2,12 @@
   "identity": {
     "instanceId": "inst-19fbb550be9a84ea87c18fc220e2620ce694a5f9e9d41f80009a8433d3846c3b",
     "mapStructureId": "map-5a5dd5ee776201cd79813bb550bb6ea3ecaa336dc22d9d72606bf6b2204e6d82",
+    "sourcePublicationId": "pub-9d596d422dfe800fdca2d5801b2090e7b5a893d2ceb470a88d54f499d734e2e5",
     "variantId": "var-3d06d5bbd78d6064162b35d899781f5a38cf4459f20f05499e3613d5e6b257e8"
   },
   "projectionSchemaVersion": 2,
   "puzzle": {
-    "dataVersion": 1,
+    "dataVersion": 3,
     "id": "C-12",
     "logic": {
       "clues": [
@@ -113,70 +114,71 @@
     "presentation": {
       "assetPlacements": [
         {
-          "anchor": "A5",
-          "assetId": "sea-life.accent.h1.bottle.v1",
-          "id": "art-01",
-          "objectId": "geo-01"
+          "anchor": "A1",
+          "assetId": "land-coast.atoll.h1.broken-passages.v1",
+          "id": "art-001",
+          "objectId": "geo-07"
         },
         {
-          "anchor": "E4",
-          "assetId": "navigation.lighthouse.h1.offcenter-beacon.v1",
-          "id": "art-02",
-          "objectId": "geo-02"
+          "anchor": "A3",
+          "assetId": "sea-life.accent.h1.buoy.v1",
+          "id": "art-002",
+          "objectId": "geo-05"
+        },
+        {
+          "anchor": "A5",
+          "assetId": "sea-life.accent.h1.bottle.v1",
+          "id": "art-003",
+          "objectId": "geo-01"
         },
         {
           "anchor": "B2",
           "assetId": "land-coast.island.h2.lookout-bay-02.v1",
-          "id": "art-03",
+          "id": "art-004",
           "objectId": "geo-03"
         },
         {
           "anchor": "B4",
           "assetId": "land-coast.settlement.h2.hut-settlement-03.v1",
-          "id": "art-04",
+          "id": "art-005",
           "objectId": "geo-04"
-        },
-        {
-          "anchor": "A3",
-          "assetId": "sea-life.accent.h1.buoy.v1",
-          "id": "art-05",
-          "objectId": "geo-05"
         },
         {
           "anchor": "E1",
           "assetId": "sea-life.accent.h1.crate.v1",
-          "id": "art-06",
+          "id": "art-006",
           "objectId": "geo-06"
         },
         {
-          "anchor": "A1",
-          "assetId": "land-coast.atoll.h1.broken-passages.v1",
-          "id": "art-07",
-          "objectId": "geo-07"
+          "anchor": "E4",
+          "assetId": "navigation.lighthouse.h1.offcenter-beacon.v1",
+          "id": "art-007",
+          "objectId": "geo-02"
         }
       ],
       "background": "sea-blue-01",
       "clueTexts": {
-        "H1": "In Stunde 6 war das Schiff genau 2 Hexfelder von dem Ort geo-02 (E4) entfernt.",
-        "H2": "Von Stunde 3 bis Stunde 5 war das Schiff genau einmal genau 3 Hexfelder von dem Ort geo-07 (A1) entfernt.",
-        "H3": "Von Stunde 1 bis Stunde 6 war das Schiff genau zweimal genau 3 Hexfelder von dem Ort geo-01 (A5) entfernt.",
-        "H4": "Hexabstand zwischen den Positionen in Stunde 3 und Stunde 6: genau 2."
+        "H1": "In Stunde 6 lag das Schiff genau 2 Hexfelder von Wachlicht entfernt.",
+        "H2": "In genau einer der Stunden 3 bis einschließlich 5 war unser Schiff genau 3 Hexfelder vom Ausgangspunkt Riffbogen entfernt.",
+        "H3": "In den Stunden 1 bis einschließlich 6 betrug der Abstand des Schiffs zu Korkpost in genau zwei Stunden genau 3 Hexfelder.",
+        "H4": "Die Position des Schiffs in Stunde 3 war im Hexraster genau 2 Hexfelder von seiner Position in Stunde 6 entfernt."
       },
       "hints": [],
       "intro": [
-        "Redaktionelle Vorschau – Podcasttexte und Bedeutungsprüfung stehen noch aus.",
-        "Hexabstand zu einem Ort: kleinster geometrischer Abstand zu einer seiner Zellen; Land verlängert ihn nicht."
+        "Liebe Frau Hummel, am Riffbogen möchte ich Ihnen meinen kleinen Reisebegleiter vorstellen: Knopf, ehemaliger Mitarbeiter der internen Hamsterpost der Buddelbecker Bank, jetzt Haustier. Er hat ein eigenes kleines Reisehäuschen und muss keine Nachrichten befördern. Ich habe ihm erklärt, dass er hier nicht beruflich unterwegs ist. Er hat an einem Sonnenblumenkern genagt.",
+        "Weil Sie sich so lange um ihn gekümmert haben, dachte ich, Sie hätten vielleicht gern etwas von unserer Fahrt zu lesen. Die Karte mit der Fahrt ab Riffbogen lege ich dem Brief bei, sobald ich den Weg aus meinen Notizen zusammengestellt habe. Das ist etwas anderes als ein Rohrplan, aber vielleicht gefällt Ihnen das gerade deshalb.",
+        "Viele Grüße, Sam. Knopf lässt einen Nagespan beilegen."
       ],
       "objectNames": {
-        "geo-01": "Ort geo-01",
-        "geo-02": "Ort geo-02",
-        "geo-03": "Ort geo-03",
-        "geo-04": "Ort geo-04",
-        "geo-05": "Ort geo-05",
-        "geo-06": "Ort geo-06",
-        "geo-07": "Ort geo-07"
+        "geo-01": "Korkpost",
+        "geo-02": "Wachlicht",
+        "geo-03": "Buchtblick",
+        "geo-04": "Strohsaum",
+        "geo-05": "Bimmelort",
+        "geo-06": "Kisteninsel",
+        "geo-07": "Riffbogen"
       },
-      "title": "C-12"
+      "title": "Viele Grüße von Knopf"
     },
     "rulesVersion": "gezeitenkarten-2",
     "schemaVersion": 2

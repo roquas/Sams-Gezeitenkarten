@@ -8,10 +8,10 @@ import {logicalFingerprints} from '../../scripts/lib/publication-archive.mjs';
 import {compilePuzzle} from '../../src/puzzles/validate.mjs';
 import {coordinateMarkup,coordinateTextMarkup,pretty} from '../../src/ui/coordinates.mjs';
 const read=p=>fs.readFileSync(new URL('../../'+p,import.meta.url),'utf8');
-test('six-hour default is the validated reference with exact logical identities and public-only projection',()=>{
+test('six-hour technical demo fixture is the validated reference with exact logical identities and public-only projection',()=>{
  const source=readPositiveV2Definition(),bytes=read('puzzles/drei-peilungen.json');
  assert.equal(bytes,landingPuzzle());
- const dto=JSON.parse(bytes),manifest=JSON.parse(read('puzzles/manifest.json'));
+ const dto=JSON.parse(bytes),manifest=JSON.parse(read('puzzles/demo-manifest.json'));
  assert.equal(manifest.defaultId,'drei-peilungen');assert.deepEqual(manifest.puzzles.map(p=>p.id),['model-demo','drei-peilungen']);
  assert.deepEqual(dto.puzzle.logic,source.logic);assert.equal(dto.puzzle.logic.steps,6);
  const fp=logicalFingerprints(source);

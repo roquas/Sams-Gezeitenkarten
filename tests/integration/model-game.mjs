@@ -22,7 +22,8 @@ export function registerModelTests(url){
   await expect(page.locator('#map .reference-label')).toHaveCount(0);await expect(page.locator('#map .start-glow')).toHaveCount(1);
   await page.locator('#showPlaces').click();await expect(page.locator('#map .reference-label')).toHaveText('Zwilling');
   await expect(page.locator('#map [data-start-marker]')).toHaveCount(1);expect(errors).toEqual([]);
-  const dto=await (await page.request.get(new URL('puzzles/model-demo.json',page.url()).href)).json();
+  // Browser transport also honors the explicit legacy fixture routes in ZIP tests.
+  const dto=await page.evaluate(async()=>{const response=await fetch(new URL('puzzles/model-demo.json',location.href));if(!response.ok)throw Error('Fixture HTTP '+response.status);return response.json();});
   expect(dto.puzzle.solution).toBeUndefined();expect(dto.puzzle.metadata).toBeUndefined();expect(dto.puzzle.generator).toBeUndefined();
  });
  test('prototype property IDs only label explicit own object names',async({page})=>{
@@ -56,9 +57,9 @@ export function registerModelTests(url){
   page.once('dialog',d=>d.accept());await page.locator('#reset').evaluate(n=>n.click());expect((await saved(page)).marks).toEqual({});
  });
  test('empty and unavailable optional catalogs give readable startup errors',async({page})=>{
-  await page.route('**/puzzles/manifest.json',r=>r.fulfill({json:{schemaVersion:2,defaultId:null,puzzles:[]}}));await page.goto(url);
+  await page.route('**/puzzles/demo-manifest.json',r=>r.fulfill({json:{schemaVersion:2,defaultId:null,puzzles:[]}}));await page.goto(url);
   await expect(page.locator('#puzzleLoadError')).toContainText('keine Rätsel');await expect(page.locator('#map .cell')).toHaveCount(0);
-  await page.unroute('**/puzzles/manifest.json');await page.route('**/puzzles/manifest.json',r=>r.fulfill({status:503,body:'Unavailable'}));await page.reload();await expect(page.locator('#puzzleLoadError')).toContainText('HTTP 503');
+  await page.unroute('**/puzzles/demo-manifest.json');await page.route('**/puzzles/demo-manifest.json',r=>r.fulfill({status:503,body:'Unavailable'}));await page.reload();await expect(page.locator('#puzzleLoadError')).toContainText('HTTP 503');
  });
  for(const body of [null,'broken image bytes'])test(`missing or damaged object images are diagnosed (${body===null?'404':'invalid bytes'})`,async({page})=>{
   // Discover image name from the fixture package rather than relying on a catalog inventory.
@@ -69,8 +70,8 @@ export function registerModelTests(url){
  });
  test('a second controlled entry switches and reloads with separate state',async({page})=>{
   const dto=read('puzzles/model-demo.json'),other=structuredClone(dto);other.puzzle.id='second-demo';other.puzzle.presentation.title='Zweite Probefahrt';other.puzzle.logic.start='B5';other.identity.instanceId='inst-second-demo';other.identity.variantId='var-second-demo';
-  const manifest=read('puzzles/manifest.json');manifest.puzzles.push({id:'second-demo',title:'Zweite Probefahrt',path:'second-demo.json',kind:'test'});
-  await page.route('**/puzzles/manifest.json',r=>r.fulfill({json:manifest}));await page.route('**/puzzles/second-demo.json',r=>r.fulfill({json:other}));
+  const manifest=read('puzzles/demo-manifest.json');manifest.puzzles.push({id:'second-demo',title:'Zweite Probefahrt',path:'second-demo.json',kind:'test'});
+  await page.route('**/puzzles/demo-manifest.json',r=>r.fulfill({json:manifest}));await page.route('**/puzzles/second-demo.json',r=>r.fulfill({json:other}));
   await page.goto(url);await expect(cell(page,'A5')).toBeVisible();await cell(page,'A1').click();
   await settings(page);await page.locator('#puzzleSelect').selectOption('second-demo');await chart(page);await expect(page.locator('h1')).toHaveText('Zweite Probefahrt');await expect(page.locator('.start-glow')).toHaveAttribute('data-start-cell','B5');await expect(cell(page,'A1')).not.toContainText('?');
   await cell(page,'B1').click();await page.reload();await expect(cell(page,'B1')).toContainText('?');

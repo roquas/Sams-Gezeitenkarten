@@ -21,7 +21,7 @@ function fixture(){
 }
 async function open(page,dto=fixture()){
  await page.route('**/puzzles/model-demo.json',r=>r.fulfill({json:dto}));
- await page.goto('/?puzzle=model-demo');
+ await page.goto('/?catalog=regular&puzzle=model-demo');
  await expect(page.locator('#map .cell')).toHaveCount(25,{timeout:15000});
  await expect(page.locator('#puzzleLoadError')).toBeHidden();
 }
@@ -101,7 +101,7 @@ for(const kind of ['unnamed-object','free-hex'])test(`${kind} uses the same spec
  await expect(start(page)).toHaveCount(0);
 });
 test('same card keeps every name and footprint when puzzle start changes, including reload and return',async({page},info)=>{
- const first=fixture(),other=structuredClone(first),manifest=read('puzzles/manifest.json');
+ const first=fixture(),other=structuredClone(first),manifest=read('puzzles/demo-manifest.json');
  other.puzzle.id='other-demo';other.puzzle.logic.start='A5';
  other.puzzle.logic.clues.filter(c=>c.type==='direction').forEach(c=>c.direction='E');
  other.puzzle.logic.clues.find(c=>c.id==='Ort').placeId='o1';
@@ -114,7 +114,7 @@ test('same card keeps every name and footprint when puzzle start changes, includ
  expect(other.puzzle.presentation.objectNames).toEqual(first.puzzle.presentation.objectNames);
  expect(other.puzzle.presentation.assetPlacements).toEqual(first.puzzle.presentation.assetPlacements);
  manifest.puzzles.push({id:'other-demo',title:'Andere Abfahrt',path:'other-demo.json',kind:'test'});
- await page.route('**/puzzles/manifest.json',r=>r.fulfill({json:manifest}));
+ await page.route('**/puzzles/demo-manifest.json',r=>r.fulfill({json:manifest}));
  await page.route('**/puzzles/other-demo.json',r=>r.fulfill({json:other}));
  await open(page,first);await page.locator('#showPlaces').click();await seek(page,650);
  const snapshot=()=>page.locator('#map .place-label').evaluateAll(ns=>ns.map(n=>({id:n.dataset.labelObject,name:n.querySelector('text').textContent,

@@ -103,8 +103,11 @@ test('one saved card supports different puzzle starts without storing a start; m
 });
 
 test('materialization restores all pinned names; beta draft preserves identities and rejects implicit dataVersion/freedom to approve',()=>{
- const {order}=productionFixture(),records=createProductionRecords(order,technicalResponse(order)),before=buildCommunityBeta();
+ const {order}=productionFixture(),records=createProductionRecords(order,technicalResponse(order)),live=buildCommunityBeta();
  let editorial=read('content/community-beta/s04-c-v1/editorial.json');
+ // This contract exercises a new, unapproved editorial pool, independently of the released one.
+ editorial.cases=editorial.cases.map(e=>({id:e.id,status:'pending',dataVersion:1,presentation:null,semanticReview:null}));
+ const before=buildCommunityBeta({editorial});
  for(const [i,p] of order.positions.entries()){
   const m=materializeFlavorRevision(p,records[i]);
   assert.deepEqual(m.puzzle.presentation.objectNames,p.card.objectNames);
@@ -117,10 +120,12 @@ test('materialization restores all pinned names; beta draft preserves identities
  for(const p of order.positions){
   const original=JSON.parse(before.get(p.caseId+'.json')),now=JSON.parse(beta.get(p.caseId+'.json'));
   assert.deepEqual(now.identity,original.identity);assert.deepEqual(now.puzzle.logic,original.puzzle.logic);
-  assert.deepEqual(now.puzzle.presentation.assetPlacements,original.puzzle.presentation.assetPlacements);
+  assert.deepEqual(now.puzzle.presentation.assetPlacements,p.card.assetPlacements);
+  const assignments=a=>a.map(({assetId,anchor,objectId})=>JSON.stringify({assetId,anchor,objectId})).sort();
+  assert.deepEqual(assignments(now.puzzle.presentation.assetPlacements),assignments(original.puzzle.presentation.assetPlacements));
   const e=editorial.cases.find(c=>c.id===p.caseId);assert.equal(e.status,'draft');assert.equal(e.semanticReview,null);
  }
- assert.deepEqual(buildCommunityBeta(),before);assert.throws(()=>buildCommunityBeta({editorial,release:true}),/Flavor not approved/);
+ assert.deepEqual(buildCommunityBeta(),live);assert.throws(()=>buildCommunityBeta({editorial,release:true}),/Flavor not approved/);
  const changed=copy(records[0]);changed.draft.presentation.title+=' changed';
  assert.throws(()=>materializeFlavorRevision(order.positions[0],changed),/stale revision hash/);
  const response=technicalResponse(order);response.positions[0].title+=' changed';
