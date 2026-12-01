@@ -123,20 +123,27 @@ for(const width of [320,390,620,768,900,1440])test(`at ${width}px: top navigatio
   }
 });
 
-for(const width of [320,390,620,768,900,1440])test(`at ${width}px: same text starts at exactly the same height with and without a margin note`,async({page})=>{
- await page.setViewportSize({width,height:1000});
- await open(page,{places:true,paired:true});
- const offset=()=>page.locator('#clueTrack p').evaluate(el=>el.getBoundingClientRect().y-el.closest('.bordbook').getBoundingClientRect().y);
+// Keep independent completion and navigation checks within the normal test budget.
+for(const width of [320,390,620,768,900,1440]){
+ for(const margin of [true,false])test(`at ${width}px: checking preserves writing height ${margin?'with':'without'} a margin note`,async({page})=>{
+  await page.setViewportSize({width,height:1000});await open(page,{places:true,paired:true});
+  const offset=()=>page.locator('#clueTrack p').evaluate(el=>el.getBoundingClientRect().y-el.closest('.bordbook').getBoundingClientRect().y);
   await book(page).scrollIntoViewIfNeeded();
-  await expect(page.locator('#showCluePlace')).toBeVisible();
+  if(!margin)await page.locator('#nextClue').click();
+  if(margin)await expect(page.locator('#showCluePlace')).toBeVisible();else await expect(page.locator('#showCluePlace')).toBeHidden();
   const y=await offset();expect(y).toBe(width<=600?142:144);
   await clue(page).click();await expect(clue(page)).toHaveAttribute('aria-checked','true');expect(await offset()).toBe(y);
   await clue(page).focus();await page.keyboard.press('Space');expect(await offset()).toBe(y);
+ });
+ test(`at ${width}px: same text starts at exactly the same height with and without a margin note`,async({page})=>{
+  await page.setViewportSize({width,height:1000});await open(page,{places:true,paired:true});
+  const offset=()=>page.locator('#clueTrack p').evaluate(el=>el.getBoundingClientRect().y-el.closest('.bordbook').getBoundingClientRect().y);
+  await book(page).scrollIntoViewIfNeeded();await expect(page.locator('#showCluePlace')).toBeVisible();
+  const y=await offset();expect(y).toBe(width<=600?142:144);
   await page.locator('#nextClue').click();await expect(page.locator('#showCluePlace')).toBeHidden();expect(await offset()).toBe(y);
-  await clue(page).click();await expect(clue(page)).toHaveAttribute('aria-checked','true');expect(await offset()).toBe(y);
-  await clue(page).focus();await page.keyboard.press('Space');
   await page.locator('#prevClue').click();await expect(page.locator('#showCluePlace')).toBeVisible();expect(await offset()).toBe(y);
-});
+ });
+}
 
 test('keyboard navigation and place action remain separate from checking',async({page})=>{
  await open(page,{places:true});const initial=await saved(page);

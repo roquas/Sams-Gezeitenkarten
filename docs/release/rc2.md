@@ -55,6 +55,40 @@ ohne Retries und ohne Zeitbudgetänderung. Auch danach blieb der qualifizierte
 Laufzeitbaum und ZIP-Hash unverändert. Der neue Head benötigt erneut die gesamte
 reguläre CI; kein fehlgeschlagener Job wird als bestanden umgedeutet.
 
+### Testzuschnitt nach der Main-Nachprüfung
+
+PR #139 bestand auf `6500c80` die vollständige saubere CI
+([Lauf 46639656982](https://github.com/roquas/Sams-Gezeitenkarten/actions/runs/46639656982)):
+780/780 Node-Unit-, 21/21 Content-, 642 Chromium- und 642 WebKit-Tests
+sowie 344 Tests gegen das entpackte Deployment-ZIP. Die Browser-Skips
+waren 6 in Chromium und 7 in WebKit. Der anschließende Merge `d9e7f1f`
+hatte exakt denselben Dateibaum; auch sein CI-ZIP blieb bytegleich mit
+dem manuell freigegebenen ZIP.
+
+Die zusätzliche Main-CI
+([Lauf 46644564058](https://github.com/roquas/Sams-Gezeitenkarten/actions/runs/46644564058))
+bestand wiederum sämtliche 780 Node- und 21 Contenttests sowie das
+Deployment-Gate, meldete jedoch WebKit-Zeitüberschreitungen. Die Traces
+zeigten erfolgreiche Funktionsassertionen, aber kumulierte native Klick-
+und Screenshotlaufzeiten bis zum unveränderten Gesamttestlimit. Die drei
+betroffenen Kombinationstests lagen im grünen PR-Lauf bereits bei etwa
+25–26 Sekunden gegenüber einem 30-Sekunden-Budget. Eine ausdrücklich
+protokollierte einmalige Nachprüfung der beiden roten WebKit-Jobs wurde
+mit unveränderten Tests und Limits ausgeführt. Die beiden RC2-Abläufe
+bestanden darin; der zusammengesetzte 620-px-Logbuchtest blieb flaky.
+Es wird keine Serie weiterer Wiederholungen gestartet.
+
+Ausschließlich testseitig werden deshalb die bisherigen Erwartungen in
+kleinere unabhängige Fälle aufgeteilt: Fertigmarkierung mit/ohne Randnotiz
+und Navigation zwischen beiden, Routenrücknahme/Undo/Radarpriorität sowie
+je ein vollständiger Wellentest pro Rahmenvariante. Echte Pointer- und
+Tastatureingaben, geprüfte Werte, Screenshotbelege, bisherige Zeitgrenzen,
+Retries und die strenge Flaky-Erkennung bleiben erhalten. Die vollständige
+reguläre CI muss auch diese Testnachführung vor dem Merge bestehen.
+Keine Laufzeit-, Asset-, Episoden-, Versions- oder Paketänderung.
+Die drei nachgeführten Suites bestanden lokal in Desktop- und mobilem
+WebKit: 82 bestanden, 2 projektbedingte Skips, keine Retries (2,2 Minuten).
+
 ### Kennzeichnung und dauerhafte Ablage
 
 Beim Abgleich existierten weder Git-Tags noch GitHub-Releases und keine
