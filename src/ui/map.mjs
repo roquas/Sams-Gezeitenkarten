@@ -1,3 +1,4 @@
+import {chartAction} from '../state/chart-action.mjs';
 import {columnHighlightsFor} from './column-highlight.mjs';
 import {placeReferencesFor} from './place-references.mjs';
 import {CHART_BOUNDS} from './chart-geometry.mjs';
@@ -141,7 +142,7 @@ export function drawMap({state,puzzle,rules,cells,byId,blocked,pretty,key,onActi
  for(const c of cells){
   const [x,y]=coords(c),land=blocked.has(c.id),m=land?undefined:state.marks[key(state.layer,c.id)];
   const colors={no:"#c9a6a02c",maybe:"#efd38b29",yes:"#90c4a229"};
-  const g=el("g",{class:land?"cell blocked-cell":"cell",tabindex:"0",role:"button","aria-label":pretty(c.id)+(land?" Land":""),"data-id":c.id,"data-object-id":puzzle.map.objects.find(o=>o.cells.includes(c.id))?.id??''});
+  const g=el("g",{class:land?"cell blocked-cell":"cell",tabindex:"0",role:"button","aria-label":pretty(c.id)+(land?" Land":""),"data-action":chartAction(state,puzzle,blocked,c.id),"data-id":c.id,"data-object-id":puzzle.map.objects.find(o=>o.cells.includes(c.id))?.id??''});
   surfaces.append(el("polygon",{points:poly(x,y),fill:land?"transparent":colors[m]||"transparent",stroke:land?"#d6c59a":"#ece3c1","stroke-width":"1.05","stroke-opacity":land?".62":".56",...(land?{"stroke-dasharray":"4 3"}:{}),"stroke-linejoin":"round"}));
   // Keep the existing cell DOM, keyboard handler and hover outline. Its
   // transparent hit area is above decorative numbers; the visible fill/grid
@@ -176,7 +177,7 @@ export function drawMap({state,puzzle,rules,cells,byId,blocked,pretty,key,onActi
   }
   // Blocked hexes are hit targets only for distance selection, never for notes
   // or route editing. Do not initiate a drag from a blocked hex in normal mode.
-  const mayActivate=()=>!land||distancePhase(state)==='waiting';
+  const mayActivate=()=>chartAction(state,puzzle,blocked,c.id)!=='none';
   g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();if(mayActivate())onActivate(c.id,true)}});
   information.append(g);
  }

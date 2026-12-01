@@ -1,3 +1,4 @@
+import {chartAction} from '../state/chart-action.mjs';
 import {columnHighlightsFor} from './column-highlight.mjs';
 import {clueCoordinateMarkup,loadClueCoordinateSetting,saveClueCoordinateSetting} from './clue-coordinates.mjs';
 import {prepareRules} from './rules.mjs';
@@ -22,7 +23,7 @@ import {distancePhase,toggleDistance,chooseDistanceOrigin,selectChartTool} from 
 import {loadState,saveState} from '../persistence/storage.mjs';
 
 import {createRules} from '../engine/puzzle.mjs';
-import {adjacent as neighbor} from '../engine/hex.mjs';
+
 
 
 export async function mountGame(){
@@ -113,12 +114,12 @@ function render(){if(state.layer==="all")state.layer=1;
  renderMap();bordbook.render();save();
 }
 function apply(id,first){
- // Land accepts distance origins, but never notes or route edits.
- if(blocked.has(id)&&distancePhase(state)!=='waiting')return;
- if(distancePhase(state)==='waiting'){state=chooseDistanceOrigin(state,id);dragging=false;render();return}
- if(state.tool==="clearAll"){const targets=Object.keys(state.marks).filter(k=>k.endsWith(":"+id));if(targets.length){snapshot();targets.forEach(k=>delete state.marks[k]);}state.help=`<div class="notice">Markierungen auf ${pretty(id)} in allen Stunden gelöscht (${targets.length}).</div>`;render();return}
- if(state.tool==="route"){
-  if(state.route.length>=puzzle.steps+1||state.route.includes(id)||!neighbor(state.route.at(-1),id))return;
+ const action=chartAction(state,puzzle,blocked,id);
+ if(action==='none')return;
+ if(action==='route-back'){removeLastRouteSegment();return;}
+ if(action==='origin'){state=chooseDistanceOrigin(state,id);dragging=false;render();return}
+ if(action==="clear-all"){const targets=Object.keys(state.marks).filter(k=>k.endsWith(":"+id));if(targets.length){snapshot();targets.forEach(k=>delete state.marks[k]);}state.help=`<div class="notice">Markierungen auf ${pretty(id)} in allen Stunden gelöscht (${targets.length}).</div>`;render();return}
+ if(action==="route-extend"){
   snapshot();state.route.push(id);state.result="";render();return;
  }
  const k=key(state.layer,id),val=state.tool==="erase"?undefined:state.tool;
@@ -128,7 +129,8 @@ function apply(id,first){
  render();
 }
 const cancelGesture=createChartGestures($("map"),{
- mayStart:id=>!!byId[id]&&(!blocked.has(id)||distancePhase(state)==='waiting'),
+ mayStart:id=>!!byId[id]&&chartAction(state,puzzle,blocked,id)!=='none',
+ tapOnly:id=>chartAction(state,puzzle,blocked,id)==='route-back',
  start:id=>{dragging=true;dragValue=null;apply(id,true);},
  move:id=>{if(dragging&&["no","maybe","yes","erase"].includes(state.tool)&&byId[id])apply(id,false);},
  end:()=>{dragging=false;}
@@ -146,7 +148,8 @@ $("toggleRouteNumbers").onclick=()=>{state.showRouteNumbers=!state.showRouteNumb
 $("toggleDistances").onclick=()=>{cancelGesture();state=toggleDistance(state);render()};
 $("hideRouteMarks").addEventListener("change",e=>{state.hideRouteMarks=e.target.checked;render()});
 $("clearLayer").onclick=()=>{snapshot();for(const k of Object.keys(state.marks))if(k.startsWith(state.layer+":"))delete state.marks[k];render()};
-$("routeBack").onclick=()=>{if(state.route.length>1){snapshot();state.route.pop();state.result="";render()}};
+function removeLastRouteSegment(){if(state.route.length>1){cancelGesture();snapshot();state.route.pop();state.result="";render();}}
+$("routeBack").onclick=removeLastRouteSegment;
 $("verify").onclick=()=>{
  if(state.route.length!==puzzle.steps+1){state.result='<div class="notice error">Die Route braucht genau '+puzzle.steps+' Etappen. Aktuell sind es '+(state.route.length-1)+'.</div>';render();return;}
  // This remains the single existing route decision. The modal only consumes its result.
