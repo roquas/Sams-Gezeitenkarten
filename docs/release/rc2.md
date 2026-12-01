@@ -46,6 +46,15 @@ Nach dem Push der Testnachführung wird die vollständige PR-CI neu ausgeführt;
 der überholte Lauf des vorherigen Heads wird beendet. Dies ersetzt keinen
 fehlgeschlagenen Lauf durch einen bloßen Retry desselben Codes.
 
+Der anschließende vollständige Chromium-Lauf meldete noch genau eine weitere
+überholte Erwartung in `beta-a2b.spec.mjs`: Für das Landfeld B2 verlangte der
+ältere Kombinationstest weiterhin die weiße 3-px-Kontur. Er prüft nun ausdrücklich
+die freigegebene Aktionsklassifikation `none` sowie die graue 2-px-Kontur.
+Diese zusätzliche Testnachführung bestand lokal 4/4 in Chromium und Desktop-WebKit,
+ohne Retries und ohne Zeitbudgetänderung. Auch danach blieb der qualifizierte
+Laufzeitbaum und ZIP-Hash unverändert. Der neue Head benötigt erneut die gesamte
+reguläre CI; kein fehlgeschlagener Job wird als bestanden umgedeutet.
+
 ### Kennzeichnung und dauerhafte Ablage
 
 Beim Abgleich existierten weder Git-Tags noch GitHub-Releases und keine
