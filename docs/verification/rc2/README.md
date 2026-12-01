@@ -2,8 +2,9 @@
 
 Stand: 01.12.2026. Grundlage und Implementierungsumfang: [Releasebeschreibung](../../release/rc2.md).
 
-Die abschließenden Resultate werden nach Beendigung der laufenden Prüfungen ergänzt.
-Dieser Zwischenstand ist keine Freigabe.
+Alle nachfolgend genannten Prüfungen sind abgeschlossen. Empfehlung: RC2 kann
+für die Beta freigegeben werden. Es besteht kein offener Produkt-Freigabeblocker;
+Deployment, Merge und Veröffentlichung bleiben gesondert freizugeben.
 
 ## Prüfgrenzen
 
@@ -141,3 +142,67 @@ langen Laufs geänderter Testkonfigurationsstand als „runtime has tracked chan
 abgewiesen; die andere benötigte NumPy zum vorhandenen PNG-Renderer. Der Arbeitsstand
 wird vor diesen beiden gezielten Nachprüfungen vollständig committed und danach
 während des Laufs nicht verändert. Dies sind keine gelockerten Produktprüfungen.
+
+## Abschließende Node-Qualifikation
+
+Alle ursprünglich gemeldeten 87 Fehler sind durch erfolgreich nachgeprüfte Fälle
+abgedeckt. Kein Produktfehler blieb offen. Der Bericht behauptet ausdrücklich
+keinen einzigen durchgehend grünen `npm run test:unit`-Erstlauf:
+
+| Lauf | Ergebnis |
+|---|---|
+| Breiter Node-Lauf | 780 Fälle: 693 sofort bestanden, 87 Umgebungs-/Arbeitsstandsbefunde |
+| Map-Batch mit realem Temppfad und vollständiger Python-Umgebung | 12/12 bestanden |
+| Zehn weitere betroffene Vertragsdateien mit derselben Umgebung | 91/91 bestanden |
+| Zwei betroffene Integrationsdateien am sauberen Commit | 8/8 bestanden |
+
+Die 111 erfolgreichen Nachprüfungen umfassen alle 87 zuvor fehlgeschlagenen Fälle
+und 24 weitere Fälle aus denselben Dateien. Der Titelabgleich ist maschinenlesbar
+in [node-summary.json](node-summary.json) festgehalten. Für eine vollständige
+Wiederholung auf diesem Mac sind die bestehenden CI-Python-Abhängigkeiten
+Pillow/NumPy, ein sauberer Commit und ein realer temporärer Pfad zu verwenden.
+Diese Voraussetzungen wurden nicht durch Produktänderungen oder Testausnahmen
+ersetzt. `npm run test:content` bestand zusätzlich 21/21; `npm run test:puzzles`
+und die abschließende `check:community:release`-Prüfung waren erfolgreich.
+
+## Freigabeentscheidung und verbleibende Grenzen
+
+Alle sechs beauftragten Änderungen sind umgesetzt. GUI-03 musste nicht
+zurückgestellt werden. Kein Eingriff in Episoden, Inhaltsbindungen, Datenformat,
+Generierung, Solver oder Reviewverfahren; keine neuen Projektabhängigkeiten.
+Der Laufzeitdiff gegenüber RC1 umfasst zwölf Dateien mit 146 Ergänzungen und
+27 Entfernungen. Zusätzlich zur Analyse waren nur die dokumentierte
+Rahmen-Cacheanbindung und die begrenzte Tap-Erkennung für Rücknahme nötig.
+
+Die Browserqualifikation ist final grün (374 bestanden, zehn gerätebedingte
+Skips); das frisch entpackte ZIP bestand sämtliche 344 Deploymenttests.
+Asset-/Paketgates und die vollständige Abdeckung der Node-Fälle sind abgeschlossen.
+Die zwei während der Entwicklung entstandenen Testausführungsfehler und die
+Umgebungsvoraussetzungen sind oben ausdrücklich erhalten. Es gibt keinen
+verbleibenden Nachprüfungsauftrag an den Nutzer, der diese technischen Gates ersetzt.
+
+Nicht durchgeführt: physischer iPhone-/iPad-/Safari-Hardwaretest, persönlicher
+Live-Spieltest aller Geschichten, produktives Deployment oder commitgenaue
+GitHub-CI des lokalen Branches. Der persönliche Spieltest bleibt wie bei RC1
+beim Auftraggeber nach eigenem Deployment; eine erneute fachliche Qualifikation
+der 15 Geschichten wurde nicht vorgenommen. Ein natürlicher Timing-Timeout aus
+dem ersten belasteten Browserlauf bleibt als dokumentierte Beobachtung erhalten;
+der finale vollständige Lauf bestand ohne Retries. Keine unbekannte Ursache
+wird als bewiesen erklärt und kein anderer bekannter Bug wurde bearbeitet.
+
+**Empfehlung:** RC2 für die Beta freigeben. RC1 bleibt unter seinem unveränderten
+Commit als Rückfalloption erhalten. Noch kein Merge, Push, Deployment oder
+Veröffentlichen.
+
+## Logisch getrennte Änderungen
+
+| Änderung | Commit(s) |
+|---|---|
+| GUI-02 | `aeeaa6d` |
+| #59 und notwendige Cachekorrektur | `a54d0d8`, `37b39e1` |
+| GUI-01a/b | `5c6749a` |
+| GUI-03 | `f51a1c9` |
+| Feedback-Akkordeon | `5822d4d` |
+
+Weitere Commits enthalten gezielte Regressionstests und die vorliegenden
+Prüfbelege. Der komplette Verlauf liegt auf `codex/rc2-gui-polish`.
