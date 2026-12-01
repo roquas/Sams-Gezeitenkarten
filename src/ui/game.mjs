@@ -1,3 +1,4 @@
+import {clueCoordinateMarkup,loadClueCoordinateSetting,saveClueCoordinateSetting} from './clue-coordinates.mjs';
 import {prepareRules} from './rules.mjs';
 import {downloadFeedback} from '../beta/export.mjs';
 import {createCellRegistry} from './cell-registry.mjs';
@@ -77,6 +78,7 @@ if(!frameParam){
  let storedFrame;try{storedFrame=storage?.getItem(frameSettingKey)}catch{}
  if(storedFrame==='final'||storedFrame==='quiet')frameStyle=storedFrame;
 }
+let showClueCoordinates=loadClueCoordinateSetting(storage);
 let state=loadState(puzzle,storage);
 const replay=params.get('phase')==='new',resume=params.get('phase')==='resume',newPhase=replay||resume;
 if(replay)state=initial();
@@ -185,9 +187,15 @@ const bordbook=createBordbook({clues,onSelect:id=>{placeReferencesFor($("map")).
   cancelGesture();
   document.querySelector('.mapbox').scrollIntoView({block:'center',behavior:'instant'});
   placeReferencesFor($("map")).show(cluePlaceIds(puzzle,id));
- },getState:()=>state,markup:safeMarkup,toggleClue:id=>{
+ },getState:()=>state,markup:(text,id)=>clueCoordinateMarkup(puzzle,id,text,showClueCoordinates),toggleClue:id=>{
  snapshot();state.doneClues=state.doneClues.includes(id)?state.doneClues.filter(v=>v!==id):[...state.doneClues,id];save();
 }});
+const clueCoordinateSetting=$('showClueCoordinates');
+clueCoordinateSetting.checked=showClueCoordinates;
+clueCoordinateSetting.addEventListener('change',()=>{
+ showClueCoordinates=clueCoordinateSetting.checked;
+ saveClueCoordinateSetting(storage,showClueCoordinates);bordbook.render();
+});
 $("showChart").addEventListener("change",()=>renderMap());
 const frameSelect=$("frameStyle");
 frameSelect.value=frameStyle==='quiet'?'quiet':'final';
