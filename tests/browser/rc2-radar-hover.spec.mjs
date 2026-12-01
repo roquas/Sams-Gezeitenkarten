@@ -6,6 +6,7 @@ test('radar selection alone groups passable and blocked footprints, surviving re
  await cell(page,'B2').hover();expect(await highlighted(page)).toEqual([]);
  await page.locator('#toggleDistances').evaluate(n=>n.click());expect(await highlighted(page)).toEqual(['B2','C2']);
  await cell(page,'C2').hover();expect(await highlighted(page)).toEqual(['B2','C2']);
+ await cell(page,'D1').hover();expect(await highlighted(page)).toEqual([]);await cell(page,'C2').hover();expect(await highlighted(page)).toEqual(['B2','C2']);
  await page.locator('#toggleRouteNumbers').evaluate(n=>n.click());expect(await highlighted(page)).toEqual(['B2','C2']);
  await cell(page,'A5').hover();expect(await highlighted(page)).toEqual(['A5','B5']);
  await cell(page,'A1').hover();expect(await highlighted(page)).toEqual([]);

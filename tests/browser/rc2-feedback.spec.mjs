@@ -9,13 +9,14 @@ test('delayed catalog preserves the exact open feedback version and saved values
  let release;const gate=new Promise(resolve=>release=resolve);
  await page.route('**/puzzles/model-demo.json',async route=>{await gate;await route.fallback();});
  await page.goto('/?catalog=regular');const rows=page.locator('#feedbackRecords details');await expect(rows).toHaveCount(2);
- const first=rows.filter({has:page.locator('p.muted').filter({hasText:'Datenversion 1'})}),second=rows.filter({has:page.locator('p.muted').filter({hasText:'Datenversion 2'})});
+ const versions=rows.filter({has:page.getByText('Die Probefahrt',{exact:true})});
+ const first=versions.filter({has:page.locator('p.muted').filter({hasText:'Datenversion 1'})}),second=versions.filter({has:page.locator('p.muted').filter({hasText:'Datenversion 2'})});
  try{
   await first.locator('summary').click();await expect(first).toHaveAttribute('open','');await expect(second).not.toHaveAttribute('open','');
-  const identity=await first.getAttribute('data-record-id');release();
+  const identity=await first.getAttribute('data-record-id');await first.evaluate(n=>window.beforeCatalogFeedback=n);release();
   await expect(page.locator('#puzzleCards .beta-card a.btn').first()).toBeVisible();
   // Wait for the final replacement, rather than a pre-completion assertion.
-  await expect.poll(()=>rows.first().evaluate(n=>n.dataset.recordId)).not.toBeNull();
+  await expect.poll(()=>page.evaluate(()=>window.beforeCatalogFeedback.isConnected)).toBe(false);
   await expect(first).toHaveAttribute('data-record-id',identity);await expect(first).toHaveAttribute('open','');
   await expect(first.locator('[name=comment]')).toHaveValue('Version eins');await expect(second).not.toHaveAttribute('open','');
   await second.locator('summary').click();await expect(second.locator('[name=comment]')).toHaveValue('Version zwei');

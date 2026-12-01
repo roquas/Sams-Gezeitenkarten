@@ -23,10 +23,11 @@ test('long multihex coordinate lists fit narrow and desktop book pages',async({p
  });
  await open(page);
  for(const width of [320,390,1280]){
-  await page.setViewportSize({width,height:1000});await expect(page.locator('#clueTrack [data-coordinate]')).toHaveCount(10);
+  await page.setViewportSize({width,height:1000});if(width<=880)await page.locator('#chartTab').click();await expect(page.locator('#clueTrack p')).toBeVisible();await expect(page.locator('#clueTrack [data-coordinate]')).toHaveCount(10);
   expect(await page.locator('#clueTrack p').evaluate(n=>n.scrollWidth<=n.clientWidth+1)).toBe(true);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
-  await page.screenshot({path:info.outputPath(`coordinates-${width}.png`),fullPage:true});
+  await page.locator('.bordbook').screenshot({path:info.outputPath(`coordinates-${width}.png`)});
+  if(width<=880){await page.locator('#logbookTab').click();await expect(page.locator('#allClues')).toBeVisible();expect(await page.locator('#allClues [data-clue=H1] p').evaluate(n=>n.scrollWidth<=n.clientWidth+1)).toBe(true);}
  }
 });
 test('disabled local storage still renders default coordinates',async({page})=>{
