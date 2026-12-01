@@ -1,4 +1,4 @@
-import {test,expect} from '@playwright/test';
+import {test,expect} from '../integration/webkit-startup.mjs';
 import {readFileSync,mkdirSync,writeFileSync} from 'node:fs';
 import {dragTouch} from '../integration/touch-gesture.mjs';
 

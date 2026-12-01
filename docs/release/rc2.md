@@ -134,6 +134,24 @@ Die 26 betroffenen Desktop-/Mobil-WebKit-Fälle bestanden lokal ohne Retries
 (31,3 Sekunden). Die vollständige CI wird auf dem geänderten Head neu ausgeführt;
 kein alter roter Lauf wird als grüne Releasefreigabe gewertet.
 
+Im Lauf auf `a2205ea`
+([46668529783](https://github.com/roquas/Sams-Gezeitenkarten/actions/runs/46668529783))
+blieb ein einzelner Logbuch-Timeout beim ersten ausgewählten 768-px-Fall
+übrig; der Retry bestand. Der Trace zeigte im ersten Versuch 9,6 Sekunden
+bis zur Kartenbereitschaft und weitere 5,3 Sekunden für die erste
+Layoutmessung; im Retry war die Karte nach 0,3 Sekunden bereit.
+
+Die Logbuch-Suite verwendet deshalb nun denselben bereits bestehenden
+Testimport `../integration/webkit-startup.mjs` wie unter anderem die
+Regel- und Ortsreferenz-Suites. Diese projektübliche Workerfixture wärmt
+nur einen leeren WebKit-Renderer unter dem bestehenden Workerstartbudget
+vor, schließt dessen Kontext und übernimmt weder Spiel noch Zustand.
+Spielstart, echte Interaktionen, Assertions und die unveränderten
+30-Sekunden-Tests bleiben vollständig im jeweiligen Test. Es wird keine
+neue Fixture, Ausnahme oder höhere Zeitgrenze eingeführt. Die vollständige
+Logbuch-Suite bestand damit lokal in Desktop- und mobilem WebKit:
+64/64 ohne Retries (1,4 Minuten). Der neue Head benötigt erneut die reguläre CI.
+
 ### Kennzeichnung und dauerhafte Ablage
 
 Beim Abgleich existierten weder Git-Tags noch GitHub-Releases und keine
