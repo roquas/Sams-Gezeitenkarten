@@ -112,6 +112,28 @@ Entfernungswerte, gespeicherten Markierungen und die drei Overlayassertionen
 werden weiterhin mit echten Klicks und dem bisherigen Zeitlimit geprüft.
 Die zehn Desktop-/Mobil-WebKit-Fälle bestanden lokal ohne Retries (16,6 Sekunden).
 
+Der vollständige Lauf auf `1bb1f4e`
+([46662219053](https://github.com/roquas/Sams-Gezeitenkarten/actions/runs/46662219053))
+bestand 13/14 Gates einschließlich sämtlicher nachgeführter RC2-Abläufe,
+780/780 Node-, 21/21 Content- und 682 Chromiumtests (8 bisherige,
+durch Fallaufteilung mehrfach gezählte Geräte-Skips). Ausschließlich
+WebKit-Teil 3 blieb wegen zweier alter 30-Sekunden-Timeouts flaky:
+`illustrated-rules.spec.mjs` kombinierte Regeltext, vier Bilder, Ankerlinks,
+Spielstart/Fortsetzen und Rätselwechsel; `place-references.spec.mjs`
+kombinierte Animationsidentität, Langnamengeometrie, Reload und vier Bilder.
+Beide bestanden im eingebauten Retry. Kein Funktionsassertion-Befund.
+
+Diese bestehenden Prüfungen werden ebenfalls nach ihren bisherigen Aufgaben
+getrennt: Regeltext, je ein reales decodiertes Bild samt Alternativtext,
+Ankerlinks, Beginn/Fortsetzen und Stunden-/Markupwechsel; getrennt davon
+Ortsreferenzidentität/Langnamen und je eine der drei visuellen Phasen plus
+Aktionsleistenbild. Der Notizzustand vor den Bildern wird weiterhin mit
+echter Tastatureingabe hergestellt. Alle bisherigen Assertions und
+Screenshotbelege bleiben erhalten, Zeitlimits und Flaky-Gate unverändert.
+Die 26 betroffenen Desktop-/Mobil-WebKit-Fälle bestanden lokal ohne Retries
+(31,3 Sekunden). Die vollständige CI wird auf dem geänderten Head neu ausgeführt;
+kein alter roter Lauf wird als grüne Releasefreigabe gewertet.
+
 ### Kennzeichnung und dauerhafte Ablage
 
 Beim Abgleich existierten weder Git-Tags noch GitHub-Releases und keine

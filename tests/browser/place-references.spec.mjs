@@ -312,7 +312,7 @@ test('square accessible X action fits all existing responsive action rows',async
   expect(count).toBe((await page.locator('.map-panel').boundingBox()).width<=560?2:1);
  }
 });
-test('redraws preserve animation identity and long names fit organic paper in all three visual phases',async({page,isMobile},info)=>{
+test('redraws preserve animation identity and long names fit organic paper',async({page,isMobile},info)=>{
  const dto=fixture();dto.puzzle.presentation.objectNames.o1='Roberts verborgene Zuflucht hinter den flüsternden Klippen der vergessenen Gezeiten';
  await open(page,dto);await page.locator('#showPlaces').click();
  const before=await page.locator('.place-references').evaluate(n=>{window.activePlaces=n;window.activeTracks=n.getAnimations({subtree:true});return window.activeTracks.map(a=>a.startTime);});
@@ -336,18 +336,23 @@ test('redraws preserve animation identity and long names fit organic paper in al
  expect(fitting.measured,JSON.stringify(fitting)).toBeLessThanOrEqual(fitting.available+.5);
  expect(await long.locator('text').evaluate(n=>+n.getAttribute('font-size'))).toBeLessThan(18);
  expect(await long.locator('.label-paper>path').first().getAttribute('d')).toContain(' Q ');
- // Use a representative atmospheric name for the phase comparison images.
- dto.puzzle.presentation.objectNames={o2:'Die Bucht der flüsternden Gezeiten',o4:'Kiste'};
- await page.reload();await expect(page.locator('#map .cell')).toHaveCount(25);
- await page.locator('#showPlaces').click();await page.evaluate(()=>document.activeElement?.blur());
- await page.mouse.move(0,0);
- for(const [phase,time] of [['paper',650],['ink',3000],['normal',4900]]){
-  await page.locator('.place-references').evaluate((n,time)=>n.getAnimations({subtree:true}).forEach(a=>{a.pause();a.currentTime=time;if(time===4900)a.finish();}),time);
-  if(time===4900)await expect(labels(page)).toHaveCount(0);
-  const path=info.outputPath(`polish-${isMobile?'mobile':'desktop'}-${phase}.png`);
-  await page.locator('.mapbox').screenshot({path,scale:'css',animations:'allow'});
-  await info.attach(phase,{path,contentType:'image/png'});
- }
+});
+async function visualPlaces(page){
+ const dto=fixture();dto.puzzle.presentation.objectNames={o2:'Die Bucht der flüsternden Gezeiten',o4:'Kiste'};
+ await open(page,dto);await cell(page,'A1').focus();await page.keyboard.press('Enter');
+ await page.locator('#showPlaces').click();await page.evaluate(()=>document.activeElement?.blur());await page.mouse.move(0,0);
+}
+for(const [phase,time] of [['paper',650],['ink',3000],['normal',4900]])test(`organic place labels retain the ${phase} visual phase`,async({page,isMobile},info)=>{
+ await visualPlaces(page);
+ await page.locator('.place-references').evaluate((n,time)=>n.getAnimations({subtree:true}).forEach(a=>{a.pause();a.currentTime=time;if(time===4900)a.finish();}),time);
+ if(time===4900)await expect(labels(page)).toHaveCount(0);
+ const path=info.outputPath(`polish-${isMobile?'mobile':'desktop'}-${phase}.png`);
+ await page.locator('.mapbox').screenshot({path,scale:'css',animations:'allow'});await info.attach(phase,{path,contentType:'image/png'});
+});
+test('map actions retain their visual proof after place labels finish',async({page,isMobile},info)=>{
+ await visualPlaces(page);
+ await page.locator('.place-references').evaluate(n=>n.getAnimations({subtree:true}).forEach(a=>{a.pause();a.currentTime=4900;a.finish();}));
+ await expect(labels(page)).toHaveCount(0);
  const path=info.outputPath(`polish-${isMobile?'mobile':'desktop'}-actions.png`);
  await page.locator('#mapActions').screenshot({path,scale:'css'});await info.attach('actions',{path,contentType:'image/png'});
 });
