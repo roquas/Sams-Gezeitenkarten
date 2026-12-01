@@ -39,7 +39,11 @@ export function drawMap({state,puzzle,rules,cells,byId,blocked,pretty,key,onActi
  if(svg.dataset.frameMode!==mode)svg.dataset.frameMode=mode;
  const showArt=document.getElementById("showChart").checked;
  const cached=staticCharts.get(svg);
- if(cached?.puzzle===puzzle&&cached.mode===mode){
+ if(cached?.puzzle===puzzle){
+  // Both frame variants already exist; keep static wave nodes and animations.
+  cached.art.querySelectorAll('[data-frame-variant]').forEach(image=>image.setAttribute('visibility',image.dataset.frameVariant===mode?'visible':'hidden'));
+  cached.art.querySelector('[data-chart-layer="frame"]').dataset.frameMode=mode;
+  cached.mode=mode;
   for(const node of [...svg.children])if(!node.hasAttribute('data-static-chart')&&!node.classList.contains('place-references'))node.remove();
   const visibility=showArt?'visible':'hidden';
   if(cached.art.getAttribute('visibility')!==visibility)cached.art.setAttribute('visibility',visibility);
