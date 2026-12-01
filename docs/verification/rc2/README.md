@@ -2,9 +2,15 @@
 
 Stand: 01.12.2026. Grundlage und Implementierungsumfang: [Releasebeschreibung](../../release/rc2.md).
 
-Alle nachfolgend genannten Prüfungen sind abgeschlossen. Empfehlung: RC2 kann
-für die Beta freigegeben werden. Es besteht kein offener Produkt-Freigabeblocker;
-Deployment, Merge und Veröffentlichung bleiben gesondert freizugeben.
+Die lokale Qualifikation ist abgeschlossen. Der Auftraggeber hat anschließend
+den persönlichen manuellen GUI-Smoke-Test als vollständig und ohne Befund
+abgeschlossen gemeldet und RC2 ausdrücklich für die Beta freigegeben.
+Push, Merge nach erfolgreicher CI und dauerhafte Releaseablage sind autorisiert;
+das produktive Deployment bleibt beim Auftraggeber. Die reguläre Releasefreigabe
+verlangt zusätzlich den vollständigen sauberen CI-Node-Lauf; die gezielten lokalen
+Nachprüfungen ersetzen dieses bestehende Gate nicht. Siehe die aktualisierte
+[Releasebeschreibung](../../release/rc2.md). Die folgenden Befunde bleiben als
+historische lokale Prüfbelege erhalten.
 
 ## Prüfgrenzen
 
@@ -128,10 +134,9 @@ Symlinkpfad enthält. Die bestehende CLI-Main-Erkennung vergleicht beide URLs. E
 minimales unabhängiges Node-Beispiel zeigte `matches:false` über den Symlink und
 `matches:true` über den realen Pfad. Keine CLI wurde in diesem Auftrag geändert.
 
-Die betroffenen Vertragsdateien werden mit `TMPDIR=/private/tmp/sams-rc2-tests`
+Die betroffenen Vertragsdateien wurden mit `TMPDIR=/private/tmp/sams-rc2-tests`
 und der vollständigen temporären Python-Umgebung nachgeprüft. Der einzelne
-Map-Batch-Vertrag bestand dabei 12/12. Ergebnisse des restlichen Nachlaufs folgen
-nach dessen Abschluss. Die bereits qualifizierten Browser-/ZIP-Prüfungen sind
+Map-Batch-Vertrag bestand dabei 12/12; die weiteren Ergebnisse stehen unten. Die bereits qualifizierten Browser-/ZIP-Prüfungen sind
 von diesen ausschließlich lokalen Vertrags-Testvoraussetzungen unabhängig.
 
 Der breite Node-Lauf ist abgeschlossen: 780 Fälle, 693 bestanden, 87 zunächst
@@ -190,9 +195,11 @@ dem ersten belasteten Browserlauf bleibt als dokumentierte Beobachtung erhalten;
 der finale vollständige Lauf bestand ohne Retries. Keine unbekannte Ursache
 wird als bewiesen erklärt und kein anderer bekannter Bug wurde bearbeitet.
 
-**Empfehlung:** RC2 für die Beta freigeben. RC1 bleibt unter seinem unveränderten
-Commit als Rückfalloption erhalten. Noch kein Merge, Push, Deployment oder
-Veröffentlichen.
+**Historische Empfehlung der lokalen Qualifikation:** RC2 für die Beta freigeben.
+Diese Freigabe wurde anschließend ausdrücklich erteilt, einschließlich des
+bestandenen persönlichen GUI-Smoke-Tests. RC1 bleibt unverändert erhalten.
+Die abschließenden CI-, Main- und Releasebindungen werden bei der dauerhaften
+GitHub-Releaseablage dokumentiert.
 
 ## Logisch getrennte Änderungen
 

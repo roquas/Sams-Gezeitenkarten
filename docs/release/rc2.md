@@ -1,5 +1,48 @@
 # RC2 – GUI-Polishing vor der Beta
 
+## Ausdrückliche Beta-Freigabe vom 01.12.2026
+
+Der Auftraggeber meldete den persönlichen manuellen GUI-Smoke-Test von RC2
+als vollständig und ohne Befund abgeschlossen und gab RC2 ausdrücklich für
+die Beta frei. Er autorisierte Branch-Push, Merge nach erfolgreicher CI,
+Releasekennzeichnung und dauerhafte Paketablage. Das produktive Deployment
+führt der Auftraggeber selbst durch. Es wurden keine zusätzlichen Geräte-,
+Browser- oder Prüfumfangsdetails behauptet.
+
+Die Freigabe bezieht sich auf den qualifizierten Laufzeitstand aus
+`0bc6be54dd2cc01a3d23982f77d00db94f955a86` und dessen ZIP mit SHA-256
+`2183992dd9fcd1edd09b3c29d48f3445159afa034eb2ac6408357e472af8333d`.
+Nachfolgende Finalisierungsänderungen sind ausschließlich Dokumentation.
+
+### Reguläres Testgate
+
+Die lokalen gezielten Node-Nachprüfungen belegen die vollständige Abdeckung
+der damaligen Umgebungsbefunde, sind jedoch kein Ersatz für das reguläre
+CI-Gate. `.github/workflows/tests.yml` verlangt auf einem sauberen Checkout
+mit Pillow und NumPy den vollständigen Lauf `npm run test:unit`, zusätzlich
+Content-/Rätselprüfungen und die übrigen ausgewählten Jobs. Der Merge erfolgt
+erst nach erfolgreicher vollständiger PR-CI. Auch die Main-CI wird nach dem
+Merge geprüft. Ein weiterer identischer lokaler macOS-Gesamtlauf ist neben
+diesem vollständigen sauberen CI-Lauf nicht erforderlich.
+
+### Kennzeichnung und dauerhafte Ablage
+
+Beim Abgleich existierten weder Git-Tags noch GitHub-Releases und keine
+weitergehende dokumentierte Taggingregel. Unter Beibehaltung von Appversion
+`0.1.0` werden daher annotierte Tags `v0.1.0-rc.1` (unveränderte RC1-Basis)
+und `v0.1.0-rc.2` (verifizierter Main-Merge) verwendet. Beide werden als
+GitHub-Prerelease mit Deployment-ZIP und SHA-256-Datei dauerhaft abgelegt;
+ein kurzlebiges Actions-Artefakt allein reicht nicht aus. Das RC1-Paket
+wird aus dem unveränderten RC1-Commit mit dem bestehenden Packager neu
+erzeugt und ausdrücklich als reproduzierbarer Rückfallbuild bezeichnet.
+
+Das finale RC2-Paket muss bytegleich mit dem oben qualifizierten und manuell
+freigegebenen ZIP sein. Die Bindung wird anhand des SHA-256, des Laufzeitbaums
+und des aus dem verifizierten Main-Stand erzeugten CI-Pakets geprüft. Kein
+produktives Deployment und keine erneute inhaltliche Rätselqualifikation.
+
+## Historischer Umsetzungs- und Qualifikationsstand
+
 RC1 bleibt unverändert: `6a4b99342a377c7b79885109aeb26a6fe750a05e`
 (Merge von PR #138 am 29.11.2026). GitHub `main` und die Releaseanleitung
 `docs/release/beta15.md` wurden am 01.12.2026 gegen diesen Stand geprüft.
