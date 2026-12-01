@@ -9,12 +9,10 @@ const rows=async locator=>locator.evaluateAll(ns=>{const ys=ns.map(n=>{const b=n
 test.beforeEach(async({page})=>{await page.goto('/?catalog=regular&puzzle=model-demo');await expect(page.locator('#map .cell')).toHaveCount(25);});
 const startRadar=async page=>{await page.locator('#toggleDistances').click();await cell(page,'C1').click();};
 const retained=async page=>{await expect(overlay(page)).toHaveAttribute('data-distance-origin','C1');await expect(page.locator('.distance-value')).toHaveCount(25);await expect(page.locator('#toggleDistances')).toHaveAttribute('data-distance-state','showing');};
-test('distance-two notes retain the independent overlay',async({page})=>{
+for(const id of ['A1','A2','D2','D3','E1'])test(`distance-two note at ${id} retains the independent overlay`,async({page})=>{
  await startRadar(page);
  await page.locator('[data-tool="maybe"]').click();await expect(page.locator('[data-tool="maybe"]')).toHaveAttribute('aria-pressed','true');
- for(const id of ['A1','A2','D2','D3','E1']){
-  await expect(page.locator(`[data-distance-cell="${id}"]`)).toHaveText('2');await cell(page,id).click();expect((await state(page)).marks['1:'+id]).toBe('maybe');await retained(page);
- }
+ await expect(page.locator(`[data-distance-cell="${id}"]`)).toHaveText('2');await cell(page,id).click();expect((await state(page)).marks['1:'+id]).toBe('maybe');await retained(page);
 });
 for(const [tool,id,value] of [['yes','A1','yes'],['no','A2','no'],['erase','D2',undefined]])test(`overwriting notes with ${tool} retains the independent overlay`,async({page})=>{
  await startRadar(page);await page.locator('[data-tool="maybe"]').click();await cell(page,id).click();

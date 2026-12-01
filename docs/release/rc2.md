@@ -103,6 +103,15 @@ Zustände und echte Pointereingaben bleiben erhalten; keine höhere Zeitgrenze.
 Die vier betroffenen Suites bestanden lokal in Desktop- und mobilem WebKit
 mit 85 bestandenen Tests und 5 projektbedingten Skips, ohne Retries (2,5 Minuten).
 
+Der letzte WebKit-Teil desselben alten Heads meldete zusätzlich erneut
+einen Timeout in `gui-final-review.spec.mjs` beim fünfmaligen Setzen von
+Distanz-2-Notizen mit jeweils vollständiger Overlayprüfung; der eingebaute
+Retry bestand. Dieser bereits in der ersten Main-Nachprüfung beobachtete
+Kombinationsfall wird je Zielfeld parametrisiert. Alle fünf Felder,
+Entfernungswerte, gespeicherten Markierungen und die drei Overlayassertionen
+werden weiterhin mit echten Klicks und dem bisherigen Zeitlimit geprüft.
+Die zehn Desktop-/Mobil-WebKit-Fälle bestanden lokal ohne Retries (16,6 Sekunden).
+
 ### Kennzeichnung und dauerhafte Ablage
 
 Beim Abgleich existierten weder Git-Tags noch GitHub-Releases und keine
