@@ -87,7 +87,13 @@ test('independent paper and ink phases share a clock and finish at 4.9 seconds',
   if(p.time===3900){expect(p.ink).toBeGreaterThan(0);expect(p.ink).toBeLessThan(1);}
  }
  await page.locator('.place-references').evaluate(n=>n.getAnimations({subtree:true}).forEach(a=>{a.finish();}));
- await expect(labels(page)).toHaveCount(0);expect(await page.locator('#map').evaluate(n=>n.getAnimations({subtree:true}).length)).toBe(0);
+ await expect(labels(page)).toHaveCount(0);
+ // The all-places action also starts independent 4-second column waves.
+ const remaining=await page.locator('#map').evaluate(n=>n.getAnimations({subtree:true}).map(a=>({wave:a.effect.target.hasAttribute('data-column-wave'),duration:a.effect.getTiming().duration})));
+ expect(remaining.every(a=>a.wave&&a.duration===4000)).toBe(true);
+ await page.locator('[data-column-wave]').evaluateAll(nodes=>nodes.forEach(n=>n.getAnimations().forEach(a=>a.finish())));
+ await expect(page.locator('[data-column-active]')).toHaveCount(0);
+ expect(await page.locator('#map').evaluate(n=>n.getAnimations({subtree:true}).length)).toBe(0);
 });
 test('natural 4.9-second tracks finish and their delivered completion removes the overlay',async({page},info)=>{
  await open(page);
