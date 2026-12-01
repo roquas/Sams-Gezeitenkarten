@@ -100,3 +100,44 @@ Mausprüfungen auf Touchprofilen beziehungsweise reine Touchtests auf Desktop.
 Der zuvor auffällige Beta-Zählertest bestand in der finalen Matrix in allen vier
 Projekten. Der erste Timeout bleibt als Entwicklungsbefund oben dokumentiert;
 keine Ursache wird aus dem erfolgreichen Nachlauf abgeleitet.
+
+## Abgeschlossene Asset- und Paketprüfungen
+
+`npm run test:assets` mit den bestehenden Python-Voraussetzungen in der temporären
+Umgebung: erfolgreich. 24 Assets und ein Hintergrund, die tatsächlichen
+Laufzeitplatzierungen sowie sämtliche gültigen Bildpositionen wurden geprüft.
+Python-Teilsuites: 14 Bildtests, 4 Rahmentests, 5 Mehrhex-Exporttests und 2
+Wasser-Finale-Tests, jeweils erfolgreich. Die Prüfung aller zulässigen
+Bildpositionen benötigte unter der parallelen Last rund 35 Minuten.
+
+`python3 tests/test_package.py`: **30/30 bestanden** (162,6 Sekunden).
+Das tatsächliche RC2-ZIP wurde mit dem unveränderten `scripts/package.sh` gebaut:
+115 Dateien, 17.399.821 Bytes. SHA-256:
+`2183992dd9fcd1edd09b3c29d48f3445159afa034eb2ac6408357e472af8333d`.
+
+## Zusätzliche Testumgebungsbefunde der breiten Node-Suite
+
+Die vorhandene CI installiert laut `.github/workflows/tests.yml` neben Pillow
+auch NumPy. Das fehlte zunächst lokal und wurde ebenfalls ausschließlich in der
+temporären Python-Umgebung ergänzt. Weitere CLI-Fehler mit leerer Ausgabe wurden
+auf die lokale temporäre Pfadauflösung eingegrenzt: Bei einem Einstieg unter
+`/var/folders/...` ist `import.meta.url` unter Node bereits auf
+`/private/var/folders/...` aufgelöst, während `pathToFileURL(process.argv[1])` den
+Symlinkpfad enthält. Die bestehende CLI-Main-Erkennung vergleicht beide URLs. Ein
+minimales unabhängiges Node-Beispiel zeigte `matches:false` über den Symlink und
+`matches:true` über den realen Pfad. Keine CLI wurde in diesem Auftrag geändert.
+
+Die betroffenen Vertragsdateien werden mit `TMPDIR=/private/tmp/sams-rc2-tests`
+und der vollständigen temporären Python-Umgebung nachgeprüft. Der einzelne
+Map-Batch-Vertrag bestand dabei 12/12. Ergebnisse des restlichen Nachlaufs folgen
+nach dessen Abschluss. Die bereits qualifizierten Browser-/ZIP-Prüfungen sind
+von diesen ausschließlich lokalen Vertrags-Testvoraussetzungen unabhängig.
+
+Der breite Node-Lauf ist abgeschlossen: 780 Fälle, 693 bestanden, 87 zunächst
+fehlgeschlagen. Die gemeldeten Fehler betreffen elf Vertragsdateien (fehlendes
+NumPy beziehungsweise CLI-Einstieg über den macOS-Tempsymlink) sowie zwei
+Integrationsdateien. Bei einer Integrationsprüfung wurde korrekt ein während des
+langen Laufs geänderter Testkonfigurationsstand als „runtime has tracked changes“
+abgewiesen; die andere benötigte NumPy zum vorhandenen PNG-Renderer. Der Arbeitsstand
+wird vor diesen beiden gezielten Nachprüfungen vollständig committed und danach
+während des Laufs nicht verändert. Dies sind keine gelockerten Produktprüfungen.
