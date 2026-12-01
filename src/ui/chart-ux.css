@@ -44,3 +44,6 @@
  #gameSurface{display:block;height:calc(100svh - 64px - env(safe-area-inset-bottom,0px));height:calc(100dvh - 64px - env(safe-area-inset-bottom,0px));overflow-y:auto;overflow-x:hidden;scroll-padding:16px;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch}
  .mobile-view-nav{height:calc(64px + env(safe-area-inset-bottom,0px));box-sizing:border-box}
 }
+
+[data-column-heading]{cursor:pointer}
+[data-column-heading]:focus-visible{outline:2px solid #187c91;outline-offset:2px}

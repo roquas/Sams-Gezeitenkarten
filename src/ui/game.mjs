@@ -1,3 +1,4 @@
+import {columnHighlightsFor} from './column-highlight.mjs';
 import {clueCoordinateMarkup,loadClueCoordinateSetting,saveClueCoordinateSetting} from './clue-coordinates.mjs';
 import {prepareRules} from './rules.mjs';
 import {downloadFeedback} from '../beta/export.mjs';
@@ -139,7 +140,7 @@ $("toggleHourMarks").addEventListener("click",()=>{if(!Number.isInteger(state.la
 
 function selectTool(e){const b=e.target.closest('[data-tool]');if(!b)return;cancelGesture();state=selectChartTool(state,b.dataset.tool);render();}
 for(const id of ['tools','mapActions'])$(id).addEventListener('click',selectTool);
-$("showPlaces").onclick=()=>placeReferencesFor($("map")).show(namedPlaceIds(puzzle),{start:true});
+$("showPlaces").onclick=()=>{placeReferencesFor($("map")).show(namedPlaceIds(puzzle),{start:true});columnHighlightsFor($("map")).show([0,1,2,3,4]);};
 $("undo").onclick=()=>{cancelGesture();state=history.undo(state);render()};
 $("toggleRouteNumbers").onclick=()=>{state.showRouteNumbers=!state.showRouteNumbers;render()};
 $("toggleDistances").onclick=()=>{cancelGesture();state=toggleDistance(state);render()};

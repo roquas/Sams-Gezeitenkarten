@@ -1,3 +1,4 @@
+import {columnHighlightsFor} from './column-highlight.mjs';
 import {placeReferencesFor} from './place-references.mjs';
 import {CHART_BOUNDS} from './chart-geometry.mjs';
 import {drawAssetPlacements} from './asset-layer.mjs';
@@ -22,7 +23,7 @@ function fitLabels(svg){
 }
 export function drawMap({state,puzzle,rules,cells,byId,blocked,pretty,key,onActivate,frameStyle}){
  const $=id=>document.getElementById(id);
- const svg=$("map");const focusedId=svg.contains(document.activeElement)?document.activeElement?.dataset.id:null;
+ const svg=$("map");const columns=columnHighlightsFor(svg);columns.mount(puzzle);const focusedId=svg.contains(document.activeElement)?document.activeElement?.dataset.id:null;
  // Avoid repeated viewBox writes that can invalidate WebKit SVG layout,
  // including the large cached raster layers. Geometry is immutable here.
  if(svg.getAttribute('viewBox')!==CHART_VIEWBOX)svg.setAttribute('viewBox',CHART_VIEWBOX);
@@ -65,12 +66,15 @@ export function drawMap({state,puzzle,rules,cells,byId,blocked,pretty,key,onActi
    }
    const [bottomX,bottomY]=centers[4];
    path+=` L ${bottomX} 362`;
-   graticule.append(el("path",{d:path,fill:"none",stroke:"#f5edce","stroke-width":"9",opacity:".19","stroke-linecap":"round"}));
-   graticule.append(el("path",{d:path,fill:"none",stroke:"#446d70","stroke-width":"1.7",opacity:".34","stroke-linecap":"round"}));
+   graticule.append(el("path",{"data-column-wave":q,"data-wave-part":"light",d:path,fill:"none",stroke:"#f5edce","stroke-width":"9",opacity:".19","stroke-linecap":"round"}));
+   graticule.append(el("path",{"data-column-wave":q,"data-wave-part":"ink",d:path,fill:"none",stroke:"#446d70","stroke-width":"1.7",opacity:".34","stroke-linecap":"round"}));
    // Pergamentplättchen mit unregelmäßigen Kanten, gedämpfter Tinte.
    for(const [side,x] of [['top',centers[0][0]],['bottom',bottomX]]){
      const band=parchmentHeading(side,q),y=band.center;
-     const heading=el('g',{'data-margin-side':side,'data-margin-index':q,'data-margin-center':y,'data-margin-outer':band.outer,'data-margin-inner':band.inner});
+     const heading=el('g',{'data-column-heading':q,'pointer-events':'all',tabindex:'0',role:'button','aria-label':`Spalte ${GREEK_SYMBOLS[q]} hervorheben`,'data-margin-side':side,'data-margin-index':q,'data-margin-center':y,'data-margin-outer':band.outer,'data-margin-inner':band.inner});
+     heading.append(el('rect',{x:x-22,y:y-20,width:44,height:40,fill:'transparent','pointer-events':'all'}));
+     heading.addEventListener('click',()=>columns.show([q]));
+     heading.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();columns.show([q]);}});
      const d=`M ${x-13} ${y-10} Q ${x-4} ${y-12} ${x+12} ${y-10} L ${x+13} ${y+8} Q ${x+3} ${y+11} ${x-12} ${y+9} Z`;
      heading.append(el("path",{d,fill:"#e9d7aa",stroke:"#b39b71","stroke-width":".7",opacity:".77"}));
      heading.append(el("text",{x,y:y+5,"text-anchor":"middle","font-family":"Georgia,serif","font-size":"17","font-style":"italic",fill:"#695037",opacity:".88"},GREEK_SYMBOLS[q]));graticule.append(heading);
