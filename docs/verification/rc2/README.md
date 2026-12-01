@@ -76,3 +76,27 @@ Ziel verschiebt. Keine physische Geräteprüfung wird damit behauptet.
 [Inhaltsintegrität](content-integrity.json) belegt Bytegleichheit von RC1,
 Arbeitsstand und ZIP für alle 15 Episoden, Manifest, Inventar und öffentlichen
 Assetkatalog. ZIP-CRC geprüft; keine Neuqualifikation der Geschichten.
+
+## Abgeschlossene Deploymentqualifikation
+
+`DEPLOY_ROOT=/private/tmp/sams-rc2-extracted npx playwright test --config playwright.deployment.config.mjs`:
+**344/344 bestanden**, 0 Fehler, 0 Skips, keine Retries (18,6 Minuten).
+Chromium Desktop, Pixel-7-Profil, iPhone- und iPad-WebKit. Ausschließlich das frisch
+entpackte ZIP unter `/gk/pr38/` und dem alternativen Releasepfad wurde verwendet.
+Alle 15 tatsächlichen Episoden, deren Namen, Texte, Identitäten, Start-/Sperrflächen
+und Bilder wurden geladen; Feedbackexport, getrennte Phasen, Scrollen, Undo und
+beide Rahmenvarianten bestanden. Der neue Pakettest für Koordinaten, Wellen,
+Rücknahme und persistente Präferenz bestand in allen vier Projekten.
+
+## Abgeschlossene Browserqualifikation
+
+`npx playwright test --config playwright.rc2.config.mjs`: **374 bestanden,
+10 gerätebedingt übersprungen, 0 Fehler, 0 Flakes, 0 Retries** (20,4 Minuten).
+Chromium Desktop/Mobil und WebKit Desktop/Mobil. Alle sechs RC2-Punkte sowie die
+einschlägigen bestehenden Suites sind enthalten. Die Skips betreffen ausschließlich
+Mausprüfungen auf Touchprofilen beziehungsweise reine Touchtests auf Desktop.
+[Maschinenlesbarer Ergebnisüberblick](browser-summary.json).
+
+Der zuvor auffällige Beta-Zählertest bestand in der finalen Matrix in allen vier
+Projekten. Der erste Timeout bleibt als Entwicklungsbefund oben dokumentiert;
+keine Ursache wird aus dem erfolgreichen Nachlauf abgeleitet.
