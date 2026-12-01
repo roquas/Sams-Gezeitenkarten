@@ -207,13 +207,32 @@ test('rapid manual and clue triggers replace one animation and restart its compl
   await page.evaluate(()=>window.disposeRapidProbe());
  }
 });
-test('reduced motion is immediate but still expires and does not retrigger on ordinary renders',async({page})=>{
+test('reduced motion is immediate but still expires and does not retrigger on ordinary renders',async({page},info)=>{
  await page.emulateMedia({reducedMotion:'reduce'});await open(page);
  expect(await page.locator('.label-paper').first().evaluate(n=>+getComputedStyle(n).opacity)).toBe(1);
  await page.waitForTimeout(1800);await cell(page,'A1').focus();await page.keyboard.press('Enter');
  await expect(labels(page)).toHaveCount(0,{timeout:2200});
  await page.locator('#showPlaces').click();await expect(names(page)).toHaveText(['Roberts Boot','Zwilling','Kiste','Start']);
- await expect(labels(page)).toHaveCount(0,{timeout:4000});
+ // Use the same native-finish observation as the normal-motion test above.
+ // Exact 3000-ms tracks and prompt cleanup stay distinct from renderer delivery.
+ const deliveryTimeout=3000+3000,cleanupTimeout=1000;
+ const timing=await page.evaluate(observePlaceReferenceCompletion,{deliveryTimeout,cleanupTimeout});
+ await info.attach('reduced-animation-timing',{body:JSON.stringify(timing,null,2),contentType:'application/json'});
+ expect(timing.reason,JSON.stringify(timing)).toBe('complete');
+ expect(timing.elapsed,JSON.stringify(timing)).toBeLessThanOrEqual(deliveryTimeout);
+ expect(timing.tracks).toHaveLength(8);
+ const starts=timing.tracks.map(t=>t.created.start);
+ expect(starts.every(t=>Number.isFinite(t))).toBe(true);expect(new Set(starts).size).toBe(1);
+ for(const track of timing.tracks){
+  expect(track).toMatchObject({duration:3000,delay:0,endDelay:0,iterations:1,endTime:3000,playbackRate:1,
+   created:{start:starts[0],current:0,state:'running'},ready:{start:starts[0]},
+   finished:{start:starts[0],current:3000,state:'finished'}});
+  expect(track.rejected).toBeUndefined();expect(track.readyRejected).toBeUndefined();
+ }
+ expect(timing.removed.timeline-starts[0]).toBeGreaterThanOrEqual(3000);
+ expect(timing.cleanupAfterLastTrack,JSON.stringify(timing)).toBeLessThanOrEqual(cleanupTimeout);
+ expect(timing).toMatchObject({overlayConnected:false,overlays:0,labels:0,connectedTargets:0});
+ await expect(labels(page)).toHaveCount(0);
 });
 test('overlay passes pointer and keyboard operations through, preserves route, radar, marks, undo and persistence',async({page,isMobile,browserName})=>{
  // Allow the complete sequence of native actions on software-rendered WebKit.

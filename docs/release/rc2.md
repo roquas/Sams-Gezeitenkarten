@@ -152,6 +152,33 @@ neue Fixture, Ausnahme oder höhere Zeitgrenze eingeführt. Die vollständige
 Logbuch-Suite bestand damit lokal in Desktop- und mobilem WebKit:
 64/64 ohne Retries (1,4 Minuten). Der neue Head benötigt erneut die reguläre CI.
 
+Der Lauf auf `6bf2f15`
+([46675340504](https://github.com/roquas/Sams-Gezeitenkarten/actions/runs/46675340504))
+bestand zunächst alle 13 ausführbaren Gates. WebKit-Teil 3 startete wegen
+fehlgeschlagener Ubuntu-Schriftpaketdownloads nicht; ausschließlich dieser
+Infrastrukturjob wurde unverändert nachgeholt. Die Installation gelang.
+Die tatsächliche Nachprüfung meldete dann einen einzelnen Flake im bereits
+bestehenden Reduced-Motion-Ortsreferenztest: Die Labels waren nach dessen
+pauschalem Vier-Sekunden-Walltime-Fenster noch vorhanden; der Retry bestand.
+Auch dieser Lauf bleibt rot und wird nicht zur Releasefreigabe umgedeutet.
+
+Die Reduced-Motion-Prüfung verwendet deshalb nun denselben bestehenden
+nativen Finish-Beobachter wie die normale 4,9-Sekunden-Prüfung in derselben
+Suite. Die bisherige Vier-Sekunden-Walltime-Annahme wird ausdrücklich ersetzt:
+Jeder Track muss exakt 3000 ms dauern, ohne Delay, Enddelay, Iterations- oder
+Geschwindigkeitsänderung, synchron starten und nativ bei 3000 ms enden.
+Die bereits projektübliche 3000-ms-Zustellreserve trennt die Zustellung im
+Software-Renderer von der tatsächlichen Animationsdauer. Nach dem letzten
+zugestellten Finish muss der Cleanup innerhalb von 1000 ms erfolgen.
+Abbruch oder abgewiesene Animationspromises bleiben Fehler; alle Targets,
+Labels und der Overlayknoten müssen getrennt sein. Das 30-Sekunden-Gesamtlimit,
+der echte vorangehende Buttonklick, die Namensprüfung sowie die bisherigen
+Checks gegen Retrigger beim normalen Render bleiben erhalten. Keine Änderung
+an Produktcode oder Animationen und keine pauschale Erhöhung des Gesamttestlimits.
+Die vier natürlichen Normal-/Reduced-Motion-Fälle bestanden lokal in Desktop-
+und mobilem WebKit ohne Retries (29,4 Sekunden). Der neue Head benötigt erneut
+alle regulären CI-Gates vor dem Merge.
+
 ### Kennzeichnung und dauerhafte Ablage
 
 Beim Abgleich existierten weder Git-Tags noch GitHub-Releases und keine
