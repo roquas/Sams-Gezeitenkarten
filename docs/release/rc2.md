@@ -89,6 +89,20 @@ Keine Laufzeit-, Asset-, Episoden-, Versions- oder Paketänderung.
 Die drei nachgeführten Suites bestanden lokal in Desktop- und mobilem
 WebKit: 82 bestanden, 2 projektbedingte Skips, keine Retries (2,2 Minuten).
 
+Der erste vollständige Lauf der Testnachführung auf `1657a18`
+([46655489327](https://github.com/roquas/Sams-Gezeitenkarten/actions/runs/46655489327))
+bestand wiederum Node, Content, Chromium und Deployment, meldete aber noch
+einen Gesamttest-Timeout am letzten Layoutmesswert des 620-px-Logbuchfalls
+sowie im langen Radar-Hover-Kombinationstest. Auch dieser Befund wird nicht
+per Rerun übergangen. Die bereits verwendete Reduced-Motion-Vorgabe wird
+vor dem Laden gesetzt; die unveränderte Layoutdifferenz wird direkt im DOM
+gemessen, ohne zusätzliche Locator-Auflösung vor jedem Messwert. Der
+Radarablauf wird in Gruppenbildung, normalen Redraw/Pointeraustritt und
+Auswahlende/Reaktivierung/Kartenwechsel getrennt. Sämtliche geprüften
+Zustände und echte Pointereingaben bleiben erhalten; keine höhere Zeitgrenze.
+Die vier betroffenen Suites bestanden lokal in Desktop- und mobilem WebKit
+mit 85 bestandenen Tests und 5 projektbedingten Skips, ohne Retries (2,5 Minuten).
+
 ### Kennzeichnung und dauerhafte Ablage
 
 Beim Abgleich existierten weder Git-Tags noch GitHub-Releases und keine

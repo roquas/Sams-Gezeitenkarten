@@ -14,8 +14,9 @@ async function open(page,{places=false,long=false,paired=false}={}){
  if(long)p.clueTexts.I='In der ersten Stunde hielten wir Kurs nach Osten. Sam hatte den Kompass sicher verstaut, während Robin die Beobachtung sorgfältig ins Logbuch schrieb. Auch die Kiste mit den Seekarten blieb an Bord; wir fuhren genau eine Etappe weiter.';
  if(paired){p.clueTexts.II=p.clueTexts.I;p.cluePlaceRefs.II=[];}
  await page.route('**/puzzles/model-demo.json',r=>r.fulfill({json:dto}));
- await page.goto('/?catalog=regular&puzzle=model-demo');await expect(page.locator('#map .cell')).toHaveCount(25,{timeout:15000});
+ // Apply the already requested motion preference before startup rendering.
  await page.emulateMedia({reducedMotion:'reduce'});
+ await page.goto('/?catalog=regular&puzzle=model-demo');await expect(page.locator('#map .cell')).toHaveCount(25,{timeout:15000});
 }
 async function writing(page){
  return clue(page).evaluate(el=>{
@@ -127,7 +128,7 @@ for(const width of [320,390,620,768,900,1440])test(`at ${width}px: top navigatio
 for(const width of [320,390,620,768,900,1440]){
  for(const margin of [true,false])test(`at ${width}px: checking preserves writing height ${margin?'with':'without'} a margin note`,async({page})=>{
   await page.setViewportSize({width,height:1000});await open(page,{places:true,paired:true});
-  const offset=()=>page.locator('#clueTrack p').evaluate(el=>el.getBoundingClientRect().y-el.closest('.bordbook').getBoundingClientRect().y);
+  const offset=()=>page.evaluate(()=>{const el=document.querySelector('#clueTrack p');return el.getBoundingClientRect().y-el.closest('.bordbook').getBoundingClientRect().y;});
   await book(page).scrollIntoViewIfNeeded();
   if(!margin)await page.locator('#nextClue').click();
   if(margin)await expect(page.locator('#showCluePlace')).toBeVisible();else await expect(page.locator('#showCluePlace')).toBeHidden();
@@ -137,7 +138,7 @@ for(const width of [320,390,620,768,900,1440]){
  });
  test(`at ${width}px: same text starts at exactly the same height with and without a margin note`,async({page})=>{
   await page.setViewportSize({width,height:1000});await open(page,{places:true,paired:true});
-  const offset=()=>page.locator('#clueTrack p').evaluate(el=>el.getBoundingClientRect().y-el.closest('.bordbook').getBoundingClientRect().y);
+  const offset=()=>page.evaluate(()=>{const el=document.querySelector('#clueTrack p');return el.getBoundingClientRect().y-el.closest('.bordbook').getBoundingClientRect().y;});
   await book(page).scrollIntoViewIfNeeded();await expect(page.locator('#showCluePlace')).toBeVisible();
   const y=await offset();expect(y).toBe(width<=600?142:144);
   await page.locator('#nextClue').click();await expect(page.locator('#showCluePlace')).toBeHidden();expect(await offset()).toBe(y);
