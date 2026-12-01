@@ -43,6 +43,9 @@ const plainText=locator=>locator.evaluate(node=>{
 });
 
 test('all selected v2 clue texts reach the book and complete list from the actual public export',async({page})=>{
+ // Check original exported wording with the optional RC2 place suffix disabled.
+ // Default-on coordinate enrichment is covered by rc2-coordinates.spec.mjs.
+ await page.addInitScript(()=>localStorage.setItem('gezeitenkarten-clue-coordinates','false'));
  for(const row of source.rows){
   await page.goto('/?dev=b2&stock=S03-V2&puzzle='+row.testName);
   await expect(page.locator('h1')).toHaveText(row.testName);

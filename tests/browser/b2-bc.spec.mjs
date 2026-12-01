@@ -11,6 +11,9 @@ test.beforeAll(()=>{
 });
 
 test('all eight BC variants render original clues without a solution, and existing stocks remain separate',async({page})=>{
+ // Check original exported wording with the optional RC2 place suffix disabled.
+ // Default-on coordinate enrichment is covered by rc2-coordinates.spec.mjs.
+ await page.addInitScript(()=>localStorage.setItem('gezeitenkarten-clue-coordinates','false'));
  test.setTimeout(90_000);
  const privateRequests=[];page.on('request',r=>{if(/\/(docs|scripts)\//.test(new URL(r.url()).pathname))privateRequests.push(r.url());});
  await page.goto('/?catalog=regular&puzzle=model-demo&stock=BC');await expect(page.locator('h1')).toHaveText('Die Probefahrt');

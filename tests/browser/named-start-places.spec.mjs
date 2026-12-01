@@ -181,6 +181,11 @@ test('start parchment and ink reuse current route pigment, remain distinct in in
  expect(pigment).toBe('#a15f43');
  await page.locator('.place-references').evaluate(n=>n.getAnimations({subtree:true}).forEach(a=>a.finish()));
  await expect(page.locator('.place-references,.place-label')).toHaveCount(0);
+ // The manual all-places action also starts independent 4-second waves.
+ const remaining=await page.locator('#map').evaluate(n=>n.getAnimations({subtree:true}).map(a=>({wave:a.effect.target.hasAttribute('data-column-wave'),duration:a.effect.getTiming().duration})));
+ expect(remaining.every(a=>a.wave&&a.duration===4000)).toBe(true);
+ await page.locator('[data-column-wave]').evaluateAll(nodes=>nodes.forEach(n=>n.getAnimations().forEach(a=>a.finish())));
+ await expect(page.locator('[data-column-active]')).toHaveCount(0);
  expect(await page.locator('#map').evaluate(n=>n.getAnimations({subtree:true}).length)).toBe(0);
  await expect(page.locator('.start-glow')).toHaveCount(1);
 });

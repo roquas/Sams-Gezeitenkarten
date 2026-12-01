@@ -12,7 +12,8 @@ Browser- oder Prüfumfangsdetails behauptet.
 Die Freigabe bezieht sich auf den qualifizierten Laufzeitstand aus
 `0bc6be54dd2cc01a3d23982f77d00db94f955a86` und dessen ZIP mit SHA-256
 `2183992dd9fcd1edd09b3c29d48f3445159afa034eb2ac6408357e472af8333d`.
-Nachfolgende Finalisierungsänderungen sind ausschließlich Dokumentation.
+Nachfolgende Finalisierungsänderungen betreffen ausschließlich Dokumentation
+und die unten erläuterte Pflege bereits vorhandener Regressionstests.
 
 ### Reguläres Testgate
 
@@ -24,6 +25,26 @@ Content-/Rätselprüfungen und die übrigen ausgewählten Jobs. Der Merge erfolg
 erst nach erfolgreicher vollständiger PR-CI. Auch die Main-CI wird nach dem
 Merge geprüft. Ein weiterer identischer lokaler macOS-Gesamtlauf ist neben
 diesem vollständigen sauberen CI-Lauf nicht erforderlich.
+
+### Testnachführung aus der vollständigen PR-CI
+
+Der erste vollständige PR-Lauf auf `04b2682` deckte überholte Erwartungen in
+Entwicklungsbestands-Tests auf: Diese vergleichen Original-Hinweisformulierungen,
+während die neue Koordinatenpräferenz standardmäßig Ortskoordinaten ergänzt.
+Die fünf betroffenen Text-Suites prüfen daher ausdrücklich mit deaktivierter
+optionaler Ergänzung weiterhin exakt den unveränderten Exporttext und dessen
+bestehende Koordinaten-Badges. Die neue standardmäßig aktive Darstellung bleibt
+separat in `rc2-coordinates.spec.mjs` vollständig geprüft. Ein weiterer Test für
+benannte Startorte berücksichtigt nun zusätzlich die unabhängigen 4000-ms-Wellen
+von „Orte zeigen“ und verlangt nach deren Beendigung weiterhin vollständigen Cleanup.
+Keine Erwartung an die eigentlichen Ortsreferenzspuren wurde gelockert.
+
+Die sechs betroffenen Suites bestanden lokal im mobilen WebKit-Projekt 29/29,
+ohne Retries und ohne erhöhte Zeitbudgets. Keine Laufzeit-, Asset-, Episoden-,
+Generator- oder Konfigurationsdatei des Deploymentpakets wurde verändert.
+Nach dem Push der Testnachführung wird die vollständige PR-CI neu ausgeführt;
+der überholte Lauf des vorherigen Heads wird beendet. Dies ersetzt keinen
+fehlgeschlagenen Lauf durch einen bloßen Retry desselben Codes.
 
 ### Kennzeichnung und dauerhafte Ablage
 
