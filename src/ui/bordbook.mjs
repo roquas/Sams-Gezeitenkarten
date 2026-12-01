@@ -11,7 +11,7 @@ export function createBordbook({clues,getState,toggleClue,markup=t=>t,onSelect=(
   const state=getState();
   const clue=([id,text],format)=>{
    const done=state.doneClues.includes(id);
-   return `<div class="clue ${done?'done':''}" data-clue="${id}" role="checkbox" tabindex="0" aria-checked="${done}" title="${done?'Häkchen entfernen':'Hinweis abhaken'}"><span class="clue-margin" aria-hidden="true"><svg viewBox="0 0 18 20"><path d="M2 10 Q4 11 6 16 Q10 7 16 3"/></svg></span><span class="num">${id}</span><p>${format(text)}</p></div>`;
+   return `<div class="clue ${done?'done':''}" data-clue="${id}" role="checkbox" tabindex="0" aria-checked="${done}" title="${done?'Häkchen entfernen':'Hinweis abhaken'}"><span class="clue-margin" aria-hidden="true"><svg viewBox="0 0 18 20"><path d="M2 10 Q4 11 6 16 Q10 7 16 3"/></svg></span><span class="num">${id}</span><p>${format(text,id)}</p></div>`;
   };
   $('allClues').innerHTML=clues.map(c=>clue(c,markup)).join('');
   $('clueTrack').innerHTML=`<div class="clue-slide center">${clue(clues[current],markup)}</div>`;
@@ -27,7 +27,7 @@ export function createBordbook({clues,getState,toggleClue,markup=t=>t,onSelect=(
   if(!motion.matches&&$('clueViewport').animate){
    const turning=document.createElement('div');turning.className='turning-leaf';turning.setAttribute('aria-hidden','true');
    const number=document.createElement('span');number.className='leaf-number';number.textContent=previous[0];
-   const text=document.createElement('p');text.innerHTML=markup(previous[1]);turning.append(number,text);
+   const text=document.createElement('p');text.innerHTML=markup(previous[1],previous[0]);turning.append(number,text);
    $('clueViewport').append(turning);leaf=turning;
    const forward=delta>0;
    animation=turning.animate([{transform:'translateX(0)',opacity:1},{transform:`translateX(${forward?-5:5}px)`,opacity:0}],{duration:160,easing:'ease-out'});

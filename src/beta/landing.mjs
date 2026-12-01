@@ -33,9 +33,10 @@ export async function showLanding(){
   for(const puzzle of loaded){const identity=puzzleIdentity(puzzle,context.scope);if(!store.get(identity)){
    const id=recordId(identity);records.set(id,{recordId:id,identity,title:puzzle.title,phases:[],solvedAt:null,feedback:{difficulty:null,fairness:null,status:null,comment:''}});
   }}
+  const opened=new Set([...$('feedbackRecords').querySelectorAll('details[open]')].map(n=>n.dataset.recordId));
   $('feedbackRecords').replaceChildren();
   for(const record of records.values()){
-   const details=document.createElement('details'),summary=document.createElement('summary');summary.textContent=record.title||record.identity.puzzleId;details.append(summary);
+   const details=document.createElement('details'),summary=document.createElement('summary');details.dataset.recordId=record.recordId;details.open=opened.has(record.recordId);summary.textContent=record.title||record.identity.puzzleId;details.append(summary);
    const version=document.createElement('p');version.className='muted';version.textContent='Bestand: '+record.identity.catalog+' · Datenversion '+record.identity.dataVersion+' · '+(record.identity.sourcePublicationId??record.identity.variantId??record.identity.puzzleId);details.append(version);
    details.append(feedbackForm({record,onChange:values=>{
     store.feedback(record.identity,values,record.title);refreshCards.forEach(refresh=>refresh());

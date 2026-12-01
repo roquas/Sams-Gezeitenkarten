@@ -67,6 +67,9 @@ test('S02 public payload hides the target and the existing route tool verifies i
 });
 
 test('all nine actual S02 forms reach the unchanged bordbook texts',async({page})=>{
+ // Check original exported wording with the optional RC2 place suffix disabled.
+ // Default-on coordinate enrichment is covered by rc2-coordinates.spec.mjs.
+ await page.addInitScript(()=>localStorage.setItem('gezeitenkarten-clue-coordinates','false'));
  test.setTimeout(60_000);const seen=new Set();
  for(const row of s02.rows){
   if(row.definition.logic.clues.every(clue=>seen.has(cluePresentationForm(clue))))continue;

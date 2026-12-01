@@ -1,0 +1,98 @@
+{
+  "baseline": "6a4b99342a377c7b79885109aeb26a6fe750a05e",
+  "zipSha256": "2183992dd9fcd1edd09b3c29d48f3445159afa034eb2ac6408357e472af8333d",
+  "zipFiles": 115,
+  "crcFailure": null,
+  "bindings": [
+    {
+      "path": "puzzles/manifest.json",
+      "sha256": "6f16953f09b8b62e7158970269305da4e9b959ac32797619b6e7f2d0ea7ba510",
+      "rc1SourceAndZipIdentical": true
+    },
+    {
+      "path": "puzzles/inventory.json",
+      "sha256": "a8639783c230f91bd68d5d00c12d99f30b727971415ac5619a627f955e1128ee",
+      "rc1SourceAndZipIdentical": true
+    },
+    {
+      "path": "assets/catalog/community-beta.json",
+      "sha256": "edd89e1e53f1b7686c7a18becc1597b3d4cba02bc56cc7da35879492d655d069",
+      "rc1SourceAndZipIdentical": true
+    },
+    {
+      "path": "puzzles/community-s04-c-v1/C-06.json",
+      "sha256": "05885e75960371c98fbabf272edcbd5dbcf72a7be2c752d3f64b47e1aafefe0d",
+      "rc1SourceAndZipIdentical": true
+    },
+    {
+      "path": "puzzles/community-s04-c-v1/C-11.json",
+      "sha256": "b2a5cc4da15b9c393c2ca505ad85a242d1d68785c3227c0748d728b7d34a5448",
+      "rc1SourceAndZipIdentical": true
+    },
+    {
+      "path": "puzzles/community-s04-c-v1/C-07.json",
+      "sha256": "965bd93729a9b1f7af5545f076af0a766c067a840af09f98e0df61ab0395eece",
+      "rc1SourceAndZipIdentical": true
+    },
+    {
+      "path": "puzzles/community-s04-c-v1/C-02.json",
+      "sha256": "54ffda1b5fe1e17edc5a75ce03f038ba982ba4d5c8fc8b3a2b957515e7e92642",
+      "rc1SourceAndZipIdentical": true
+    },
+    {
+      "path": "puzzles/community-s04-c-v1/C-14.json",
+      "sha256": "ab25edb3bdc8be3d62a38eb632d4b733c74bbb6e241c7e0f09d077d00a3260f3",
+      "rc1SourceAndZipIdentical": true
+    },
+    {
+      "path": "puzzles/community-s04-c-v1/C-03.json",
+      "sha256": "28028012df9fd8059863e8d30dcc155441d6ebf24d825813e60c2c5c1e19a52e",
+      "rc1SourceAndZipIdentical": true
+    },
+    {
+      "path": "puzzles/community-s04-c-v1/C-05.json",
+      "sha256": "20926cc7876f249e73996cf35d36524b53f2d9120040d26e7b6da1228b2c4ca7",
+      "rc1SourceAndZipIdentical": true
+    },
+    {
+      "path": "puzzles/community-s04-c-v1/C-12.json",
+      "sha256": "f4955bc8517eb29588406d461e1fa1a560afec2c04ac63a4686e3b53a70e7cfc",
+      "rc1SourceAndZipIdentical": true
+    },
+    {
+      "path": "puzzles/community-s04-c-v1/C-01.json",
+      "sha256": "4b01a0368be9098745fcbba90aa965068ecaf8642f7a6642415cb7c365c63985",
+      "rc1SourceAndZipIdentical": true
+    },
+    {
+      "path": "puzzles/community-s04-c-v1/C-15.json",
+      "sha256": "5725634667b0edc6407ffade04ceb04d51076a91acd6b70b83d98712d74c2833",
+      "rc1SourceAndZipIdentical": true
+    },
+    {
+      "path": "puzzles/community-s04-c-v1/C-08.json",
+      "sha256": "16f337e729718e380146451b9a124e8cb7bd9584b194599bc166fa7dd3c9cf0c",
+      "rc1SourceAndZipIdentical": true
+    },
+    {
+      "path": "puzzles/community-s04-c-v1/C-10.json",
+      "sha256": "2d582113cce8297f692031b341e8df0f5b06ba908e72abbd14aba45d5456fe51",
+      "rc1SourceAndZipIdentical": true
+    },
+    {
+      "path": "puzzles/community-s04-c-v1/C-04.json",
+      "sha256": "0d4beca8670be8fba65bc1b7f7aadad7bf2986383f21b0123e9dafb9e40c9afe",
+      "rc1SourceAndZipIdentical": true
+    },
+    {
+      "path": "puzzles/community-s04-c-v1/C-13.json",
+      "sha256": "bd3950bf3815c94f7030349378e5ce65d5df030cb1bb3ac9ecfabd5c88056804",
+      "rc1SourceAndZipIdentical": true
+    },
+    {
+      "path": "puzzles/community-s04-c-v1/C-09.json",
+      "sha256": "1065030e861c42c298d0413fe0d6c704c136df6b4409cd845449555d0871d2b6",
+      "rc1SourceAndZipIdentical": true
+    }
+  ]
+}

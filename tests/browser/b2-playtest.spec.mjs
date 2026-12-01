@@ -60,6 +60,9 @@ test('target route stays hidden and existing route tool verifies a B2 solution',
  await expect(page.locator('#puzzleLoadError')).toBeHidden();
 });
 test('all six technical clue types reach the existing bordbook with coordinate markup intact',async({page})=>{
+ // Check original exported wording with the optional RC2 place suffix disabled.
+ // Default-on coordinate enrichment is covered by rc2-coordinates.spec.mjs.
+ await page.addInitScript(()=>localStorage.setItem('gezeitenkarten-clue-coordinates','false'));
  test.setTimeout(60_000);
  const seen=new Set();
  for(const row of rows){

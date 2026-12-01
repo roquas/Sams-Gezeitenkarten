@@ -24,6 +24,9 @@ const plainText=locator=>locator.evaluate(node=>{
 });
 
 for(const [stock,name,clues] of examples)test(`${stock}: natural count sentences render in both bordbook views`,async({page})=>{
+ // Check original exported wording with the optional RC2 place suffix disabled.
+ // Default-on coordinate enrichment is covered by rc2-coordinates.spec.mjs.
+ await page.addInitScript(()=>localStorage.setItem('gezeitenkarten-clue-coordinates','false'));
  execFileSync('node',['scripts/export-b2-playtest.mjs','--stock',stock]);
  await page.goto(`/?dev=b2&stock=${stock}&puzzle=${name}`);
  await expect(page.locator('h1')).toHaveText(name);

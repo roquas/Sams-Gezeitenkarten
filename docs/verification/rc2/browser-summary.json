@@ -1,0 +1,5006 @@
+{
+  "command": "npx playwright test --config playwright.rc2.config.mjs",
+  "stats": {
+    "startTime": "2026-12-01T09:58:06.897Z",
+    "duration": 1223161.4910000002,
+    "expected": 374,
+    "skipped": 10,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "errors": [],
+  "tests": [
+    {
+      "file": "beta.spec.mjs",
+      "title": "community pool offers all fifteen freely and retains optional ratings and experience in the download",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 12975
+        }
+      ]
+    },
+    {
+      "file": "beta.spec.mjs",
+      "title": "community solution dialog archives fun and style on replay without changing its route",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 8865
+        }
+      ]
+    },
+    {
+      "file": "beta.spec.mjs",
+      "title": "landing shows only the catalog, readable shared rules, and exports general-only feedback",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 3169
+        }
+      ]
+    },
+    {
+      "file": "beta.spec.mjs",
+      "title": "selection, direct links, switch and reload retain separate saves and update cell registry",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 10219
+        }
+      ]
+    },
+    {
+      "file": "beta.spec.mjs",
+      "title": "wrong route opens a neutral modal with focus containment and returns focus after Escape",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 3689
+        }
+      ]
+    },
+    {
+      "file": "beta.spec.mjs",
+      "title": "success persists across reset, feedback can be edited, replay archives earlier feedback",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 10286
+        }
+      ]
+    },
+    {
+      "file": "beta.spec.mjs",
+      "title": "unsolved feedback and deliberate abandonment are independent of ordinary navigation",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 7394
+        }
+      ]
+    },
+    {
+      "file": "beta.spec.mjs",
+      "title": "abandonment feedback correction resumes one preserved phase history (reload=false)",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 12825
+        }
+      ]
+    },
+    {
+      "file": "beta.spec.mjs",
+      "title": "abandonment feedback correction resumes one preserved phase history (reload=true)",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 14107
+        }
+      ]
+    },
+    {
+      "file": "beta.spec.mjs",
+      "title": "solved beta counters stay frozen while ordinary game help and new phase counters remain independent",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 12848
+        }
+      ]
+    },
+    {
+      "file": "beta.spec.mjs",
+      "title": "timer persists reload and manual pause, excludes solved reopening, and never double counts tabs",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 8427
+        }
+      ]
+    },
+    {
+      "file": "beta.spec.mjs",
+      "title": "background time and 15 minute inactivity stop; explicit interaction resumes",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 3262
+        }
+      ]
+    },
+    {
+      "file": "beta.spec.mjs",
+      "title": "inactivity resume counts only after a delayed native Web Lock grant",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 3973
+        }
+      ]
+    },
+    {
+      "file": "beta.spec.mjs",
+      "title": "revision and catalog removal keep distinct records in export",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 7456
+        }
+      ]
+    },
+    {
+      "file": "beta.spec.mjs",
+      "title": "storage quota shows a truthful warning and still exports in-page feedback",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 1539
+        }
+      ]
+    },
+    {
+      "file": "beta.spec.mjs",
+      "title": "storage disabled shows a truthful warning and still exports in-page feedback",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 1326
+        }
+      ]
+    },
+    {
+      "file": "beta.spec.mjs",
+      "title": "subdirectory deployment resolves links, rules, catalog, game modules and export",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 8549
+        }
+      ]
+    },
+    {
+      "file": "beta.spec.mjs",
+      "title": "unknown direct links fail visibly without silently selecting another puzzle",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 953
+        }
+      ]
+    },
+    {
+      "file": "beta.spec.mjs",
+      "title": "independent custom result text survives the existing public schema and beta transport",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 3365
+        }
+      ]
+    },
+    {
+      "file": "beta.spec.mjs",
+      "title": "an in-game quota failure retains voluntarily saved feedback for immediate export",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 3869
+        }
+      ]
+    },
+    {
+      "file": "beta.spec.mjs",
+      "title": "multiple tabs share one timer and an old solved view cannot count a new phase",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 6811
+        }
+      ]
+    },
+    {
+      "file": "beta.spec.mjs",
+      "title": "feedback waits for the final catalog render before editing the intended version",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 4255
+        }
+      ]
+    },
+    {
+      "file": "beta.spec.mjs",
+      "title": "initial delayed lock grant accounts a partial first tick and flushes all owned time",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 3498
+        }
+      ]
+    },
+    {
+      "file": "beta.spec.mjs",
+      "title": "community pool offers all fifteen freely and retains optional ratings and experience in the download",
+      "project": "mobile-chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 15620
+        }
+      ]
+    },
+    {
+      "file": "beta.spec.mjs",
+      "title": "community solution dialog archives fun and style on replay without changing its route",
+      "project": "mobile-chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 9199
+        }
+      ]
+    },
+    {
+      "file": "beta.spec.mjs",
+      "title": "landing shows only the catalog, readable shared rules, and exports general-only feedback",
+      "project": "mobile-chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 3331
+        }
+      ]
+    },
+    {
+      "file": "beta.spec.mjs",
+      "title": "selection, direct links, switch and reload retain separate saves and update cell registry",
+      "project": "mobile-chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 11019
+        }
+      ]
+    },
+    {
+      "file": "beta.spec.mjs",
+      "title": "wrong route opens a neutral modal with focus containment and returns focus after Escape",
+      "project": "mobile-chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 7085
+        }
+      ]
+    },
+    {
+      "file": "beta.spec.mjs",
+      "title": "success persists across reset, feedback can be edited, replay archives earlier feedback",
+      "project": "mobile-chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 10948
+        }
+      ]
+    },
+    {
+      "file": "beta.spec.mjs",
+      "title": "unsolved feedback and deliberate abandonment are independent of ordinary navigation",
+      "project": "mobile-chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 8210
+        }
+      ]
+    },
+    {
+      "file": "beta.spec.mjs",
+      "title": "abandonment feedback correction resumes one preserved phase history (reload=false)",
+      "project": "mobile-chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 9000
+        }
+      ]
+    },
+    {
+      "file": "beta.spec.mjs",
+      "title": "abandonment feedback correction resumes one preserved phase history (reload=true)",
+      "project": "mobile-chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 12823
+        }
+      ]
+    },
+    {
+      "file": "beta.spec.mjs",
+      "title": "solved beta counters stay frozen while ordinary game help and new phase counters remain independent",
+      "project": "mobile-chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 12739
+        }
+      ]
+    },
+    {
+      "file": "beta.spec.mjs",
+      "title": "timer persists reload and manual pause, excludes solved reopening, and never double counts tabs",
+      "project": "mobile-chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 8453
+        }
+      ]
+    },
+    {
+      "file": "beta.spec.mjs",
+      "title": "background time and 15 minute inactivity stop; explicit interaction resumes",
+      "project": "mobile-chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 3933
+        }
+      ]
+    },
+    {
+      "file": "beta.spec.mjs",
+      "title": "inactivity resume counts only after a delayed native Web Lock grant",
+      "project": "mobile-chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 4388
+        }
+      ]
+    },
+    {
+      "file": "beta.spec.mjs",
+      "title": "revision and catalog removal keep distinct records in export",
+      "project": "mobile-chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 6759
+        }
+      ]
+    },
+    {
+      "file": "beta.spec.mjs",
+      "title": "storage quota shows a truthful warning and still exports in-page feedback",
+      "project": "mobile-chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 1722
+        }
+      ]
+    },
+    {
+      "file": "beta.spec.mjs",
+      "title": "storage disabled shows a truthful warning and still exports in-page feedback",
+      "project": "mobile-chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 1536
+        }
+      ]
+    },
+    {
+      "file": "beta.spec.mjs",
+      "title": "subdirectory deployment resolves links, rules, catalog, game modules and export",
+      "project": "mobile-chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 8224
+        }
+      ]
+    },
+    {
+      "file": "beta.spec.mjs",
+      "title": "unknown direct links fail visibly without silently selecting another puzzle",
+      "project": "mobile-chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 1282
+        }
+      ]
+    },
+    {
+      "file": "beta.spec.mjs",
+      "title": "independent custom result text survives the existing public schema and beta transport",
+      "project": "mobile-chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 4473
+        }
+      ]
+    },
+    {
+      "file": "beta.spec.mjs",
+      "title": "an in-game quota failure retains voluntarily saved feedback for immediate export",
+      "project": "mobile-chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 4184
+        }
+      ]
+    },
+    {
+      "file": "beta.spec.mjs",
+      "title": "multiple tabs share one timer and an old solved view cannot count a new phase",
+      "project": "mobile-chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 8308
+        }
+      ]
+    },
+    {
+      "file": "beta.spec.mjs",
+      "title": "feedback waits for the final catalog render before editing the intended version",
+      "project": "mobile-chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 4408
+        }
+      ]
+    },
+    {
+      "file": "beta.spec.mjs",
+      "title": "initial delayed lock grant accounts a partial first tick and flushes all owned time",
+      "project": "mobile-chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 2474
+        }
+      ]
+    },
+    {
+      "file": "beta.spec.mjs",
+      "title": "community pool offers all fifteen freely and retains optional ratings and experience in the download",
+      "project": "webkit-desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 23752
+        }
+      ]
+    },
+    {
+      "file": "beta.spec.mjs",
+      "title": "community solution dialog archives fun and style on replay without changing its route",
+      "project": "webkit-desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 17618
+        }
+      ]
+    },
+    {
+      "file": "beta.spec.mjs",
+      "title": "landing shows only the catalog, readable shared rules, and exports general-only feedback",
+      "project": "webkit-desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 5572
+        }
+      ]
+    },
+    {
+      "file": "beta.spec.mjs",
+      "title": "selection, direct links, switch and reload retain separate saves and update cell registry",
+      "project": "webkit-desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 15879
+        }
+      ]
+    },
+    {
+      "file": "beta.spec.mjs",
+      "title": "wrong route opens a neutral modal with focus containment and returns focus after Escape",
+      "project": "webkit-desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 8573
+        }
+      ]
+    },
+    {
+      "file": "beta.spec.mjs",
+      "title": "success persists across reset, feedback can be edited, replay archives earlier feedback",
+      "project": "webkit-desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 20233
+        }
+      ]
+    },
+    {
+      "file": "beta.spec.mjs",
+      "title": "unsolved feedback and deliberate abandonment are independent of ordinary navigation",
+      "project": "webkit-desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 14795
+        }
+      ]
+    },
+    {
+      "file": "beta.spec.mjs",
+      "title": "abandonment feedback correction resumes one preserved phase history (reload=false)",
+      "project": "webkit-desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 25999
+        }
+      ]
+    },
+    {
+      "file": "beta.spec.mjs",
+      "title": "abandonment feedback correction resumes one preserved phase history (reload=true)",
+      "project": "webkit-desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 28964
+        }
+      ]
+    },
+    {
+      "file": "beta.spec.mjs",
+      "title": "solved beta counters stay frozen while ordinary game help and new phase counters remain independent",
+      "project": "webkit-desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 27365
+        }
+      ]
+    },
+    {
+      "file": "beta.spec.mjs",
+      "title": "timer persists reload and manual pause, excludes solved reopening, and never double counts tabs",
+      "project": "webkit-desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 17546
+        }
+      ]
+    },
+    {
+      "file": "beta.spec.mjs",
+      "title": "background time and 15 minute inactivity stop; explicit interaction resumes",
+      "project": "webkit-desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 7748
+        }
+      ]
+    },
+    {
+      "file": "beta.spec.mjs",
+      "title": "inactivity resume counts only after a delayed native Web Lock grant",
+      "project": "webkit-desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 7917
+        }
+      ]
+    },
+    {
+      "file": "beta.spec.mjs",
+      "title": "revision and catalog removal keep distinct records in export",
+      "project": "webkit-desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 12663
+        }
+      ]
+    },
+    {
+      "file": "beta.spec.mjs",
+      "title": "storage quota shows a truthful warning and still exports in-page feedback",
+      "project": "webkit-desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 2961
+        }
+      ]
+    },
+    {
+      "file": "beta.spec.mjs",
+      "title": "storage disabled shows a truthful warning and still exports in-page feedback",
+      "project": "webkit-desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 3067
+        }
+      ]
+    },
+    {
+      "file": "beta.spec.mjs",
+      "title": "subdirectory deployment resolves links, rules, catalog, game modules and export",
+      "project": "webkit-desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 11305
+        }
+      ]
+    },
+    {
+      "file": "beta.spec.mjs",
+      "title": "unknown direct links fail visibly without silently selecting another puzzle",
+      "project": "webkit-desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 1526
+        }
+      ]
+    },
+    {
+      "file": "beta.spec.mjs",
+      "title": "independent custom result text survives the existing public schema and beta transport",
+      "project": "webkit-desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 8079
+        }
+      ]
+    },
+    {
+      "file": "beta.spec.mjs",
+      "title": "an in-game quota failure retains voluntarily saved feedback for immediate export",
+      "project": "webkit-desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 9028
+        }
+      ]
+    },
+    {
+      "file": "beta.spec.mjs",
+      "title": "multiple tabs share one timer and an old solved view cannot count a new phase",
+      "project": "webkit-desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 14852
+        }
+      ]
+    },
+    {
+      "file": "beta.spec.mjs",
+      "title": "feedback waits for the final catalog render before editing the intended version",
+      "project": "webkit-desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 7805
+        }
+      ]
+    },
+    {
+      "file": "beta.spec.mjs",
+      "title": "initial delayed lock grant accounts a partial first tick and flushes all owned time",
+      "project": "webkit-desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 5731
+        }
+      ]
+    },
+    {
+      "file": "beta.spec.mjs",
+      "title": "community pool offers all fifteen freely and retains optional ratings and experience in the download",
+      "project": "webkit-mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 8244
+        }
+      ]
+    },
+    {
+      "file": "beta.spec.mjs",
+      "title": "community solution dialog archives fun and style on replay without changing its route",
+      "project": "webkit-mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 6103
+        }
+      ]
+    },
+    {
+      "file": "beta.spec.mjs",
+      "title": "landing shows only the catalog, readable shared rules, and exports general-only feedback",
+      "project": "webkit-mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 3181
+        }
+      ]
+    },
+    {
+      "file": "beta.spec.mjs",
+      "title": "selection, direct links, switch and reload retain separate saves and update cell registry",
+      "project": "webkit-mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 10470
+        }
+      ]
+    },
+    {
+      "file": "beta.spec.mjs",
+      "title": "wrong route opens a neutral modal with focus containment and returns focus after Escape",
+      "project": "webkit-mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 4510
+        }
+      ]
+    },
+    {
+      "file": "beta.spec.mjs",
+      "title": "success persists across reset, feedback can be edited, replay archives earlier feedback",
+      "project": "webkit-mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 10886
+        }
+      ]
+    },
+    {
+      "file": "beta.spec.mjs",
+      "title": "unsolved feedback and deliberate abandonment are independent of ordinary navigation",
+      "project": "webkit-mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 7496
+        }
+      ]
+    },
+    {
+      "file": "beta.spec.mjs",
+      "title": "abandonment feedback correction resumes one preserved phase history (reload=false)",
+      "project": "webkit-mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 10375
+        }
+      ]
+    },
+    {
+      "file": "beta.spec.mjs",
+      "title": "abandonment feedback correction resumes one preserved phase history (reload=true)",
+      "project": "webkit-mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 11299
+        }
+      ]
+    },
+    {
+      "file": "beta.spec.mjs",
+      "title": "solved beta counters stay frozen while ordinary game help and new phase counters remain independent",
+      "project": "webkit-mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 7330
+        }
+      ]
+    },
+    {
+      "file": "beta.spec.mjs",
+      "title": "timer persists reload and manual pause, excludes solved reopening, and never double counts tabs",
+      "project": "webkit-mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 6144
+        }
+      ]
+    },
+    {
+      "file": "beta.spec.mjs",
+      "title": "background time and 15 minute inactivity stop; explicit interaction resumes",
+      "project": "webkit-mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 3345
+        }
+      ]
+    },
+    {
+      "file": "beta.spec.mjs",
+      "title": "inactivity resume counts only after a delayed native Web Lock grant",
+      "project": "webkit-mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 3654
+        }
+      ]
+    },
+    {
+      "file": "beta.spec.mjs",
+      "title": "revision and catalog removal keep distinct records in export",
+      "project": "webkit-mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 4262
+        }
+      ]
+    },
+    {
+      "file": "beta.spec.mjs",
+      "title": "storage quota shows a truthful warning and still exports in-page feedback",
+      "project": "webkit-mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 1058
+        }
+      ]
+    },
+    {
+      "file": "beta.spec.mjs",
+      "title": "storage disabled shows a truthful warning and still exports in-page feedback",
+      "project": "webkit-mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 993
+        }
+      ]
+    },
+    {
+      "file": "beta.spec.mjs",
+      "title": "subdirectory deployment resolves links, rules, catalog, game modules and export",
+      "project": "webkit-mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 4015
+        }
+      ]
+    },
+    {
+      "file": "beta.spec.mjs",
+      "title": "unknown direct links fail visibly without silently selecting another puzzle",
+      "project": "webkit-mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 789
+        }
+      ]
+    },
+    {
+      "file": "beta.spec.mjs",
+      "title": "independent custom result text survives the existing public schema and beta transport",
+      "project": "webkit-mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 2782
+        }
+      ]
+    },
+    {
+      "file": "beta.spec.mjs",
+      "title": "an in-game quota failure retains voluntarily saved feedback for immediate export",
+      "project": "webkit-mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 2379
+        }
+      ]
+    },
+    {
+      "file": "beta.spec.mjs",
+      "title": "multiple tabs share one timer and an old solved view cannot count a new phase",
+      "project": "webkit-mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 5613
+        }
+      ]
+    },
+    {
+      "file": "beta.spec.mjs",
+      "title": "feedback waits for the final catalog render before editing the intended version",
+      "project": "webkit-mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 2650
+        }
+      ]
+    },
+    {
+      "file": "beta.spec.mjs",
+      "title": "initial delayed lock grant accounts a partial first tick and flushes all owned time",
+      "project": "webkit-mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 2452
+        }
+      ]
+    },
+    {
+      "file": "k-final-route.spec.mjs",
+      "title": "hour selection changes only direction pigment and number emphasis; radar and base are stable",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 8150
+        }
+      ]
+    },
+    {
+      "file": "k-final-route.spec.mjs",
+      "title": "SVG paint order protects radar and game information, with transparent decorative hit targets",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 5291
+        }
+      ]
+    },
+    {
+      "file": "k-final-route.spec.mjs",
+      "title": "route editing, blocked cells, keyboard focus, undo and restoration remain intact",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 7230
+        }
+      ]
+    },
+    {
+      "file": "k-final-route.spec.mjs",
+      "title": "visual K-final straight-first",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 3146
+        }
+      ]
+    },
+    {
+      "file": "k-final-route.spec.mjs",
+      "title": "visual K-final turns-middle-radar",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 2642
+        }
+      ]
+    },
+    {
+      "file": "k-final-route.spec.mjs",
+      "title": "visual K-final six-first",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 2982
+        }
+      ]
+    },
+    {
+      "file": "k-final-route.spec.mjs",
+      "title": "visual K-final six-middle-dense",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 3263
+        }
+      ]
+    },
+    {
+      "file": "k-final-route.spec.mjs",
+      "title": "visual K-final six-last-no-numbers",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 3129
+        }
+      ]
+    },
+    {
+      "file": "k-final-route.spec.mjs",
+      "title": "visual K-final six-last-no-radar",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 2645
+        }
+      ]
+    },
+    {
+      "file": "k-final-route.spec.mjs",
+      "title": "visual K-final six-middle-paper",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 3189
+        }
+      ]
+    },
+    {
+      "file": "k-final-route.spec.mjs",
+      "title": "visual K-final six-middle-zoom",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 3463
+        }
+      ]
+    },
+    {
+      "file": "k-final-route.spec.mjs",
+      "title": "hour selection changes only direction pigment and number emphasis; radar and base are stable",
+      "project": "mobile-chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 7707
+        }
+      ]
+    },
+    {
+      "file": "k-final-route.spec.mjs",
+      "title": "SVG paint order protects radar and game information, with transparent decorative hit targets",
+      "project": "mobile-chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 5122
+        }
+      ]
+    },
+    {
+      "file": "k-final-route.spec.mjs",
+      "title": "route editing, blocked cells, keyboard focus, undo and restoration remain intact",
+      "project": "mobile-chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 8882
+        }
+      ]
+    },
+    {
+      "file": "k-final-route.spec.mjs",
+      "title": "visual K-final straight-first",
+      "project": "mobile-chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 5646
+        }
+      ]
+    },
+    {
+      "file": "k-final-route.spec.mjs",
+      "title": "visual K-final turns-middle-radar",
+      "project": "mobile-chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 3276
+        }
+      ]
+    },
+    {
+      "file": "k-final-route.spec.mjs",
+      "title": "visual K-final six-first",
+      "project": "mobile-chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 3484
+        }
+      ]
+    },
+    {
+      "file": "k-final-route.spec.mjs",
+      "title": "visual K-final six-middle-dense",
+      "project": "mobile-chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 3188
+        }
+      ]
+    },
+    {
+      "file": "k-final-route.spec.mjs",
+      "title": "visual K-final six-last-no-numbers",
+      "project": "mobile-chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 3839
+        }
+      ]
+    },
+    {
+      "file": "k-final-route.spec.mjs",
+      "title": "visual K-final six-last-no-radar",
+      "project": "mobile-chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 3769
+        }
+      ]
+    },
+    {
+      "file": "k-final-route.spec.mjs",
+      "title": "visual K-final six-middle-paper",
+      "project": "mobile-chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 3930
+        }
+      ]
+    },
+    {
+      "file": "k-final-route.spec.mjs",
+      "title": "visual K-final six-middle-zoom",
+      "project": "mobile-chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 4821
+        }
+      ]
+    },
+    {
+      "file": "k-final-route.spec.mjs",
+      "title": "hour selection changes only direction pigment and number emphasis; radar and base are stable",
+      "project": "webkit-desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 13043
+        }
+      ]
+    },
+    {
+      "file": "k-final-route.spec.mjs",
+      "title": "SVG paint order protects radar and game information, with transparent decorative hit targets",
+      "project": "webkit-desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 8445
+        }
+      ]
+    },
+    {
+      "file": "k-final-route.spec.mjs",
+      "title": "route editing, blocked cells, keyboard focus, undo and restoration remain intact",
+      "project": "webkit-desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 10416
+        }
+      ]
+    },
+    {
+      "file": "k-final-route.spec.mjs",
+      "title": "visual K-final straight-first",
+      "project": "webkit-desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 6354
+        }
+      ]
+    },
+    {
+      "file": "k-final-route.spec.mjs",
+      "title": "visual K-final turns-middle-radar",
+      "project": "webkit-desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 6818
+        }
+      ]
+    },
+    {
+      "file": "k-final-route.spec.mjs",
+      "title": "visual K-final six-first",
+      "project": "webkit-desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 8870
+        }
+      ]
+    },
+    {
+      "file": "k-final-route.spec.mjs",
+      "title": "visual K-final six-middle-dense",
+      "project": "webkit-desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 7789
+        }
+      ]
+    },
+    {
+      "file": "k-final-route.spec.mjs",
+      "title": "visual K-final six-last-no-numbers",
+      "project": "webkit-desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 7422
+        }
+      ]
+    },
+    {
+      "file": "k-final-route.spec.mjs",
+      "title": "visual K-final six-last-no-radar",
+      "project": "webkit-desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 6605
+        }
+      ]
+    },
+    {
+      "file": "k-final-route.spec.mjs",
+      "title": "visual K-final six-middle-paper",
+      "project": "webkit-desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 6012
+        }
+      ]
+    },
+    {
+      "file": "k-final-route.spec.mjs",
+      "title": "visual K-final six-middle-zoom",
+      "project": "webkit-desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 6414
+        }
+      ]
+    },
+    {
+      "file": "k-final-route.spec.mjs",
+      "title": "hour selection changes only direction pigment and number emphasis; radar and base are stable",
+      "project": "webkit-mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 5188
+        }
+      ]
+    },
+    {
+      "file": "k-final-route.spec.mjs",
+      "title": "SVG paint order protects radar and game information, with transparent decorative hit targets",
+      "project": "webkit-mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 3049
+        }
+      ]
+    },
+    {
+      "file": "k-final-route.spec.mjs",
+      "title": "route editing, blocked cells, keyboard focus, undo and restoration remain intact",
+      "project": "webkit-mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 4030
+        }
+      ]
+    },
+    {
+      "file": "k-final-route.spec.mjs",
+      "title": "visual K-final straight-first",
+      "project": "webkit-mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 2240
+        }
+      ]
+    },
+    {
+      "file": "k-final-route.spec.mjs",
+      "title": "visual K-final turns-middle-radar",
+      "project": "webkit-mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 1943
+        }
+      ]
+    },
+    {
+      "file": "k-final-route.spec.mjs",
+      "title": "visual K-final six-first",
+      "project": "webkit-mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 1809
+        }
+      ]
+    },
+    {
+      "file": "k-final-route.spec.mjs",
+      "title": "visual K-final six-middle-dense",
+      "project": "webkit-mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 2332
+        }
+      ]
+    },
+    {
+      "file": "k-final-route.spec.mjs",
+      "title": "visual K-final six-last-no-numbers",
+      "project": "webkit-mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 2243
+        }
+      ]
+    },
+    {
+      "file": "k-final-route.spec.mjs",
+      "title": "visual K-final six-last-no-radar",
+      "project": "webkit-mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 2126
+        }
+      ]
+    },
+    {
+      "file": "k-final-route.spec.mjs",
+      "title": "visual K-final six-middle-paper",
+      "project": "webkit-mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 1940
+        }
+      ]
+    },
+    {
+      "file": "k-final-route.spec.mjs",
+      "title": "visual K-final six-middle-zoom",
+      "project": "webkit-mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 1955
+        }
+      ]
+    },
+    {
+      "file": "long-clue.spec.mjs",
+      "title": "long clue text stays readable below the page controls at narrow widths",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 3806
+        }
+      ]
+    },
+    {
+      "file": "long-clue.spec.mjs",
+      "title": "long clue text stays readable below the page controls at narrow widths",
+      "project": "mobile-chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 6487
+        }
+      ]
+    },
+    {
+      "file": "long-clue.spec.mjs",
+      "title": "long clue text stays readable below the page controls at narrow widths",
+      "project": "webkit-desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 5197
+        }
+      ]
+    },
+    {
+      "file": "long-clue.spec.mjs",
+      "title": "long clue text stays readable below the page controls at narrow widths",
+      "project": "webkit-mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 1895
+        }
+      ]
+    },
+    {
+      "file": "multihex-radar.spec.mjs",
+      "title": "each blocked multihex cell selects the full footprint with correct near and far distances",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 5732
+        }
+      ]
+    },
+    {
+      "file": "multihex-radar.spec.mjs",
+      "title": "passable multihex objects use the same footprint semantics",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 5659
+        }
+      ]
+    },
+    {
+      "file": "multihex-radar.spec.mjs",
+      "title": "adjacent instances with identical artwork and names remain separate radar sources",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 6735
+        }
+      ]
+    },
+    {
+      "file": "multihex-radar.spec.mjs",
+      "title": "singlehex land, singlehex passable objects and plain sea keep point distances",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 5576
+        }
+      ]
+    },
+    {
+      "file": "multihex-radar.spec.mjs",
+      "title": "keyboard selection, reload, editing, undo and switching radar off retain the full footprint",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 8867
+        }
+      ]
+    },
+    {
+      "file": "multihex-radar.spec.mjs",
+      "title": "each blocked multihex cell selects the full footprint with correct near and far distances",
+      "project": "mobile-chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 7267
+        }
+      ]
+    },
+    {
+      "file": "multihex-radar.spec.mjs",
+      "title": "passable multihex objects use the same footprint semantics",
+      "project": "mobile-chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 6922
+        }
+      ]
+    },
+    {
+      "file": "multihex-radar.spec.mjs",
+      "title": "adjacent instances with identical artwork and names remain separate radar sources",
+      "project": "mobile-chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 7354
+        }
+      ]
+    },
+    {
+      "file": "multihex-radar.spec.mjs",
+      "title": "singlehex land, singlehex passable objects and plain sea keep point distances",
+      "project": "mobile-chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 6361
+        }
+      ]
+    },
+    {
+      "file": "multihex-radar.spec.mjs",
+      "title": "keyboard selection, reload, editing, undo and switching radar off retain the full footprint",
+      "project": "mobile-chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 8054
+        }
+      ]
+    },
+    {
+      "file": "multihex-radar.spec.mjs",
+      "title": "each blocked multihex cell selects the full footprint with correct near and far distances",
+      "project": "webkit-desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 11479
+        }
+      ]
+    },
+    {
+      "file": "multihex-radar.spec.mjs",
+      "title": "passable multihex objects use the same footprint semantics",
+      "project": "webkit-desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 9398
+        }
+      ]
+    },
+    {
+      "file": "multihex-radar.spec.mjs",
+      "title": "adjacent instances with identical artwork and names remain separate radar sources",
+      "project": "webkit-desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 14166
+        }
+      ]
+    },
+    {
+      "file": "multihex-radar.spec.mjs",
+      "title": "singlehex land, singlehex passable objects and plain sea keep point distances",
+      "project": "webkit-desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 12028
+        }
+      ]
+    },
+    {
+      "file": "multihex-radar.spec.mjs",
+      "title": "keyboard selection, reload, editing, undo and switching radar off retain the full footprint",
+      "project": "webkit-desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 18439
+        }
+      ]
+    },
+    {
+      "file": "multihex-radar.spec.mjs",
+      "title": "each blocked multihex cell selects the full footprint with correct near and far distances",
+      "project": "webkit-mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 2509
+        }
+      ]
+    },
+    {
+      "file": "multihex-radar.spec.mjs",
+      "title": "passable multihex objects use the same footprint semantics",
+      "project": "webkit-mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 2088
+        }
+      ]
+    },
+    {
+      "file": "multihex-radar.spec.mjs",
+      "title": "adjacent instances with identical artwork and names remain separate radar sources",
+      "project": "webkit-mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 3087
+        }
+      ]
+    },
+    {
+      "file": "multihex-radar.spec.mjs",
+      "title": "singlehex land, singlehex passable objects and plain sea keep point distances",
+      "project": "webkit-mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 2640
+        }
+      ]
+    },
+    {
+      "file": "multihex-radar.spec.mjs",
+      "title": "keyboard selection, reload, editing, undo and switching radar off retain the full footprint",
+      "project": "webkit-mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 3571
+        }
+      ]
+    },
+    {
+      "file": "place-references.spec.mjs",
+      "title": "initial clue shows exactly its explicit places on first start and saved-game reload",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 5085
+        }
+      ]
+    },
+    {
+      "file": "place-references.spec.mjs",
+      "title": "navigation replaces references, checkboxes do not retrigger, and a clue without references clears immediately",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 3681
+        }
+      ]
+    },
+    {
+      "file": "place-references.spec.mjs",
+      "title": "manual action shows each named instance once, including passable hexes, excludes unnamed and flavor art",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 5181
+        }
+      ]
+    },
+    {
+      "file": "place-references.spec.mjs",
+      "title": "independent paper and ink phases share a clock and finish at 4.9 seconds",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 3583
+        }
+      ]
+    },
+    {
+      "file": "place-references.spec.mjs",
+      "title": "natural 4.9-second tracks finish and their delivered completion removes the overlay",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 7510
+        }
+      ]
+    },
+    {
+      "file": "place-references.spec.mjs",
+      "title": "rapid manual and clue triggers replace one animation and restart its complete lifetime",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 11349
+        }
+      ]
+    },
+    {
+      "file": "place-references.spec.mjs",
+      "title": "reduced motion is immediate but still expires and does not retrigger on ordinary renders",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 7627
+        }
+      ]
+    },
+    {
+      "file": "place-references.spec.mjs",
+      "title": "overlay passes pointer and keyboard operations through, preserves route, radar, marks, undo and persistence",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 5238
+        }
+      ]
+    },
+    {
+      "file": "place-references.spec.mjs",
+      "title": "land receives subdued mouse hover and remains blocked except for radar origins",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 5040
+        }
+      ]
+    },
+    {
+      "file": "place-references.spec.mjs",
+      "title": "puzzle selection cancels old labels and starts the new initial clue, including saved state",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 6047
+        }
+      ]
+    },
+    {
+      "file": "place-references.spec.mjs",
+      "title": "touch swipe replaces the displayed hint references without marking or checking a clue",
+      "project": "chromium",
+      "status": "skipped",
+      "results": [
+        {
+          "status": "skipped",
+          "retry": 0,
+          "durationMs": 294
+        }
+      ]
+    },
+    {
+      "file": "place-references.spec.mjs",
+      "title": "start inner glow is unique, clipped to illustrated start hex, and below route and interaction ink",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 4059
+        }
+      ]
+    },
+    {
+      "file": "place-references.spec.mjs",
+      "title": "square accessible X action fits all existing responsive action rows",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 6553
+        }
+      ]
+    },
+    {
+      "file": "place-references.spec.mjs",
+      "title": "redraws preserve animation identity and long names fit organic paper in all three visual phases",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 7566
+        }
+      ]
+    },
+    {
+      "file": "place-references.spec.mjs",
+      "title": "a multihex place containing the start keeps its complete footprint and regular style",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 3425
+        }
+      ]
+    },
+    {
+      "file": "place-references.spec.mjs",
+      "title": "initial clue shows exactly its explicit places on first start and saved-game reload",
+      "project": "mobile-chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 4393
+        }
+      ]
+    },
+    {
+      "file": "place-references.spec.mjs",
+      "title": "navigation replaces references, checkboxes do not retrigger, and a clue without references clears immediately",
+      "project": "mobile-chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 3625
+        }
+      ]
+    },
+    {
+      "file": "place-references.spec.mjs",
+      "title": "manual action shows each named instance once, including passable hexes, excludes unnamed and flavor art",
+      "project": "mobile-chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 4921
+        }
+      ]
+    },
+    {
+      "file": "place-references.spec.mjs",
+      "title": "independent paper and ink phases share a clock and finish at 4.9 seconds",
+      "project": "mobile-chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 3953
+        }
+      ]
+    },
+    {
+      "file": "place-references.spec.mjs",
+      "title": "natural 4.9-second tracks finish and their delivered completion removes the overlay",
+      "project": "mobile-chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 7542
+        }
+      ]
+    },
+    {
+      "file": "place-references.spec.mjs",
+      "title": "rapid manual and clue triggers replace one animation and restart its complete lifetime",
+      "project": "mobile-chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 11805
+        }
+      ]
+    },
+    {
+      "file": "place-references.spec.mjs",
+      "title": "reduced motion is immediate but still expires and does not retrigger on ordinary renders",
+      "project": "mobile-chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 7781
+        }
+      ]
+    },
+    {
+      "file": "place-references.spec.mjs",
+      "title": "overlay passes pointer and keyboard operations through, preserves route, radar, marks, undo and persistence",
+      "project": "mobile-chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 6312
+        }
+      ]
+    },
+    {
+      "file": "place-references.spec.mjs",
+      "title": "land receives subdued mouse hover and remains blocked except for radar origins",
+      "project": "mobile-chromium",
+      "status": "skipped",
+      "results": [
+        {
+          "status": "skipped",
+          "retry": 0,
+          "durationMs": 358
+        }
+      ]
+    },
+    {
+      "file": "place-references.spec.mjs",
+      "title": "puzzle selection cancels old labels and starts the new initial clue, including saved state",
+      "project": "mobile-chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 5775
+        }
+      ]
+    },
+    {
+      "file": "place-references.spec.mjs",
+      "title": "touch swipe replaces the displayed hint references without marking or checking a clue",
+      "project": "mobile-chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 3117
+        }
+      ]
+    },
+    {
+      "file": "place-references.spec.mjs",
+      "title": "start inner glow is unique, clipped to illustrated start hex, and below route and interaction ink",
+      "project": "mobile-chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 3992
+        }
+      ]
+    },
+    {
+      "file": "place-references.spec.mjs",
+      "title": "square accessible X action fits all existing responsive action rows",
+      "project": "mobile-chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 9407
+        }
+      ]
+    },
+    {
+      "file": "place-references.spec.mjs",
+      "title": "redraws preserve animation identity and long names fit organic paper in all three visual phases",
+      "project": "mobile-chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 8696
+        }
+      ]
+    },
+    {
+      "file": "place-references.spec.mjs",
+      "title": "a multihex place containing the start keeps its complete footprint and regular style",
+      "project": "mobile-chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 3716
+        }
+      ]
+    },
+    {
+      "file": "place-references.spec.mjs",
+      "title": "initial clue shows exactly its explicit places on first start and saved-game reload",
+      "project": "webkit-desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 8150
+        }
+      ]
+    },
+    {
+      "file": "place-references.spec.mjs",
+      "title": "navigation replaces references, checkboxes do not retrigger, and a clue without references clears immediately",
+      "project": "webkit-desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 8319
+        }
+      ]
+    },
+    {
+      "file": "place-references.spec.mjs",
+      "title": "manual action shows each named instance once, including passable hexes, excludes unnamed and flavor art",
+      "project": "webkit-desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 9108
+        }
+      ]
+    },
+    {
+      "file": "place-references.spec.mjs",
+      "title": "independent paper and ink phases share a clock and finish at 4.9 seconds",
+      "project": "webkit-desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 5921
+        }
+      ]
+    },
+    {
+      "file": "place-references.spec.mjs",
+      "title": "natural 4.9-second tracks finish and their delivered completion removes the overlay",
+      "project": "webkit-desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 9640
+        }
+      ]
+    },
+    {
+      "file": "place-references.spec.mjs",
+      "title": "rapid manual and clue triggers replace one animation and restart its complete lifetime",
+      "project": "webkit-desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 19468
+        }
+      ]
+    },
+    {
+      "file": "place-references.spec.mjs",
+      "title": "reduced motion is immediate but still expires and does not retrigger on ordinary renders",
+      "project": "webkit-desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 10696
+        }
+      ]
+    },
+    {
+      "file": "place-references.spec.mjs",
+      "title": "overlay passes pointer and keyboard operations through, preserves route, radar, marks, undo and persistence",
+      "project": "webkit-desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 14877
+        }
+      ]
+    },
+    {
+      "file": "place-references.spec.mjs",
+      "title": "land receives subdued mouse hover and remains blocked except for radar origins",
+      "project": "webkit-desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 10340
+        }
+      ]
+    },
+    {
+      "file": "place-references.spec.mjs",
+      "title": "puzzle selection cancels old labels and starts the new initial clue, including saved state",
+      "project": "webkit-desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 11920
+        }
+      ]
+    },
+    {
+      "file": "place-references.spec.mjs",
+      "title": "touch swipe replaces the displayed hint references without marking or checking a clue",
+      "project": "webkit-desktop",
+      "status": "skipped",
+      "results": [
+        {
+          "status": "skipped",
+          "retry": 0,
+          "durationMs": 842
+        }
+      ]
+    },
+    {
+      "file": "place-references.spec.mjs",
+      "title": "start inner glow is unique, clipped to illustrated start hex, and below route and interaction ink",
+      "project": "webkit-desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 8760
+        }
+      ]
+    },
+    {
+      "file": "place-references.spec.mjs",
+      "title": "square accessible X action fits all existing responsive action rows",
+      "project": "webkit-desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 11151
+        }
+      ]
+    },
+    {
+      "file": "place-references.spec.mjs",
+      "title": "redraws preserve animation identity and long names fit organic paper in all three visual phases",
+      "project": "webkit-desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 16335
+        }
+      ]
+    },
+    {
+      "file": "place-references.spec.mjs",
+      "title": "a multihex place containing the start keeps its complete footprint and regular style",
+      "project": "webkit-desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 7436
+        }
+      ]
+    },
+    {
+      "file": "place-references.spec.mjs",
+      "title": "initial clue shows exactly its explicit places on first start and saved-game reload",
+      "project": "webkit-mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 2069
+        }
+      ]
+    },
+    {
+      "file": "place-references.spec.mjs",
+      "title": "navigation replaces references, checkboxes do not retrigger, and a clue without references clears immediately",
+      "project": "webkit-mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 1749
+        }
+      ]
+    },
+    {
+      "file": "place-references.spec.mjs",
+      "title": "manual action shows each named instance once, including passable hexes, excludes unnamed and flavor art",
+      "project": "webkit-mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 2531
+        }
+      ]
+    },
+    {
+      "file": "place-references.spec.mjs",
+      "title": "independent paper and ink phases share a clock and finish at 4.9 seconds",
+      "project": "webkit-mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 1654
+        }
+      ]
+    },
+    {
+      "file": "place-references.spec.mjs",
+      "title": "natural 4.9-second tracks finish and their delivered completion removes the overlay",
+      "project": "webkit-mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 6250
+        }
+      ]
+    },
+    {
+      "file": "place-references.spec.mjs",
+      "title": "rapid manual and clue triggers replace one animation and restart its complete lifetime",
+      "project": "webkit-mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 9503
+        }
+      ]
+    },
+    {
+      "file": "place-references.spec.mjs",
+      "title": "reduced motion is immediate but still expires and does not retrigger on ordinary renders",
+      "project": "webkit-mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 7441
+        }
+      ]
+    },
+    {
+      "file": "place-references.spec.mjs",
+      "title": "overlay passes pointer and keyboard operations through, preserves route, radar, marks, undo and persistence",
+      "project": "webkit-mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 2385
+        }
+      ]
+    },
+    {
+      "file": "place-references.spec.mjs",
+      "title": "land receives subdued mouse hover and remains blocked except for radar origins",
+      "project": "webkit-mobile",
+      "status": "skipped",
+      "results": [
+        {
+          "status": "skipped",
+          "retry": 0,
+          "durationMs": 405
+        }
+      ]
+    },
+    {
+      "file": "place-references.spec.mjs",
+      "title": "puzzle selection cancels old labels and starts the new initial clue, including saved state",
+      "project": "webkit-mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 1950
+        }
+      ]
+    },
+    {
+      "file": "place-references.spec.mjs",
+      "title": "touch swipe replaces the displayed hint references without marking or checking a clue",
+      "project": "webkit-mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 1496
+        }
+      ]
+    },
+    {
+      "file": "place-references.spec.mjs",
+      "title": "start inner glow is unique, clipped to illustrated start hex, and below route and interaction ink",
+      "project": "webkit-mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 1833
+        }
+      ]
+    },
+    {
+      "file": "place-references.spec.mjs",
+      "title": "square accessible X action fits all existing responsive action rows",
+      "project": "webkit-mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 2854
+        }
+      ]
+    },
+    {
+      "file": "place-references.spec.mjs",
+      "title": "redraws preserve animation identity and long names fit organic paper in all three visual phases",
+      "project": "webkit-mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 3855
+        }
+      ]
+    },
+    {
+      "file": "place-references.spec.mjs",
+      "title": "a multihex place containing the start keeps its complete footprint and regular style",
+      "project": "webkit-mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 2016
+        }
+      ]
+    },
+    {
+      "file": "pointer-gesture.spec.mjs",
+      "title": "right mouse button leaves notes and undo unchanged",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 2708
+        }
+      ]
+    },
+    {
+      "file": "pointer-gesture.spec.mjs",
+      "title": "middle mouse button leaves notes and undo unchanged",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 3234
+        }
+      ]
+    },
+    {
+      "file": "pointer-gesture.spec.mjs",
+      "title": "pointercancel ends a marking gesture",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 3048
+        }
+      ]
+    },
+    {
+      "file": "pointer-gesture.spec.mjs",
+      "title": "lostpointercapture ends a marking gesture",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 4647
+        }
+      ]
+    },
+    {
+      "file": "pointer-gesture.spec.mjs",
+      "title": "right mouse button leaves notes and undo unchanged",
+      "project": "mobile-chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 3670
+        }
+      ]
+    },
+    {
+      "file": "pointer-gesture.spec.mjs",
+      "title": "middle mouse button leaves notes and undo unchanged",
+      "project": "mobile-chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 3354
+        }
+      ]
+    },
+    {
+      "file": "pointer-gesture.spec.mjs",
+      "title": "pointercancel ends a marking gesture",
+      "project": "mobile-chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 4234
+        }
+      ]
+    },
+    {
+      "file": "pointer-gesture.spec.mjs",
+      "title": "lostpointercapture ends a marking gesture",
+      "project": "mobile-chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 4324
+        }
+      ]
+    },
+    {
+      "file": "pointer-gesture.spec.mjs",
+      "title": "right mouse button leaves notes and undo unchanged",
+      "project": "webkit-desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 6122
+        }
+      ]
+    },
+    {
+      "file": "pointer-gesture.spec.mjs",
+      "title": "middle mouse button leaves notes and undo unchanged",
+      "project": "webkit-desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 6509
+        }
+      ]
+    },
+    {
+      "file": "pointer-gesture.spec.mjs",
+      "title": "pointercancel ends a marking gesture",
+      "project": "webkit-desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 9245
+        }
+      ]
+    },
+    {
+      "file": "pointer-gesture.spec.mjs",
+      "title": "lostpointercapture ends a marking gesture",
+      "project": "webkit-desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 8849
+        }
+      ]
+    },
+    {
+      "file": "pointer-gesture.spec.mjs",
+      "title": "right mouse button leaves notes and undo unchanged",
+      "project": "webkit-mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 1589
+        }
+      ]
+    },
+    {
+      "file": "pointer-gesture.spec.mjs",
+      "title": "middle mouse button leaves notes and undo unchanged",
+      "project": "webkit-mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 1725
+        }
+      ]
+    },
+    {
+      "file": "pointer-gesture.spec.mjs",
+      "title": "pointercancel ends a marking gesture",
+      "project": "webkit-mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 1820
+        }
+      ]
+    },
+    {
+      "file": "pointer-gesture.spec.mjs",
+      "title": "lostpointercapture ends a marking gesture",
+      "project": "webkit-mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 1931
+        }
+      ]
+    },
+    {
+      "file": "rc2-actions.spec.mjs",
+      "title": "route predecessor, full route, button, undo, reload and origin priority share the same actions",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 8892
+        }
+      ]
+    },
+    {
+      "file": "rc2-actions.spec.mjs",
+      "title": "hover changes beneath a stationary pointer through state renders",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 6817
+        }
+      ]
+    },
+    {
+      "file": "rc2-actions.spec.mjs",
+      "title": "reverse action is tap-only: dragging from or over predecessor never removes it",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 4062
+        }
+      ]
+    },
+    {
+      "file": "rc2-actions.spec.mjs",
+      "title": "reversing a solved route preserves successful beta evidence",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 6713
+        }
+      ]
+    },
+    {
+      "file": "rc2-actions.spec.mjs",
+      "title": "route predecessor, full route, button, undo, reload and origin priority share the same actions",
+      "project": "mobile-chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 7583
+        }
+      ]
+    },
+    {
+      "file": "rc2-actions.spec.mjs",
+      "title": "hover changes beneath a stationary pointer through state renders",
+      "project": "mobile-chromium",
+      "status": "skipped",
+      "results": [
+        {
+          "status": "skipped",
+          "retry": 0,
+          "durationMs": 606
+        }
+      ]
+    },
+    {
+      "file": "rc2-actions.spec.mjs",
+      "title": "reverse action is tap-only: dragging from or over predecessor never removes it",
+      "project": "mobile-chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 4085
+        }
+      ]
+    },
+    {
+      "file": "rc2-actions.spec.mjs",
+      "title": "reversing a solved route preserves successful beta evidence",
+      "project": "mobile-chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 6691
+        }
+      ]
+    },
+    {
+      "file": "rc2-actions.spec.mjs",
+      "title": "route predecessor, full route, button, undo, reload and origin priority share the same actions",
+      "project": "webkit-desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 14684
+        }
+      ]
+    },
+    {
+      "file": "rc2-actions.spec.mjs",
+      "title": "hover changes beneath a stationary pointer through state renders",
+      "project": "webkit-desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 11420
+        }
+      ]
+    },
+    {
+      "file": "rc2-actions.spec.mjs",
+      "title": "reverse action is tap-only: dragging from or over predecessor never removes it",
+      "project": "webkit-desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 6060
+        }
+      ]
+    },
+    {
+      "file": "rc2-actions.spec.mjs",
+      "title": "reversing a solved route preserves successful beta evidence",
+      "project": "webkit-desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 10371
+        }
+      ]
+    },
+    {
+      "file": "rc2-actions.spec.mjs",
+      "title": "route predecessor, full route, button, undo, reload and origin priority share the same actions",
+      "project": "webkit-mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 3916
+        }
+      ]
+    },
+    {
+      "file": "rc2-actions.spec.mjs",
+      "title": "hover changes beneath a stationary pointer through state renders",
+      "project": "webkit-mobile",
+      "status": "skipped",
+      "results": [
+        {
+          "status": "skipped",
+          "retry": 0,
+          "durationMs": 453
+        }
+      ]
+    },
+    {
+      "file": "rc2-actions.spec.mjs",
+      "title": "reverse action is tap-only: dragging from or over predecessor never removes it",
+      "project": "webkit-mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 1864
+        }
+      ]
+    },
+    {
+      "file": "rc2-actions.spec.mjs",
+      "title": "reversing a solved route preserves successful beta evidence",
+      "project": "webkit-mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 3272
+        }
+      ]
+    },
+    {
+      "file": "rc2-columns.spec.mjs",
+      "title": "head, foot, keyboard and all-places share existing waves without editing the map",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 10220
+        }
+      ]
+    },
+    {
+      "file": "rc2-columns.spec.mjs",
+      "title": "native wave lifetime, retrigger and reduced motion return to original opacity",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 11349
+        }
+      ]
+    },
+    {
+      "file": "rc2-columns.spec.mjs",
+      "title": "touch taps on both margins highlight without setting notes",
+      "project": "chromium",
+      "status": "skipped",
+      "results": [
+        {
+          "status": "skipped",
+          "retry": 0,
+          "durationMs": 327
+        }
+      ]
+    },
+    {
+      "file": "rc2-columns.spec.mjs",
+      "title": "head, foot, keyboard and all-places share existing waves without editing the map",
+      "project": "mobile-chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 7530
+        }
+      ]
+    },
+    {
+      "file": "rc2-columns.spec.mjs",
+      "title": "native wave lifetime, retrigger and reduced motion return to original opacity",
+      "project": "mobile-chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 10812
+        }
+      ]
+    },
+    {
+      "file": "rc2-columns.spec.mjs",
+      "title": "touch taps on both margins highlight without setting notes",
+      "project": "mobile-chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 2793
+        }
+      ]
+    },
+    {
+      "file": "rc2-columns.spec.mjs",
+      "title": "head, foot, keyboard and all-places share existing waves without editing the map",
+      "project": "webkit-desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 18706
+        }
+      ]
+    },
+    {
+      "file": "rc2-columns.spec.mjs",
+      "title": "native wave lifetime, retrigger and reduced motion return to original opacity",
+      "project": "webkit-desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 13720
+        }
+      ]
+    },
+    {
+      "file": "rc2-columns.spec.mjs",
+      "title": "touch taps on both margins highlight without setting notes",
+      "project": "webkit-desktop",
+      "status": "skipped",
+      "results": [
+        {
+          "status": "skipped",
+          "retry": 0,
+          "durationMs": 648
+        }
+      ]
+    },
+    {
+      "file": "rc2-columns.spec.mjs",
+      "title": "head, foot, keyboard and all-places share existing waves without editing the map",
+      "project": "webkit-mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 3827
+        }
+      ]
+    },
+    {
+      "file": "rc2-columns.spec.mjs",
+      "title": "native wave lifetime, retrigger and reduced motion return to original opacity",
+      "project": "webkit-mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 9808
+        }
+      ]
+    },
+    {
+      "file": "rc2-columns.spec.mjs",
+      "title": "touch taps on both margins highlight without setting notes",
+      "project": "webkit-mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 1862
+        }
+      ]
+    },
+    {
+      "file": "rc2-coordinates.spec.mjs",
+      "title": "coordinates cover book, overview, turning leaf, Telegram and persistent preference",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 5281
+        }
+      ]
+    },
+    {
+      "file": "rc2-coordinates.spec.mjs",
+      "title": "long multihex coordinate lists fit narrow and desktop book pages",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 5028
+        }
+      ]
+    },
+    {
+      "file": "rc2-coordinates.spec.mjs",
+      "title": "disabled local storage still renders default coordinates",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 1715
+        }
+      ]
+    },
+    {
+      "file": "rc2-coordinates.spec.mjs",
+      "title": "coordinates cover book, overview, turning leaf, Telegram and persistent preference",
+      "project": "mobile-chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 4196
+        }
+      ]
+    },
+    {
+      "file": "rc2-coordinates.spec.mjs",
+      "title": "long multihex coordinate lists fit narrow and desktop book pages",
+      "project": "mobile-chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 8090
+        }
+      ]
+    },
+    {
+      "file": "rc2-coordinates.spec.mjs",
+      "title": "disabled local storage still renders default coordinates",
+      "project": "mobile-chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 2324
+        }
+      ]
+    },
+    {
+      "file": "rc2-coordinates.spec.mjs",
+      "title": "coordinates cover book, overview, turning leaf, Telegram and persistent preference",
+      "project": "webkit-desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 11743
+        }
+      ]
+    },
+    {
+      "file": "rc2-coordinates.spec.mjs",
+      "title": "long multihex coordinate lists fit narrow and desktop book pages",
+      "project": "webkit-desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 9817
+        }
+      ]
+    },
+    {
+      "file": "rc2-coordinates.spec.mjs",
+      "title": "disabled local storage still renders default coordinates",
+      "project": "webkit-desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 4268
+        }
+      ]
+    },
+    {
+      "file": "rc2-coordinates.spec.mjs",
+      "title": "coordinates cover book, overview, turning leaf, Telegram and persistent preference",
+      "project": "webkit-mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 3716
+        }
+      ]
+    },
+    {
+      "file": "rc2-coordinates.spec.mjs",
+      "title": "long multihex coordinate lists fit narrow and desktop book pages",
+      "project": "webkit-mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 2952
+        }
+      ]
+    },
+    {
+      "file": "rc2-coordinates.spec.mjs",
+      "title": "disabled local storage still renders default coordinates",
+      "project": "webkit-mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 1557
+        }
+      ]
+    },
+    {
+      "file": "rc2-feedback.spec.mjs",
+      "title": "delayed catalog preserves the exact open feedback version and saved values",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 2967
+        }
+      ]
+    },
+    {
+      "file": "rc2-feedback.spec.mjs",
+      "title": "delayed catalog preserves the exact open feedback version and saved values",
+      "project": "mobile-chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 2959
+        }
+      ]
+    },
+    {
+      "file": "rc2-feedback.spec.mjs",
+      "title": "delayed catalog preserves the exact open feedback version and saved values",
+      "project": "webkit-desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 7290
+        }
+      ]
+    },
+    {
+      "file": "rc2-feedback.spec.mjs",
+      "title": "delayed catalog preserves the exact open feedback version and saved values",
+      "project": "webkit-mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 1987
+        }
+      ]
+    },
+    {
+      "file": "rc2-radar-hover.spec.mjs",
+      "title": "radar selection alone groups passable and blocked footprints, surviving renders and clearing on transitions",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 3216
+        }
+      ]
+    },
+    {
+      "file": "rc2-radar-hover.spec.mjs",
+      "title": "radar selection alone groups passable and blocked footprints, surviving renders and clearing on transitions",
+      "project": "mobile-chromium",
+      "status": "skipped",
+      "results": [
+        {
+          "status": "skipped",
+          "retry": 0,
+          "durationMs": 267
+        }
+      ]
+    },
+    {
+      "file": "rc2-radar-hover.spec.mjs",
+      "title": "radar selection alone groups passable and blocked footprints, surviving renders and clearing on transitions",
+      "project": "webkit-desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 14038
+        }
+      ]
+    },
+    {
+      "file": "rc2-radar-hover.spec.mjs",
+      "title": "radar selection alone groups passable and blocked footprints, surviving renders and clearing on transitions",
+      "project": "webkit-mobile",
+      "status": "skipped",
+      "results": [
+        {
+          "status": "skipped",
+          "retry": 0,
+          "durationMs": 408
+        }
+      ]
+    },
+    {
+      "file": "ui-chart-scroll.spec.mjs",
+      "title": "chart navigation waits for asynchronous application startup after window load",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 1140
+        }
+      ]
+    },
+    {
+      "file": "ui-chart-scroll.spec.mjs",
+      "title": "chart navigation waits for asynchronous application startup after window load",
+      "project": "mobile-chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 3100
+        }
+      ]
+    },
+    {
+      "file": "ui-chart-scroll.spec.mjs",
+      "title": "chart navigation waits for asynchronous application startup after window load",
+      "project": "webkit-desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 4757
+        }
+      ]
+    },
+    {
+      "file": "ui-chart-scroll.spec.mjs",
+      "title": "chart navigation waits for asynchronous application startup after window load",
+      "project": "webkit-mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 1531
+        }
+      ]
+    },
+    {
+      "file": "../integration/chart-scroll.mjs",
+      "title": "vertical scrolling starts on water without notes",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 1754
+        }
+      ]
+    },
+    {
+      "file": "../integration/chart-scroll.mjs",
+      "title": "vertical scrolling starts on land without notes",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 1855
+        }
+      ]
+    },
+    {
+      "file": "../integration/chart-scroll.mjs",
+      "title": "vertical scrolling preserves a waiting radar and later native taps select its source",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 2410
+        }
+      ]
+    },
+    {
+      "file": "../integration/chart-scroll.mjs",
+      "title": "cancelled, uncaptured and diagonal touches never make accidental notes",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 3822
+        }
+      ]
+    },
+    {
+      "file": "../integration/chart-scroll.mjs",
+      "title": "single touch drawing and native undo retain project pixel density",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 1877
+        }
+      ]
+    },
+    {
+      "file": "../integration/chart-scroll.mjs",
+      "title": "single touch erasure and native undo retain project pixel density",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 2575
+        }
+      ]
+    },
+    {
+      "file": "../integration/chart-scroll.mjs",
+      "title": "vertical scrolling starts on water without notes",
+      "project": "mobile-chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 4042
+        }
+      ]
+    },
+    {
+      "file": "../integration/chart-scroll.mjs",
+      "title": "vertical scrolling starts on land without notes",
+      "project": "mobile-chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 3499
+        }
+      ]
+    },
+    {
+      "file": "../integration/chart-scroll.mjs",
+      "title": "vertical scrolling preserves a waiting radar and later native taps select its source",
+      "project": "mobile-chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 3791
+        }
+      ]
+    },
+    {
+      "file": "../integration/chart-scroll.mjs",
+      "title": "cancelled, uncaptured and diagonal touches never make accidental notes",
+      "project": "mobile-chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 2554
+        }
+      ]
+    },
+    {
+      "file": "../integration/chart-scroll.mjs",
+      "title": "single touch drawing and native undo retain project pixel density",
+      "project": "mobile-chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 2196
+        }
+      ]
+    },
+    {
+      "file": "../integration/chart-scroll.mjs",
+      "title": "single touch erasure and native undo retain project pixel density",
+      "project": "mobile-chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 2407
+        }
+      ]
+    },
+    {
+      "file": "../integration/chart-scroll.mjs",
+      "title": "vertical scrolling starts on water without notes",
+      "project": "webkit-desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 6121
+        }
+      ]
+    },
+    {
+      "file": "../integration/chart-scroll.mjs",
+      "title": "vertical scrolling starts on land without notes",
+      "project": "webkit-desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 7073
+        }
+      ]
+    },
+    {
+      "file": "../integration/chart-scroll.mjs",
+      "title": "vertical scrolling preserves a waiting radar and later native taps select its source",
+      "project": "webkit-desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 7432
+        }
+      ]
+    },
+    {
+      "file": "../integration/chart-scroll.mjs",
+      "title": "cancelled, uncaptured and diagonal touches never make accidental notes",
+      "project": "webkit-desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 8260
+        }
+      ]
+    },
+    {
+      "file": "../integration/chart-scroll.mjs",
+      "title": "single touch drawing and native undo retain project pixel density",
+      "project": "webkit-desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 4498
+        }
+      ]
+    },
+    {
+      "file": "../integration/chart-scroll.mjs",
+      "title": "single touch erasure and native undo retain project pixel density",
+      "project": "webkit-desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 4494
+        }
+      ]
+    },
+    {
+      "file": "../integration/chart-scroll.mjs",
+      "title": "vertical scrolling starts on water without notes",
+      "project": "webkit-mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 1893
+        }
+      ]
+    },
+    {
+      "file": "../integration/chart-scroll.mjs",
+      "title": "vertical scrolling starts on land without notes",
+      "project": "webkit-mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 1988
+        }
+      ]
+    },
+    {
+      "file": "../integration/chart-scroll.mjs",
+      "title": "vertical scrolling preserves a waiting radar and later native taps select its source",
+      "project": "webkit-mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 3174
+        }
+      ]
+    },
+    {
+      "file": "../integration/chart-scroll.mjs",
+      "title": "cancelled, uncaptured and diagonal touches never make accidental notes",
+      "project": "webkit-mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 3085
+        }
+      ]
+    },
+    {
+      "file": "../integration/chart-scroll.mjs",
+      "title": "single touch drawing and native undo retain project pixel density",
+      "project": "webkit-mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 1684
+        }
+      ]
+    },
+    {
+      "file": "../integration/chart-scroll.mjs",
+      "title": "single touch erasure and native undo retain project pixel density",
+      "project": "webkit-mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 1683
+        }
+      ]
+    },
+    {
+      "file": "../integration/chart-scroll.mjs",
+      "title": "native tap and horizontal touch drawing preserve one-step undo",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 3084
+        }
+      ]
+    },
+    {
+      "file": "../integration/chart-scroll.mjs",
+      "title": "native tap and horizontal touch drawing preserve one-step undo",
+      "project": "mobile-chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 2914
+        }
+      ]
+    },
+    {
+      "file": "../integration/chart-scroll.mjs",
+      "title": "native tap and horizontal touch drawing preserve one-step undo",
+      "project": "webkit-desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 5862
+        }
+      ]
+    },
+    {
+      "file": "../integration/chart-scroll.mjs",
+      "title": "native tap and horizontal touch drawing preserve one-step undo",
+      "project": "webkit-mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 2266
+        }
+      ]
+    },
+    {
+      "file": "../integration/chart-scroll.mjs",
+      "title": "touch erasing is one undoable gesture",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 2746
+        }
+      ]
+    },
+    {
+      "file": "../integration/chart-scroll.mjs",
+      "title": "touch erasing is one undoable gesture",
+      "project": "mobile-chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 2542
+        }
+      ]
+    },
+    {
+      "file": "../integration/chart-scroll.mjs",
+      "title": "touch erasing is one undoable gesture",
+      "project": "webkit-desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 5664
+        }
+      ]
+    },
+    {
+      "file": "../integration/chart-scroll.mjs",
+      "title": "touch erasing is one undoable gesture",
+      "project": "webkit-mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 2664
+        }
+      ]
+    },
+    {
+      "file": "../integration/chart-scroll.mjs",
+      "title": "vertical scrolling starts on water without notes",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 2758
+        }
+      ]
+    },
+    {
+      "file": "../integration/chart-scroll.mjs",
+      "title": "vertical scrolling starts on land without notes",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 2344
+        }
+      ]
+    },
+    {
+      "file": "../integration/chart-scroll.mjs",
+      "title": "vertical scrolling preserves a waiting radar and later native taps select its source",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 4246
+        }
+      ]
+    },
+    {
+      "file": "../integration/chart-scroll.mjs",
+      "title": "cancelled, uncaptured and diagonal touches never make accidental notes",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 3952
+        }
+      ]
+    },
+    {
+      "file": "../integration/chart-scroll.mjs",
+      "title": "single touch drawing and native undo retain project pixel density",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 2838
+        }
+      ]
+    },
+    {
+      "file": "../integration/chart-scroll.mjs",
+      "title": "single touch erasure and native undo retain project pixel density",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 2508
+        }
+      ]
+    },
+    {
+      "file": "../integration/chart-scroll.mjs",
+      "title": "vertical scrolling starts on water without notes",
+      "project": "mobile-chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 3936
+        }
+      ]
+    },
+    {
+      "file": "../integration/chart-scroll.mjs",
+      "title": "vertical scrolling starts on land without notes",
+      "project": "mobile-chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 3957
+        }
+      ]
+    },
+    {
+      "file": "../integration/chart-scroll.mjs",
+      "title": "vertical scrolling preserves a waiting radar and later native taps select its source",
+      "project": "mobile-chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 4649
+        }
+      ]
+    },
+    {
+      "file": "../integration/chart-scroll.mjs",
+      "title": "cancelled, uncaptured and diagonal touches never make accidental notes",
+      "project": "mobile-chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 4739
+        }
+      ]
+    },
+    {
+      "file": "../integration/chart-scroll.mjs",
+      "title": "single touch drawing and native undo retain project pixel density",
+      "project": "mobile-chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 3858
+        }
+      ]
+    },
+    {
+      "file": "../integration/chart-scroll.mjs",
+      "title": "single touch erasure and native undo retain project pixel density",
+      "project": "mobile-chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 3467
+        }
+      ]
+    },
+    {
+      "file": "../integration/chart-scroll.mjs",
+      "title": "vertical scrolling starts on water without notes",
+      "project": "webkit-desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 9596
+        }
+      ]
+    },
+    {
+      "file": "../integration/chart-scroll.mjs",
+      "title": "vertical scrolling starts on land without notes",
+      "project": "webkit-desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 9259
+        }
+      ]
+    },
+    {
+      "file": "../integration/chart-scroll.mjs",
+      "title": "vertical scrolling preserves a waiting radar and later native taps select its source",
+      "project": "webkit-desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 10653
+        }
+      ]
+    },
+    {
+      "file": "../integration/chart-scroll.mjs",
+      "title": "cancelled, uncaptured and diagonal touches never make accidental notes",
+      "project": "webkit-desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 11284
+        }
+      ]
+    },
+    {
+      "file": "../integration/chart-scroll.mjs",
+      "title": "single touch drawing and native undo retain project pixel density",
+      "project": "webkit-desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 6324
+        }
+      ]
+    },
+    {
+      "file": "../integration/chart-scroll.mjs",
+      "title": "single touch erasure and native undo retain project pixel density",
+      "project": "webkit-desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 6276
+        }
+      ]
+    },
+    {
+      "file": "../integration/chart-scroll.mjs",
+      "title": "vertical scrolling starts on water without notes",
+      "project": "webkit-mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 2934
+        }
+      ]
+    },
+    {
+      "file": "../integration/chart-scroll.mjs",
+      "title": "vertical scrolling starts on land without notes",
+      "project": "webkit-mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 2979
+        }
+      ]
+    },
+    {
+      "file": "../integration/chart-scroll.mjs",
+      "title": "vertical scrolling preserves a waiting radar and later native taps select its source",
+      "project": "webkit-mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 3445
+        }
+      ]
+    },
+    {
+      "file": "../integration/chart-scroll.mjs",
+      "title": "cancelled, uncaptured and diagonal touches never make accidental notes",
+      "project": "webkit-mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 3888
+        }
+      ]
+    },
+    {
+      "file": "../integration/chart-scroll.mjs",
+      "title": "single touch drawing and native undo retain project pixel density",
+      "project": "webkit-mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 2292
+        }
+      ]
+    },
+    {
+      "file": "../integration/chart-scroll.mjs",
+      "title": "single touch erasure and native undo retain project pixel density",
+      "project": "webkit-mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 2235
+        }
+      ]
+    },
+    {
+      "file": "../integration/chart-scroll.mjs",
+      "title": "native tap and horizontal touch drawing preserve one-step undo",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 3775
+        }
+      ]
+    },
+    {
+      "file": "../integration/chart-scroll.mjs",
+      "title": "native tap and horizontal touch drawing preserve one-step undo",
+      "project": "mobile-chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 4435
+        }
+      ]
+    },
+    {
+      "file": "../integration/chart-scroll.mjs",
+      "title": "native tap and horizontal touch drawing preserve one-step undo",
+      "project": "webkit-desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 5794
+        }
+      ]
+    },
+    {
+      "file": "../integration/chart-scroll.mjs",
+      "title": "native tap and horizontal touch drawing preserve one-step undo",
+      "project": "webkit-mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 3146
+        }
+      ]
+    },
+    {
+      "file": "../integration/chart-scroll.mjs",
+      "title": "touch erasing is one undoable gesture",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 2988
+        }
+      ]
+    },
+    {
+      "file": "../integration/chart-scroll.mjs",
+      "title": "touch erasing is one undoable gesture",
+      "project": "mobile-chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 4561
+        }
+      ]
+    },
+    {
+      "file": "../integration/chart-scroll.mjs",
+      "title": "touch erasing is one undoable gesture",
+      "project": "webkit-desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 6715
+        }
+      ]
+    },
+    {
+      "file": "../integration/chart-scroll.mjs",
+      "title": "touch erasing is one undoable gesture",
+      "project": "webkit-mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 4144
+        }
+      ]
+    },
+    {
+      "file": "../integration/chart-scroll.mjs",
+      "title": "vertical scrolling starts on water without notes",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 2524
+        }
+      ]
+    },
+    {
+      "file": "../integration/chart-scroll.mjs",
+      "title": "vertical scrolling starts on land without notes",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 3033
+        }
+      ]
+    },
+    {
+      "file": "../integration/chart-scroll.mjs",
+      "title": "vertical scrolling preserves a waiting radar and later native taps select its source",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 3232
+        }
+      ]
+    },
+    {
+      "file": "../integration/chart-scroll.mjs",
+      "title": "cancelled, uncaptured and diagonal touches never make accidental notes",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 4230
+        }
+      ]
+    },
+    {
+      "file": "../integration/chart-scroll.mjs",
+      "title": "single touch drawing and native undo retain project pixel density",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 3142
+        }
+      ]
+    },
+    {
+      "file": "../integration/chart-scroll.mjs",
+      "title": "single touch erasure and native undo retain project pixel density",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 2967
+        }
+      ]
+    },
+    {
+      "file": "../integration/chart-scroll.mjs",
+      "title": "vertical scrolling starts on water without notes",
+      "project": "mobile-chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 7577
+        }
+      ]
+    },
+    {
+      "file": "../integration/chart-scroll.mjs",
+      "title": "vertical scrolling starts on land without notes",
+      "project": "mobile-chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 7198
+        }
+      ]
+    },
+    {
+      "file": "../integration/chart-scroll.mjs",
+      "title": "vertical scrolling preserves a waiting radar and later native taps select its source",
+      "project": "mobile-chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 6289
+        }
+      ]
+    },
+    {
+      "file": "../integration/chart-scroll.mjs",
+      "title": "cancelled, uncaptured and diagonal touches never make accidental notes",
+      "project": "mobile-chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 6717
+        }
+      ]
+    },
+    {
+      "file": "../integration/chart-scroll.mjs",
+      "title": "single touch drawing and native undo retain project pixel density",
+      "project": "mobile-chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 6704
+        }
+      ]
+    },
+    {
+      "file": "../integration/chart-scroll.mjs",
+      "title": "single touch erasure and native undo retain project pixel density",
+      "project": "mobile-chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 6256
+        }
+      ]
+    },
+    {
+      "file": "../integration/chart-scroll.mjs",
+      "title": "vertical scrolling starts on water without notes",
+      "project": "webkit-desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 8164
+        }
+      ]
+    },
+    {
+      "file": "../integration/chart-scroll.mjs",
+      "title": "vertical scrolling starts on land without notes",
+      "project": "webkit-desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 8495
+        }
+      ]
+    },
+    {
+      "file": "../integration/chart-scroll.mjs",
+      "title": "vertical scrolling preserves a waiting radar and later native taps select its source",
+      "project": "webkit-desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 8380
+        }
+      ]
+    },
+    {
+      "file": "../integration/chart-scroll.mjs",
+      "title": "cancelled, uncaptured and diagonal touches never make accidental notes",
+      "project": "webkit-desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 7582
+        }
+      ]
+    },
+    {
+      "file": "../integration/chart-scroll.mjs",
+      "title": "single touch drawing and native undo retain project pixel density",
+      "project": "webkit-desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 4704
+        }
+      ]
+    },
+    {
+      "file": "../integration/chart-scroll.mjs",
+      "title": "single touch erasure and native undo retain project pixel density",
+      "project": "webkit-desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 4465
+        }
+      ]
+    },
+    {
+      "file": "../integration/chart-scroll.mjs",
+      "title": "vertical scrolling starts on water without notes",
+      "project": "webkit-mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 2383
+        }
+      ]
+    },
+    {
+      "file": "../integration/chart-scroll.mjs",
+      "title": "vertical scrolling starts on land without notes",
+      "project": "webkit-mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 2715
+        }
+      ]
+    },
+    {
+      "file": "../integration/chart-scroll.mjs",
+      "title": "vertical scrolling preserves a waiting radar and later native taps select its source",
+      "project": "webkit-mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 2546
+        }
+      ]
+    },
+    {
+      "file": "../integration/chart-scroll.mjs",
+      "title": "cancelled, uncaptured and diagonal touches never make accidental notes",
+      "project": "webkit-mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 3018
+        }
+      ]
+    },
+    {
+      "file": "../integration/chart-scroll.mjs",
+      "title": "single touch drawing and native undo retain project pixel density",
+      "project": "webkit-mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 2059
+        }
+      ]
+    },
+    {
+      "file": "../integration/chart-scroll.mjs",
+      "title": "single touch erasure and native undo retain project pixel density",
+      "project": "webkit-mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 2173
+        }
+      ]
+    },
+    {
+      "file": "../integration/chart-scroll.mjs",
+      "title": "native tap and horizontal touch drawing preserve one-step undo",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 2807
+        }
+      ]
+    },
+    {
+      "file": "../integration/chart-scroll.mjs",
+      "title": "native tap and horizontal touch drawing preserve one-step undo",
+      "project": "mobile-chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 5729
+        }
+      ]
+    },
+    {
+      "file": "../integration/chart-scroll.mjs",
+      "title": "native tap and horizontal touch drawing preserve one-step undo",
+      "project": "webkit-desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 5946
+        }
+      ]
+    },
+    {
+      "file": "../integration/chart-scroll.mjs",
+      "title": "native tap and horizontal touch drawing preserve one-step undo",
+      "project": "webkit-mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 2919
+        }
+      ]
+    },
+    {
+      "file": "../integration/chart-scroll.mjs",
+      "title": "touch erasing is one undoable gesture",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 3531
+        }
+      ]
+    },
+    {
+      "file": "../integration/chart-scroll.mjs",
+      "title": "touch erasing is one undoable gesture",
+      "project": "mobile-chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 7645
+        }
+      ]
+    },
+    {
+      "file": "../integration/chart-scroll.mjs",
+      "title": "touch erasing is one undoable gesture",
+      "project": "webkit-desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 4985
+        }
+      ]
+    },
+    {
+      "file": "../integration/chart-scroll.mjs",
+      "title": "touch erasing is one undoable gesture",
+      "project": "webkit-mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "durationMs": 2900
+        }
+      ]
+    }
+  ]
+}

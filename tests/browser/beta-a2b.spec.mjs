@@ -42,7 +42,10 @@ test('landing navigation and reload retain A2b places, route ink, touch and hove
  await expect(page.locator('#cluePosition')).toHaveText('II / III');await expect(names(page)).toHaveCount(0);
  await page.locator('#showPlaces').click();await expect(names(page)).toHaveText(['Roberts Boot','Zwilling','Start']);
  if(isMobile)await cell(page,'A1').tap();else{
-  await cell(page,'B2').hover();expect(await cell(page,'B2').locator('polygon').evaluate(n=>getComputedStyle(n).strokeWidth)).toBe('3px');
+  await cell(page,'B2').hover();
+  await expect(cell(page,'B2')).toHaveAttribute('data-action','none');
+  await expect(cell(page,'B2').locator('polygon')).toHaveCSS('stroke-width','2px');
+  await expect(cell(page,'B2').locator('polygon')).toHaveCSS('stroke','rgb(119, 116, 107)');
   await cell(page,'A1').click();
  }
  await expect(cell(page,'A1')).toContainText('?');

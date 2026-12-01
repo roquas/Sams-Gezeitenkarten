@@ -87,7 +87,13 @@ test('independent paper and ink phases share a clock and finish at 4.9 seconds',
   if(p.time===3900){expect(p.ink).toBeGreaterThan(0);expect(p.ink).toBeLessThan(1);}
  }
  await page.locator('.place-references').evaluate(n=>n.getAnimations({subtree:true}).forEach(a=>{a.finish();}));
- await expect(labels(page)).toHaveCount(0);expect(await page.locator('#map').evaluate(n=>n.getAnimations({subtree:true}).length)).toBe(0);
+ await expect(labels(page)).toHaveCount(0);
+ // The all-places action also starts independent 4-second column waves.
+ const remaining=await page.locator('#map').evaluate(n=>n.getAnimations({subtree:true}).map(a=>({wave:a.effect.target.hasAttribute('data-column-wave'),duration:a.effect.getTiming().duration})));
+ expect(remaining.every(a=>a.wave&&a.duration===4000)).toBe(true);
+ await page.locator('[data-column-wave]').evaluateAll(nodes=>nodes.forEach(n=>n.getAnimations().forEach(a=>a.finish())));
+ await expect(page.locator('[data-column-active]')).toHaveCount(0);
+ expect(await page.locator('#map').evaluate(n=>n.getAnimations({subtree:true}).length)).toBe(0);
 });
 test('natural 4.9-second tracks finish and their delivered completion removes the overlay',async({page},info)=>{
  await open(page);
@@ -238,11 +244,11 @@ test('overlay passes pointer and keyboard operations through, preserves route, r
  const state=await saved(page);expect(state.route).toEqual(['A5','B5']);expect(state.distanceOrigin).toBe('B2');expect(state.marks).toEqual({});
  expect(Object.keys(state).some(k=>/place|overlay|reference/i.test(k))).toBe(false);
 });
-test('land receives the same mouse hover contour but remains blocked except for radar origins',async({page,isMobile})=>{
+test('land receives subdued mouse hover and remains blocked except for radar origins',async({page,isMobile})=>{
  test.skip(isMobile,'Mouse hover is deliberately absent on touch devices.');
  await open(page);await cell(page,'A1').hover();
  const water=await cell(page,'A1').locator('polygon').evaluate(n=>({stroke:getComputedStyle(n).stroke,width:getComputedStyle(n).strokeWidth}));
- await cell(page,'B2').hover();expect(await cell(page,'B2').locator('polygon').evaluate(n=>({stroke:getComputedStyle(n).stroke,width:getComputedStyle(n).strokeWidth}))).toEqual(water);
+ await cell(page,'B2').hover();expect(await cell(page,'B2').locator('polygon').evaluate(n=>({stroke:getComputedStyle(n).stroke,width:getComputedStyle(n).strokeWidth}))).toEqual({stroke:'rgb(119, 116, 107)',width:'2px'});
  expect(water.width).toBe('3px');
  await cell(page,'B2').click();await cell(page,'B2').focus();await page.keyboard.press('Space');expect((await saved(page)).marks).toEqual({});
  await page.locator('#routeTool').click();await cell(page,'B2').click();expect((await saved(page)).route).toEqual(['A5']);

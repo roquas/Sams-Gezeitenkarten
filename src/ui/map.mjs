@@ -1,3 +1,6 @@
+import {radarHoverFor} from './radar-hover.mjs';
+import {chartAction} from '../state/chart-action.mjs';
+import {columnHighlightsFor} from './column-highlight.mjs';
 import {placeReferencesFor} from './place-references.mjs';
 import {CHART_BOUNDS} from './chart-geometry.mjs';
 import {drawAssetPlacements} from './asset-layer.mjs';
@@ -22,7 +25,7 @@ function fitLabels(svg){
 }
 export function drawMap({state,puzzle,rules,cells,byId,blocked,pretty,key,onActivate,frameStyle}){
  const $=id=>document.getElementById(id);
- const svg=$("map");const focusedId=svg.contains(document.activeElement)?document.activeElement?.dataset.id:null;
+ const svg=$("map");const columns=columnHighlightsFor(svg);columns.mount(puzzle);const focusedId=svg.contains(document.activeElement)?document.activeElement?.dataset.id:null;
  // Avoid repeated viewBox writes that can invalidate WebKit SVG layout,
  // including the large cached raster layers. Geometry is immutable here.
  if(svg.getAttribute('viewBox')!==CHART_VIEWBOX)svg.setAttribute('viewBox',CHART_VIEWBOX);
@@ -38,7 +41,11 @@ export function drawMap({state,puzzle,rules,cells,byId,blocked,pretty,key,onActi
  if(svg.dataset.frameMode!==mode)svg.dataset.frameMode=mode;
  const showArt=document.getElementById("showChart").checked;
  const cached=staticCharts.get(svg);
- if(cached?.puzzle===puzzle&&cached.mode===mode){
+ if(cached?.puzzle===puzzle){
+  // Both frame variants already exist; keep static wave nodes and animations.
+  cached.art.querySelectorAll('[data-frame-variant]').forEach(image=>image.setAttribute('visibility',image.dataset.frameVariant===mode?'visible':'hidden'));
+  cached.art.querySelector('[data-chart-layer="frame"]').dataset.frameMode=mode;
+  cached.mode=mode;
   for(const node of [...svg.children])if(!node.hasAttribute('data-static-chart')&&!node.classList.contains('place-references'))node.remove();
   const visibility=showArt?'visible':'hidden';
   if(cached.art.getAttribute('visibility')!==visibility)cached.art.setAttribute('visibility',visibility);
@@ -65,12 +72,15 @@ export function drawMap({state,puzzle,rules,cells,byId,blocked,pretty,key,onActi
    }
    const [bottomX,bottomY]=centers[4];
    path+=` L ${bottomX} 362`;
-   graticule.append(el("path",{d:path,fill:"none",stroke:"#f5edce","stroke-width":"9",opacity:".19","stroke-linecap":"round"}));
-   graticule.append(el("path",{d:path,fill:"none",stroke:"#446d70","stroke-width":"1.7",opacity:".34","stroke-linecap":"round"}));
+   graticule.append(el("path",{"data-column-wave":q,"data-wave-part":"light",d:path,fill:"none",stroke:"#f5edce","stroke-width":"9",opacity:".19","stroke-linecap":"round"}));
+   graticule.append(el("path",{"data-column-wave":q,"data-wave-part":"ink",d:path,fill:"none",stroke:"#446d70","stroke-width":"1.7",opacity:".34","stroke-linecap":"round"}));
    // Pergamentplättchen mit unregelmäßigen Kanten, gedämpfter Tinte.
    for(const [side,x] of [['top',centers[0][0]],['bottom',bottomX]]){
      const band=parchmentHeading(side,q),y=band.center;
-     const heading=el('g',{'data-margin-side':side,'data-margin-index':q,'data-margin-center':y,'data-margin-outer':band.outer,'data-margin-inner':band.inner});
+     const heading=el('g',{'data-column-heading':q,'pointer-events':'all',tabindex:'0',role:'button','aria-label':`Spalte ${GREEK_SYMBOLS[q]} hervorheben`,'data-margin-side':side,'data-margin-index':q,'data-margin-center':y,'data-margin-outer':band.outer,'data-margin-inner':band.inner});
+     heading.append(el('rect',{x:x-22,y:y-20,width:44,height:40,fill:'transparent','pointer-events':'all'}));
+     heading.addEventListener('click',()=>columns.show([q]));
+     heading.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();columns.show([q]);}});
      const d=`M ${x-13} ${y-10} Q ${x-4} ${y-12} ${x+12} ${y-10} L ${x+13} ${y+8} Q ${x+3} ${y+11} ${x-12} ${y+9} Z`;
      heading.append(el("path",{d,fill:"#e9d7aa",stroke:"#b39b71","stroke-width":".7",opacity:".77"}));
      heading.append(el("text",{x,y:y+5,"text-anchor":"middle","font-family":"Georgia,serif","font-size":"17","font-style":"italic",fill:"#695037",opacity:".88"},GREEK_SYMBOLS[q]));graticule.append(heading);
@@ -133,7 +143,7 @@ export function drawMap({state,puzzle,rules,cells,byId,blocked,pretty,key,onActi
  for(const c of cells){
   const [x,y]=coords(c),land=blocked.has(c.id),m=land?undefined:state.marks[key(state.layer,c.id)];
   const colors={no:"#c9a6a02c",maybe:"#efd38b29",yes:"#90c4a229"};
-  const g=el("g",{class:land?"cell blocked-cell":"cell",tabindex:"0",role:"button","aria-label":pretty(c.id)+(land?" Land":""),"data-id":c.id,"data-object-id":puzzle.map.objects.find(o=>o.cells.includes(c.id))?.id??''});
+  const g=el("g",{class:land?"cell blocked-cell":"cell",tabindex:"0",role:"button","aria-label":pretty(c.id)+(land?" Land":""),"data-action":chartAction(state,puzzle,blocked,c.id),"data-id":c.id,"data-object-id":puzzle.map.objects.find(o=>o.cells.includes(c.id))?.id??''});
   surfaces.append(el("polygon",{points:poly(x,y),fill:land?"transparent":colors[m]||"transparent",stroke:land?"#d6c59a":"#ece3c1","stroke-width":"1.05","stroke-opacity":land?".62":".56",...(land?{"stroke-dasharray":"4 3"}:{}),"stroke-linejoin":"round"}));
   // Keep the existing cell DOM, keyboard handler and hover outline. Its
   // transparent hit area is above decorative numbers; the visible fill/grid
@@ -168,12 +178,13 @@ export function drawMap({state,puzzle,rules,cells,byId,blocked,pretty,key,onActi
   }
   // Blocked hexes are hit targets only for distance selection, never for notes
   // or route editing. Do not initiate a drag from a blocked hex in normal mode.
-  const mayActivate=()=>!land||distancePhase(state)==='waiting';
+  const mayActivate=()=>chartAction(state,puzzle,blocked,c.id)!=='none';
   g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();if(mayActivate())onActivate(c.id,true)}});
   information.append(g);
  }
  // Last paint layer: temporary names take priority, never pointer events.
  placeReferencesFor(svg).mount({puzzle,byId,el});
+ radarHoverFor(svg).mount({state,puzzle});
  fitLabels(svg);
  if(focusedId)svg.querySelector(`[data-id="${focusedId}"]`)?.focus({preventScroll:true});
 }

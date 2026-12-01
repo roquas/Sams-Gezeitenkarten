@@ -2,7 +2,7 @@
 // an undo entry. Horizontal-dominant swipes edit; a tie belongs to scrolling.
 // Mouse and pen keep immediate, unrestricted drawing. Native pan-y/pinch-zoom
 // decides actual scrolling; do not cancel its pointerdown/move events.
-export function createChartGestures(svg,{mayStart,start,move,end}){
+export function createChartGestures(svg,{mayStart,start,move,end,tapOnly=()=>false}){
  let gesture=null;
  const cellAt=(x,y)=>{
   const cell=document.elementFromPoint(x,y)?.closest('[data-id]');
@@ -16,15 +16,16 @@ export function createChartGestures(svg,{mayStart,start,move,end}){
   const id=event.target.closest('[data-id]')?.dataset.id;
   if(!id||!mayStart(id))return;
   finish();
-  gesture={pointer:event.pointerId,id,x:event.clientX,y:event.clientY,touch:event.pointerType==='touch',drawing:event.pointerType!=='touch'};
+  gesture={pointer:event.pointerId,id,x:event.clientX,y:event.clientY,touch:event.pointerType==='touch',tapOnly:tapOnly(id),drawing:event.pointerType!=='touch'&&!tapOnly(id)};
   if(gesture.drawing){event.preventDefault();capture(event.pointerId);start(id);}
+  else if(gesture.tapOnly&&!gesture.touch){event.preventDefault();capture(event.pointerId);}
  });
  svg.addEventListener('pointermove',event=>{
   if(!gesture||event.pointerId!==gesture.pointer)return;
   if(!gesture.drawing){
    const dx=Math.abs(event.clientX-gesture.x),dy=Math.abs(event.clientY-gesture.y);
    if(Math.hypot(dx,dy)<10)return;
-   if(dy>=dx){finish();return;}
+   if(gesture.tapOnly||dy>=dx){finish();return;}
    gesture.drawing=true;capture(event.pointerId);start(gesture.id);
   }
   const id=cellAt(event.clientX,event.clientY);
@@ -32,7 +33,7 @@ export function createChartGestures(svg,{mayStart,start,move,end}){
  });
  window.addEventListener('pointerup',event=>{
   if(!gesture||event.pointerId!==gesture.pointer)return;
-  if(gesture.touch&&!gesture.drawing&&Math.hypot(event.clientX-gesture.x,event.clientY-gesture.y)<10)start(gesture.id);
+  if((gesture.touch||gesture.tapOnly)&&!gesture.drawing&&Math.hypot(event.clientX-gesture.x,event.clientY-gesture.y)<10&&(!gesture.tapOnly||cellAt(event.clientX,event.clientY)===gesture.id))start(gesture.id);
   finish();
  });
  window.addEventListener('pointercancel',event=>{if(gesture?.pointer===event.pointerId)finish();});
