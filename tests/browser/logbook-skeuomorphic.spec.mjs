@@ -1,4 +1,4 @@
-import {test,expect} from '@playwright/test';
+import {test,expect} from '../integration/webkit-startup.mjs';
 import {readFileSync,mkdirSync,writeFileSync} from 'node:fs';
 import {dragTouch} from '../integration/touch-gesture.mjs';
 
@@ -14,8 +14,9 @@ async function open(page,{places=false,long=false,paired=false}={}){
  if(long)p.clueTexts.I='In der ersten Stunde hielten wir Kurs nach Osten. Sam hatte den Kompass sicher verstaut, während Robin die Beobachtung sorgfältig ins Logbuch schrieb. Auch die Kiste mit den Seekarten blieb an Bord; wir fuhren genau eine Etappe weiter.';
  if(paired){p.clueTexts.II=p.clueTexts.I;p.cluePlaceRefs.II=[];}
  await page.route('**/puzzles/model-demo.json',r=>r.fulfill({json:dto}));
- await page.goto('/?catalog=regular&puzzle=model-demo');await expect(page.locator('#map .cell')).toHaveCount(25,{timeout:15000});
+ // Apply the already requested motion preference before startup rendering.
  await page.emulateMedia({reducedMotion:'reduce'});
+ await page.goto('/?catalog=regular&puzzle=model-demo');await expect(page.locator('#map .cell')).toHaveCount(25,{timeout:15000});
 }
 async function writing(page){
  return clue(page).evaluate(el=>{
@@ -123,20 +124,27 @@ for(const width of [320,390,620,768,900,1440])test(`at ${width}px: top navigatio
   }
 });
 
-for(const width of [320,390,620,768,900,1440])test(`at ${width}px: same text starts at exactly the same height with and without a margin note`,async({page})=>{
- await page.setViewportSize({width,height:1000});
- await open(page,{places:true,paired:true});
- const offset=()=>page.locator('#clueTrack p').evaluate(el=>el.getBoundingClientRect().y-el.closest('.bordbook').getBoundingClientRect().y);
+// Keep independent completion and navigation checks within the normal test budget.
+for(const width of [320,390,620,768,900,1440]){
+ for(const margin of [true,false])test(`at ${width}px: checking preserves writing height ${margin?'with':'without'} a margin note`,async({page})=>{
+  await page.setViewportSize({width,height:1000});await open(page,{places:true,paired:true});
+  const offset=()=>page.evaluate(()=>{const el=document.querySelector('#clueTrack p');return el.getBoundingClientRect().y-el.closest('.bordbook').getBoundingClientRect().y;});
   await book(page).scrollIntoViewIfNeeded();
-  await expect(page.locator('#showCluePlace')).toBeVisible();
+  if(!margin)await page.locator('#nextClue').click();
+  if(margin)await expect(page.locator('#showCluePlace')).toBeVisible();else await expect(page.locator('#showCluePlace')).toBeHidden();
   const y=await offset();expect(y).toBe(width<=600?142:144);
   await clue(page).click();await expect(clue(page)).toHaveAttribute('aria-checked','true');expect(await offset()).toBe(y);
   await clue(page).focus();await page.keyboard.press('Space');expect(await offset()).toBe(y);
+ });
+ test(`at ${width}px: same text starts at exactly the same height with and without a margin note`,async({page})=>{
+  await page.setViewportSize({width,height:1000});await open(page,{places:true,paired:true});
+  const offset=()=>page.evaluate(()=>{const el=document.querySelector('#clueTrack p');return el.getBoundingClientRect().y-el.closest('.bordbook').getBoundingClientRect().y;});
+  await book(page).scrollIntoViewIfNeeded();await expect(page.locator('#showCluePlace')).toBeVisible();
+  const y=await offset();expect(y).toBe(width<=600?142:144);
   await page.locator('#nextClue').click();await expect(page.locator('#showCluePlace')).toBeHidden();expect(await offset()).toBe(y);
-  await clue(page).click();await expect(clue(page)).toHaveAttribute('aria-checked','true');expect(await offset()).toBe(y);
-  await clue(page).focus();await page.keyboard.press('Space');
   await page.locator('#prevClue').click();await expect(page.locator('#showCluePlace')).toBeVisible();expect(await offset()).toBe(y);
-});
+ });
+}
 
 test('keyboard navigation and place action remain separate from checking',async({page})=>{
  await open(page,{places:true});const initial=await saved(page);

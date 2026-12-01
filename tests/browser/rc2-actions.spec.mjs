@@ -4,15 +4,26 @@ const cell=(p,id)=>p.locator(`#map .cell[data-id="${id}"]`);
 const saved=p=>p.evaluate(()=>JSON.parse(localStorage.getItem('gezeitenkarten-model-demo-schema2-data1')));
 const activate=async(p,id,mobile)=>mobile?cell(p,id).tap():cell(p,id).click();
 const open=async p=>{await p.goto('/?catalog=regular&puzzle=model-demo');await expect(cell(p,'A5')).toBeVisible();};
-test('route predecessor, full route, button, undo, reload and origin priority share the same actions',async({page,isMobile})=>{
+async function route(page,isMobile,ids){
+ await open(page);await page.locator('[data-tool=route]').first().click();
+ for(const id of ids)await activate(page,id,isMobile);
+}
+test('full route permits only its predecessor and reverses exactly one segment',async({page,isMobile})=>{
  await open(page);await page.locator('[data-tool=route]').first().click();
  await expect(cell(page,'A4')).toHaveAttribute('data-action','route-extend');await expect(cell(page,'A5')).toHaveAttribute('data-action','none');
  await activate(page,'B5',isMobile);await activate(page,'C5',isMobile);await activate(page,'D5',isMobile);
  await expect(cell(page,'C5')).toHaveAttribute('data-action','route-back');await expect(cell(page,'E5')).toHaveAttribute('data-action','none');
  await activate(page,'A5',isMobile);expect((await saved(page)).route).toEqual(['A5','B5','C5','D5']);
  await activate(page,'C5',isMobile);expect((await saved(page)).route).toEqual(['A5','B5','C5']);
+});
+test('predecessor reversal shares undo and the existing back button',async({page,isMobile})=>{
+ await route(page,isMobile,['B5','C5','D5']);
+ await activate(page,'C5',isMobile);expect((await saved(page)).route).toEqual(['A5','B5','C5']);
  await page.locator('#undo').click();expect((await saved(page)).route).toEqual(['A5','B5','C5','D5']);
  await page.locator('#routeBack').click();expect((await saved(page)).route).toEqual(['A5','B5','C5']);
+});
+test('reload preserves predecessor actions and radar origin selection has priority',async({page,isMobile})=>{
+ await route(page,isMobile,['B5','C5']);
  await page.reload();await expect(cell(page,'B5')).toHaveAttribute('data-action','route-back');
  await page.locator('#toggleDistances').click();await expect(cell(page,'B5')).toHaveAttribute('data-action','origin');await activate(page,'B5',isMobile);
  expect((await saved(page)).route).toEqual(['A5','B5','C5']);await expect(cell(page,'B5')).toHaveAttribute('data-action','route-back');

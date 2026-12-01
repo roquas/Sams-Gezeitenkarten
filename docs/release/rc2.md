@@ -55,6 +55,130 @@ ohne Retries und ohne Zeitbudgetänderung. Auch danach blieb der qualifizierte
 Laufzeitbaum und ZIP-Hash unverändert. Der neue Head benötigt erneut die gesamte
 reguläre CI; kein fehlgeschlagener Job wird als bestanden umgedeutet.
 
+### Testzuschnitt nach der Main-Nachprüfung
+
+PR #139 bestand auf `6500c80` die vollständige saubere CI
+([Lauf 46639656982](https://github.com/roquas/Sams-Gezeitenkarten/actions/runs/46639656982)):
+780/780 Node-Unit-, 21/21 Content-, 642 Chromium- und 642 WebKit-Tests
+sowie 344 Tests gegen das entpackte Deployment-ZIP. Die Browser-Skips
+waren 6 in Chromium und 7 in WebKit. Der anschließende Merge `d9e7f1f`
+hatte exakt denselben Dateibaum; auch sein CI-ZIP blieb bytegleich mit
+dem manuell freigegebenen ZIP.
+
+Die zusätzliche Main-CI
+([Lauf 46644564058](https://github.com/roquas/Sams-Gezeitenkarten/actions/runs/46644564058))
+bestand wiederum sämtliche 780 Node- und 21 Contenttests sowie das
+Deployment-Gate, meldete jedoch WebKit-Zeitüberschreitungen. Die Traces
+zeigten erfolgreiche Funktionsassertionen, aber kumulierte native Klick-
+und Screenshotlaufzeiten bis zum unveränderten Gesamttestlimit. Die drei
+betroffenen Kombinationstests lagen im grünen PR-Lauf bereits bei etwa
+25–26 Sekunden gegenüber einem 30-Sekunden-Budget. Eine ausdrücklich
+protokollierte einmalige Nachprüfung der beiden roten WebKit-Jobs wurde
+mit unveränderten Tests und Limits ausgeführt. Die beiden RC2-Abläufe
+bestanden darin; der zusammengesetzte 620-px-Logbuchtest blieb flaky.
+Es wird keine Serie weiterer Wiederholungen gestartet.
+
+Ausschließlich testseitig werden deshalb die bisherigen Erwartungen in
+kleinere unabhängige Fälle aufgeteilt: Fertigmarkierung mit/ohne Randnotiz
+und Navigation zwischen beiden, Routenrücknahme/Undo/Radarpriorität sowie
+je ein vollständiger Wellentest pro Rahmenvariante. Echte Pointer- und
+Tastatureingaben, geprüfte Werte, Screenshotbelege, bisherige Zeitgrenzen,
+Retries und die strenge Flaky-Erkennung bleiben erhalten. Die vollständige
+reguläre CI muss auch diese Testnachführung vor dem Merge bestehen.
+Keine Laufzeit-, Asset-, Episoden-, Versions- oder Paketänderung.
+Die drei nachgeführten Suites bestanden lokal in Desktop- und mobilem
+WebKit: 82 bestanden, 2 projektbedingte Skips, keine Retries (2,2 Minuten).
+
+Der erste vollständige Lauf der Testnachführung auf `1657a18`
+([46655489327](https://github.com/roquas/Sams-Gezeitenkarten/actions/runs/46655489327))
+bestand wiederum Node, Content, Chromium und Deployment, meldete aber noch
+einen Gesamttest-Timeout am letzten Layoutmesswert des 620-px-Logbuchfalls
+sowie im langen Radar-Hover-Kombinationstest. Auch dieser Befund wird nicht
+per Rerun übergangen. Die bereits verwendete Reduced-Motion-Vorgabe wird
+vor dem Laden gesetzt; die unveränderte Layoutdifferenz wird direkt im DOM
+gemessen, ohne zusätzliche Locator-Auflösung vor jedem Messwert. Der
+Radarablauf wird in Gruppenbildung, normalen Redraw/Pointeraustritt und
+Auswahlende/Reaktivierung/Kartenwechsel getrennt. Sämtliche geprüften
+Zustände und echte Pointereingaben bleiben erhalten; keine höhere Zeitgrenze.
+Die vier betroffenen Suites bestanden lokal in Desktop- und mobilem WebKit
+mit 85 bestandenen Tests und 5 projektbedingten Skips, ohne Retries (2,5 Minuten).
+
+Der letzte WebKit-Teil desselben alten Heads meldete zusätzlich erneut
+einen Timeout in `gui-final-review.spec.mjs` beim fünfmaligen Setzen von
+Distanz-2-Notizen mit jeweils vollständiger Overlayprüfung; der eingebaute
+Retry bestand. Dieser bereits in der ersten Main-Nachprüfung beobachtete
+Kombinationsfall wird je Zielfeld parametrisiert. Alle fünf Felder,
+Entfernungswerte, gespeicherten Markierungen und die drei Overlayassertionen
+werden weiterhin mit echten Klicks und dem bisherigen Zeitlimit geprüft.
+Die zehn Desktop-/Mobil-WebKit-Fälle bestanden lokal ohne Retries (16,6 Sekunden).
+
+Der vollständige Lauf auf `1bb1f4e`
+([46662219053](https://github.com/roquas/Sams-Gezeitenkarten/actions/runs/46662219053))
+bestand 13/14 Gates einschließlich sämtlicher nachgeführter RC2-Abläufe,
+780/780 Node-, 21/21 Content- und 682 Chromiumtests (8 bisherige,
+durch Fallaufteilung mehrfach gezählte Geräte-Skips). Ausschließlich
+WebKit-Teil 3 blieb wegen zweier alter 30-Sekunden-Timeouts flaky:
+`illustrated-rules.spec.mjs` kombinierte Regeltext, vier Bilder, Ankerlinks,
+Spielstart/Fortsetzen und Rätselwechsel; `place-references.spec.mjs`
+kombinierte Animationsidentität, Langnamengeometrie, Reload und vier Bilder.
+Beide bestanden im eingebauten Retry. Kein Funktionsassertion-Befund.
+
+Diese bestehenden Prüfungen werden ebenfalls nach ihren bisherigen Aufgaben
+getrennt: Regeltext, je ein reales decodiertes Bild samt Alternativtext,
+Ankerlinks, Beginn/Fortsetzen und Stunden-/Markupwechsel; getrennt davon
+Ortsreferenzidentität/Langnamen und je eine der drei visuellen Phasen plus
+Aktionsleistenbild. Der Notizzustand vor den Bildern wird weiterhin mit
+echter Tastatureingabe hergestellt. Alle bisherigen Assertions und
+Screenshotbelege bleiben erhalten, Zeitlimits und Flaky-Gate unverändert.
+Die 26 betroffenen Desktop-/Mobil-WebKit-Fälle bestanden lokal ohne Retries
+(31,3 Sekunden). Die vollständige CI wird auf dem geänderten Head neu ausgeführt;
+kein alter roter Lauf wird als grüne Releasefreigabe gewertet.
+
+Im Lauf auf `a2205ea`
+([46668529783](https://github.com/roquas/Sams-Gezeitenkarten/actions/runs/46668529783))
+blieb ein einzelner Logbuch-Timeout beim ersten ausgewählten 768-px-Fall
+übrig; der Retry bestand. Der Trace zeigte im ersten Versuch 9,6 Sekunden
+bis zur Kartenbereitschaft und weitere 5,3 Sekunden für die erste
+Layoutmessung; im Retry war die Karte nach 0,3 Sekunden bereit.
+
+Die Logbuch-Suite verwendet deshalb nun denselben bereits bestehenden
+Testimport `../integration/webkit-startup.mjs` wie unter anderem die
+Regel- und Ortsreferenz-Suites. Diese projektübliche Workerfixture wärmt
+nur einen leeren WebKit-Renderer unter dem bestehenden Workerstartbudget
+vor, schließt dessen Kontext und übernimmt weder Spiel noch Zustand.
+Spielstart, echte Interaktionen, Assertions und die unveränderten
+30-Sekunden-Tests bleiben vollständig im jeweiligen Test. Es wird keine
+neue Fixture, Ausnahme oder höhere Zeitgrenze eingeführt. Die vollständige
+Logbuch-Suite bestand damit lokal in Desktop- und mobilem WebKit:
+64/64 ohne Retries (1,4 Minuten). Der neue Head benötigt erneut die reguläre CI.
+
+Der Lauf auf `6bf2f15`
+([46675340504](https://github.com/roquas/Sams-Gezeitenkarten/actions/runs/46675340504))
+bestand zunächst alle 13 ausführbaren Gates. WebKit-Teil 3 startete wegen
+fehlgeschlagener Ubuntu-Schriftpaketdownloads nicht; ausschließlich dieser
+Infrastrukturjob wurde unverändert nachgeholt. Die Installation gelang.
+Die tatsächliche Nachprüfung meldete dann einen einzelnen Flake im bereits
+bestehenden Reduced-Motion-Ortsreferenztest: Die Labels waren nach dessen
+pauschalem Vier-Sekunden-Walltime-Fenster noch vorhanden; der Retry bestand.
+Auch dieser Lauf bleibt rot und wird nicht zur Releasefreigabe umgedeutet.
+
+Die Reduced-Motion-Prüfung verwendet deshalb nun denselben bestehenden
+nativen Finish-Beobachter wie die normale 4,9-Sekunden-Prüfung in derselben
+Suite. Die bisherige Vier-Sekunden-Walltime-Annahme wird ausdrücklich ersetzt:
+Jeder Track muss exakt 3000 ms dauern, ohne Delay, Enddelay, Iterations- oder
+Geschwindigkeitsänderung, synchron starten und nativ bei 3000 ms enden.
+Die bereits projektübliche 3000-ms-Zustellreserve trennt die Zustellung im
+Software-Renderer von der tatsächlichen Animationsdauer. Nach dem letzten
+zugestellten Finish muss der Cleanup innerhalb von 1000 ms erfolgen.
+Abbruch oder abgewiesene Animationspromises bleiben Fehler; alle Targets,
+Labels und der Overlayknoten müssen getrennt sein. Das 30-Sekunden-Gesamtlimit,
+der echte vorangehende Buttonklick, die Namensprüfung sowie die bisherigen
+Checks gegen Retrigger beim normalen Render bleiben erhalten. Keine Änderung
+an Produktcode oder Animationen und keine pauschale Erhöhung des Gesamttestlimits.
+Die vier natürlichen Normal-/Reduced-Motion-Fälle bestanden lokal in Desktop-
+und mobilem WebKit ohne Retries (29,4 Sekunden). Der neue Head benötigt erneut
+alle regulären CI-Gates vor dem Merge.
+
 ### Kennzeichnung und dauerhafte Ablage
 
 Beim Abgleich existierten weder Git-Tags noch GitHub-Releases und keine

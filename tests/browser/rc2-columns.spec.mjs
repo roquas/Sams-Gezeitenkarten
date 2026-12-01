@@ -1,10 +1,9 @@
 import {test,expect} from '@playwright/test';
 const head=(p,q,side='top')=>p.locator(`[data-column-heading="${q}"][data-margin-side="${side}"]`);
 const wave=(p,q)=>p.locator(`[data-column-wave="${q}"][data-column-active]`);
-test('head, foot, keyboard and all-places share existing waves without editing the map',async({page},info)=>{
+for(const frame of ['final','quiet'])test(`head, foot, keyboard and all-places share existing waves without editing the map (${frame})`,async({page},info)=>{
  await page.goto('/?puzzle=C-06');await expect(page.locator('#map .cell')).toHaveCount(25);
  const before=await page.evaluate(()=>localStorage.getItem(Object.keys(localStorage).find(k=>k.startsWith('gezeitenkarten-C-06-schema'))));
- for(const frame of ['final','quiet']){
   await page.locator('#frameStyle').evaluate((n,v)=>{n.value=v;n.dispatchEvent(new Event('change'));},frame);
   await head(page,0).click();await expect(wave(page,0)).toHaveCount(2);
   await head(page,0,'bottom').click();await expect(wave(page,0)).toHaveCount(2);
@@ -18,7 +17,6 @@ test('head, foot, keyboard and all-places share existing waves without editing t
   expect(await page.locator('[data-column-wave]').first().evaluate(n=>getComputedStyle(n).pointerEvents)).toBe('none');
   expect(await page.locator('[data-column-heading]').evaluateAll(nodes=>nodes.every(n=>{const r=n.querySelector('rect');return Number(r.getAttribute('y'))+Number(r.getAttribute('height'))<=20||Number(r.getAttribute('y'))>=364;}))).toBe(true);
   await page.screenshot({path:info.outputPath(`waves-${frame}.png`),fullPage:true});
- }
  // Only the explicitly toggled display flag may have changed.
  const after=await page.evaluate(()=>JSON.parse(localStorage.getItem(Object.keys(localStorage).find(k=>k.startsWith('gezeitenkarten-C-06-schema')))));
  expect(after.route).toEqual(JSON.parse(before).route);expect(after.marks).toEqual(JSON.parse(before).marks);

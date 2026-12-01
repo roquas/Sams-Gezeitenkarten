@@ -20,9 +20,10 @@ test('shared coordinate preparation is safe, idempotent, complete and preserves 
  });
  expect(scope).toEqual({title:'B2-S03-M000-A1',option:'B2-S03-A1',value:'B2-S03-A1',badges:2,rule:'A1',legend:'C3'});
 });
-test('selection and game use identical six-hour rules, real figures and symbol coordinates; switching scopes the hour count',async({page})=>{
- const errors=[];page.on('pageerror',e=>errors.push(e.message));
- await page.goto('/?catalog=regular');await expect(page.locator('.beta-card')).toHaveCount(2);await expect(page.locator('.beta-card').first()).toContainText('Die drei Peilungen');
+const errorsFor=page=>{const errors=[];page.on('pageerror',e=>errors.push(e.message));return errors;};
+const landing=async page=>{await page.goto('/?catalog=regular');await expect(page.locator('.beta-card')).toHaveCount(2);};
+test('selection rules retain the six-hour wording, figures and symbol coordinates',async({page})=>{
+ const errors=errorsFor(page);await landing(page);await expect(page.locator('.beta-card').first()).toContainText('Die drei Peilungen');
  await expect(article(page)).toContainText('sechs folgende Etappen');
  await expect(page.locator('#landingRules > p')).toHaveCount(0);
  await expect(article(page).locator('.rules-image-note')).toHaveCount(0);
@@ -35,18 +36,33 @@ test('selection and game use identical six-hour rules, real figures and symbol c
  await expect(article(page)).toContainText('5 Strafpunkte pro Prüfung');
  await expect(article(page)).toContainText('10 Strafpunkte pro Abruf');
  await expect(article(page).locator('figure').filter({has:page.locator('img[src$="/hours.png"]')})).toContainText('Stunde 5 als möglich');
- const shared=await article(page).innerHTML();
- for(const image of await article(page).locator('img').all()){
-  await image.scrollIntoViewIfNeeded();await expect(image).toHaveAttribute('alt',/.{30}/);
-  expect(await image.evaluate(async e=>{await e.decode();return e.naturalWidth>0;})).toBe(true);
- }
+ expect(errors).toEqual([]);
+});
+for(const name of ['hours','marks','tools','route'])test(`selection rules use the real decoded ${name} figure with complete alternative text`,async({page})=>{
+ const errors=errorsFor(page);await landing(page);
+ const image=article(page).locator(`img[src$="/${name}.png"]`);
+ await image.scrollIntoViewIfNeeded();await expect(image).toHaveAttribute('alt',/.{30}/);
+ expect(await image.evaluate(async e=>{await e.decode();return e.naturalWidth>0;})).toBe(true);
+ expect(errors).toEqual([]);
+});
+test('selection and rules anchor links scroll to their actual headings',async({page})=>{
+ const errors=errorsFor(page);await landing(page);
  await page.getByRole('link',{name:'Rätsel auswählen',exact:true}).click();expect(new URL(page.url()).hash).toBe('#selectionTitle');await expect(page.locator('#selectionTitle')).toBeInViewport();
  await page.getByRole('link',{name:'Spielregeln lesen',exact:true}).click();expect(new URL(page.url()).hash).toBe('#landingRulesTitle');await expect(page.locator('#landingRulesTitle')).toBeInViewport();
+ expect(errors).toEqual([]);
+});
+test('beginning and resuming preserve identical six-hour rules and the saved note',async({page})=>{
+ const errors=errorsFor(page);await landing(page);const shared=await article(page).innerHTML();
  await page.locator('.beta-card').filter({hasText:'Die drei Peilungen'}).getByRole('link',{name:'Beginnen',exact:true}).click();
  await expect(page.locator('#hours [data-hour]:visible')).toHaveCount(6);
  expect(await page.locator('#gameRules article').innerHTML()).toBe(shared);
  await cell(page,'B2').focus();await page.keyboard.press('Enter');await page.locator('#backToSelection').click();
  await page.locator('.beta-card').filter({hasText:'Die drei Peilungen'}).getByRole('link',{name:'Fortsetzen',exact:true}).click();await expect(cell(page,'B2')).toContainText('?');
+ expect(await page.locator('#gameRules article').innerHTML()).toBe(shared);expect(errors).toEqual([]);
+});
+test('switching puzzles scopes the hour count and preserves the identical rule markup',async({page})=>{
+ const errors=errorsFor(page);await landing(page);const shared=await article(page).innerHTML();
+ await page.goto('/?catalog=regular&puzzle=drei-peilungen');await expect(page.locator('#map .cell')).toHaveCount(25);
  if(await page.locator('#logbookTab').isVisible())await page.locator('#logbookTab').click();
  await page.locator('#puzzleSelect').evaluate(e=>e.closest('details').open=true);
  await page.locator('#puzzleSelect').selectOption('model-demo');await expect(page.locator('#gameRules')).toContainText('3 folgende Etappen');

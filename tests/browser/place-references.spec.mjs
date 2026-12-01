@@ -207,13 +207,32 @@ test('rapid manual and clue triggers replace one animation and restart its compl
   await page.evaluate(()=>window.disposeRapidProbe());
  }
 });
-test('reduced motion is immediate but still expires and does not retrigger on ordinary renders',async({page})=>{
+test('reduced motion is immediate but still expires and does not retrigger on ordinary renders',async({page},info)=>{
  await page.emulateMedia({reducedMotion:'reduce'});await open(page);
  expect(await page.locator('.label-paper').first().evaluate(n=>+getComputedStyle(n).opacity)).toBe(1);
  await page.waitForTimeout(1800);await cell(page,'A1').focus();await page.keyboard.press('Enter');
  await expect(labels(page)).toHaveCount(0,{timeout:2200});
  await page.locator('#showPlaces').click();await expect(names(page)).toHaveText(['Roberts Boot','Zwilling','Kiste','Start']);
- await expect(labels(page)).toHaveCount(0,{timeout:4000});
+ // Use the same native-finish observation as the normal-motion test above.
+ // Exact 3000-ms tracks and prompt cleanup stay distinct from renderer delivery.
+ const deliveryTimeout=3000+3000,cleanupTimeout=1000;
+ const timing=await page.evaluate(observePlaceReferenceCompletion,{deliveryTimeout,cleanupTimeout});
+ await info.attach('reduced-animation-timing',{body:JSON.stringify(timing,null,2),contentType:'application/json'});
+ expect(timing.reason,JSON.stringify(timing)).toBe('complete');
+ expect(timing.elapsed,JSON.stringify(timing)).toBeLessThanOrEqual(deliveryTimeout);
+ expect(timing.tracks).toHaveLength(8);
+ const starts=timing.tracks.map(t=>t.created.start);
+ expect(starts.every(t=>Number.isFinite(t))).toBe(true);expect(new Set(starts).size).toBe(1);
+ for(const track of timing.tracks){
+  expect(track).toMatchObject({duration:3000,delay:0,endDelay:0,iterations:1,endTime:3000,playbackRate:1,
+   created:{start:starts[0],current:0,state:'running'},ready:{start:starts[0]},
+   finished:{start:starts[0],current:3000,state:'finished'}});
+  expect(track.rejected).toBeUndefined();expect(track.readyRejected).toBeUndefined();
+ }
+ expect(timing.removed.timeline-starts[0]).toBeGreaterThanOrEqual(3000);
+ expect(timing.cleanupAfterLastTrack,JSON.stringify(timing)).toBeLessThanOrEqual(cleanupTimeout);
+ expect(timing).toMatchObject({overlayConnected:false,overlays:0,labels:0,connectedTargets:0});
+ await expect(labels(page)).toHaveCount(0);
 });
 test('overlay passes pointer and keyboard operations through, preserves route, radar, marks, undo and persistence',async({page,isMobile,browserName})=>{
  // Allow the complete sequence of native actions on software-rendered WebKit.
@@ -312,7 +331,7 @@ test('square accessible X action fits all existing responsive action rows',async
   expect(count).toBe((await page.locator('.map-panel').boundingBox()).width<=560?2:1);
  }
 });
-test('redraws preserve animation identity and long names fit organic paper in all three visual phases',async({page,isMobile},info)=>{
+test('redraws preserve animation identity and long names fit organic paper',async({page,isMobile},info)=>{
  const dto=fixture();dto.puzzle.presentation.objectNames.o1='Roberts verborgene Zuflucht hinter den flüsternden Klippen der vergessenen Gezeiten';
  await open(page,dto);await page.locator('#showPlaces').click();
  const before=await page.locator('.place-references').evaluate(n=>{window.activePlaces=n;window.activeTracks=n.getAnimations({subtree:true});return window.activeTracks.map(a=>a.startTime);});
@@ -336,18 +355,23 @@ test('redraws preserve animation identity and long names fit organic paper in al
  expect(fitting.measured,JSON.stringify(fitting)).toBeLessThanOrEqual(fitting.available+.5);
  expect(await long.locator('text').evaluate(n=>+n.getAttribute('font-size'))).toBeLessThan(18);
  expect(await long.locator('.label-paper>path').first().getAttribute('d')).toContain(' Q ');
- // Use a representative atmospheric name for the phase comparison images.
- dto.puzzle.presentation.objectNames={o2:'Die Bucht der flüsternden Gezeiten',o4:'Kiste'};
- await page.reload();await expect(page.locator('#map .cell')).toHaveCount(25);
- await page.locator('#showPlaces').click();await page.evaluate(()=>document.activeElement?.blur());
- await page.mouse.move(0,0);
- for(const [phase,time] of [['paper',650],['ink',3000],['normal',4900]]){
-  await page.locator('.place-references').evaluate((n,time)=>n.getAnimations({subtree:true}).forEach(a=>{a.pause();a.currentTime=time;if(time===4900)a.finish();}),time);
-  if(time===4900)await expect(labels(page)).toHaveCount(0);
-  const path=info.outputPath(`polish-${isMobile?'mobile':'desktop'}-${phase}.png`);
-  await page.locator('.mapbox').screenshot({path,scale:'css',animations:'allow'});
-  await info.attach(phase,{path,contentType:'image/png'});
- }
+});
+async function visualPlaces(page){
+ const dto=fixture();dto.puzzle.presentation.objectNames={o2:'Die Bucht der flüsternden Gezeiten',o4:'Kiste'};
+ await open(page,dto);await cell(page,'A1').focus();await page.keyboard.press('Enter');
+ await page.locator('#showPlaces').click();await page.evaluate(()=>document.activeElement?.blur());await page.mouse.move(0,0);
+}
+for(const [phase,time] of [['paper',650],['ink',3000],['normal',4900]])test(`organic place labels retain the ${phase} visual phase`,async({page,isMobile},info)=>{
+ await visualPlaces(page);
+ await page.locator('.place-references').evaluate((n,time)=>n.getAnimations({subtree:true}).forEach(a=>{a.pause();a.currentTime=time;if(time===4900)a.finish();}),time);
+ if(time===4900)await expect(labels(page)).toHaveCount(0);
+ const path=info.outputPath(`polish-${isMobile?'mobile':'desktop'}-${phase}.png`);
+ await page.locator('.mapbox').screenshot({path,scale:'css',animations:'allow'});await info.attach(phase,{path,contentType:'image/png'});
+});
+test('map actions retain their visual proof after place labels finish',async({page,isMobile},info)=>{
+ await visualPlaces(page);
+ await page.locator('.place-references').evaluate(n=>n.getAnimations({subtree:true}).forEach(a=>{a.pause();a.currentTime=4900;a.finish();}));
+ await expect(labels(page)).toHaveCount(0);
  const path=info.outputPath(`polish-${isMobile?'mobile':'desktop'}-actions.png`);
  await page.locator('#mapActions').screenshot({path,scale:'css'});await info.attach('actions',{path,contentType:'image/png'});
 });
