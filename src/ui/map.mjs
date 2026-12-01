@@ -1,3 +1,4 @@
+import {radarHoverFor} from './radar-hover.mjs';
 import {chartAction} from '../state/chart-action.mjs';
 import {columnHighlightsFor} from './column-highlight.mjs';
 import {placeReferencesFor} from './place-references.mjs';
@@ -183,6 +184,7 @@ export function drawMap({state,puzzle,rules,cells,byId,blocked,pretty,key,onActi
  }
  // Last paint layer: temporary names take priority, never pointer events.
  placeReferencesFor(svg).mount({puzzle,byId,el});
+ radarHoverFor(svg).mount({state,puzzle});
  fitLabels(svg);
  if(focusedId)svg.querySelector(`[data-id="${focusedId}"]`)?.focus({preventScroll:true});
 }
